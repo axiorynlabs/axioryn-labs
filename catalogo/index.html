@@ -3,56 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Digital Oficial — AXIORYN AI LABS (Sorocaba/SP)</title>
+  <title>Catálogo Digital Oficial — Vendas &amp; Aluguéis · AXIORYN AI LABS (Sorocaba/SP)</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #070c18; color: #f8fafc; }
-    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-bottom: 1px solid #334155; padding: 28px 20px; text-align: center; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-bottom: 1px solid #334155; padding: 28px 20px 22px; text-align: center; }
     header h1 { margin: 0; font-size: 1.7rem; color: #38bdf8; }
-    header p { margin: 8px auto 0; max-width: 680px; color: #cbd5e1; font-size: 0.95rem; }
+    header p { margin: 8px auto 0; max-width: 720px; color: #cbd5e1; font-size: 0.95rem; }
     .hero-ctas { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .hero-btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
     .hero-btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
     .hero-btn-ghost { background: rgba(148,163,184,0.14); color: #e2e8f0; border: 1px solid #475569; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; }
-    h2 { color: #f8fafc; border-left: 4px solid #38bdf8; padding-left: 12px; font-size: 1.25rem; margin: 28px 0 16px; }
+    .filter-bar {
+      position: sticky; top: 0; z-index: 20; background: rgba(7, 12, 24, 0.95);
+      backdrop-filter: blur(8px); border-bottom: 1px solid #1e293b;
+      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    }
+    .tab-pill {
+      border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-weight: 700;
+      font-size: 0.9rem; padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: all .15s;
+    }
+    .tab-pill:hover { border-color: #38bdf8; color: #ffffff; }
+    .tab-pill.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    .tab-pill.active-gold { background: #ca8a04; border-color: #facc15; color: #ffffff; }
+    .tab-pill.active-purple { background: #7c3aed; border-color: #c084fc; color: #ffffff; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+    .catalog-section { margin-bottom: 36px; }
+    .catalog-section.hidden { display: none; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    h2 { color: #f8fafc; border-left: 4px solid #38bdf8; padding-left: 12px; font-size: 1.28rem; margin: 0; }
+    h2.rental-h2 { border-left-color: #facc15; }
+    h2.service-h2 { border-left-color: #c084fc; }
+    .sec-sub { color: #94a3b8; font-size: 0.86rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
     .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .rental-card { border-color: rgba(250, 204, 21, 0.28); }
+    .service-card { border-color: rgba(192, 132, 252, 0.35); }
     .img-box { background: #ffffff; height: 210px; display: flex; align-items: center; justify-content: center; padding: 12px; }
     .img-box img { max-width: 100%; max-height: 186px; object-fit: contain; }
     .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
     .tag { display: inline-block; align-self: flex-start; background: rgba(52,211,153,0.15); color: #34d399; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
     .tag-gold { background: rgba(250,204,21,0.16); color: #facc15; }
+    .tag-purple { background: rgba(192,132,252,0.18); color: #d8b4fe; }
     .card h3 { margin: 0 0 10px; font-size: 0.98rem; line-height: 1.4; color: #f1f5f9; flex: 1; }
-    .card p { margin: 0 0 14px; font-size: 0.86rem; color: #94a3b8; line-height: 1.5; flex: 1; }
+    .card p { margin: 0 0 12px; font-size: 0.86rem; color: #94a3b8; line-height: 1.5; flex: 1; }
+    .period-pill { font-size: 0.78rem; color: #fde047; font-weight: 700; margin-bottom: 12px; }
     .price { font-size: 1.35rem; font-weight: 800; color: #34d399; margin-bottom: 12px; }
     .price small { font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
     .btn { display: block; text-align: center; background: #0284c7; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 10px 14px; border-radius: 8px; }
     .btn-gold { background: #ca8a04; }
+    .btn-green { background: #16a34a; }
     footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.82rem; border-top: 1px solid #1e293b; }
   </style>
 </head>
 <body>
   <header>
-    <h1>📦 CATÁLOGO DIGITAL — AXIORYN AI LABS</h1>
-    <p>Produtos com Fotos Reais, Materiais de Construção, Locação de Equipamentos, EPIs e Soluções Digitais para Empresas de Sorocaba e Região.</p>
+    <h1>📦 CATÁLOGO OFICIAL — AXIORYN AI LABS</h1>
+    <p>Separado em <strong>Produtos para Venda</strong>, <strong>Equipamentos para Aluguel / Locação</strong> e <strong>Soluções Digitais</strong> para Sorocaba e Região.</p>
     <div class="hero-ctas">
-      <a class="hero-btn hero-btn-green" href="./demo.html">✨ Testar Amostra Interativa de Orçamento no WhatsApp</a>
+      <a class="hero-btn hero-btn-green" href="./demo.html">✨ Testar Amostra Interativa no WhatsApp</a>
       <a class="hero-btn hero-btn-ghost" href="../">🏢 Recepção Virtual 3D</a>
     </div>
   </header>
+
+  <nav class="filter-bar" aria-label="Filtrar catálogo">
+    <button type="button" class="tab-pill active" data-filter="all" onclick="setFilter('all')">📋 Tudo (22)</button>
+    <button type="button" class="tab-pill" data-filter="vendas" onclick="setFilter('vendas')">🛒 Vendas (15)</button>
+    <button type="button" class="tab-pill" data-filter="alugueis" onclick="setFilter('alugueis')">🏗️ Aluguéis / Locação (6)</button>
+    <button type="button" class="tab-pill" data-filter="servicos" onclick="setFilter('servicos')">✨ Soluções Digitais (1)</button>
+  </nav>
+
   <main class="wrap">
-    <h2>📸 Produtos em Oferta (13 itens · Fotos Reais · Pronta Encomenda)</h2>
-    <div class="grid">
+    <section id="sec-vendas" class="catalog-section" data-section="vendas">
+      <div class="section-head">
+        <h2>🛒 PRODUTOS PARA VENDA (15 itens · Compra Direta &amp; Revenda)</h2>
+        <span class="sec-sub">Produtos físicos com fotos reais, pronta encomenda, materiais de construção e EPIs para compra</span>
+      </div>
+      <div class="grid">
             <article class="card">
               <div class="img-box">
                 <img src="./img/prod_1.jpg" alt="Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro</h3>
                 <div class="price">R$ 59,19 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro (R$ 59,19/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro (R$ 59,19/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -61,10 +97,10 @@
                 <img src="./img/prod_2.jpg" alt="Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina</h3>
                 <div class="price">R$ 49,05 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina (R$ 49,05/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina (R$ 49,05/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -73,10 +109,10 @@
                 <img src="./img/prod_3.jpg" alt="Blister Triplo Pokémon ME05 Escuridão Absoluta" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Blister Triplo Pokémon ME05 Escuridão Absoluta</h3>
                 <div class="price">R$ 21,05 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Blister Triplo Pokémon ME05 Escuridão Absoluta&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Blister Triplo Pokémon ME05 Escuridão Absoluta (R$ 21,05/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Blister Triplo Pokémon ME05 Escuridão Absoluta&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Blister Triplo Pokémon ME05 Escuridão Absoluta (R$ 21,05/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -85,10 +121,10 @@
                 <img src="./img/prod_4.jpg" alt="Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g</h3>
                 <div class="price">R$ 14,35 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g (R$ 14,35/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g (R$ 14,35/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -97,10 +133,10 @@
                 <img src="./img/prod_5.jpg" alt="Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para</h3>
                 <div class="price">R$ 5,98 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para (R$ 5,98/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para (R$ 5,98/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -109,10 +145,10 @@
                 <img src="./img/prod_6.jpg" alt="Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m</h3>
                 <div class="price">R$ 60,21 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m (R$ 60,21/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m (R$ 60,21/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -121,10 +157,10 @@
                 <img src="./img/prod_7.jpg" alt="Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto</h3>
                 <div class="price">R$ 29,61 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto (R$ 29,61/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto (R$ 29,61/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -133,10 +169,10 @@
                 <img src="./img/prod_8.jpg" alt="Capa De Porta Natal Papai Noel Sublimado Para Decoração Em" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Capa De Porta Natal Papai Noel Sublimado Para Decoração Em</h3>
                 <div class="price">R$ 26,99 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Capa De Porta Natal Papai Noel Sublimado Para Decoração Em&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Capa De Porta Natal Papai Noel Sublimado Para Decoração Em (R$ 26,99/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Capa De Porta Natal Papai Noel Sublimado Para Decoração Em&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Capa De Porta Natal Papai Noel Sublimado Para Decoração Em (R$ 26,99/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -145,10 +181,10 @@
                 <img src="./img/prod_9.jpg" alt="Filamento 3D Petg Branco Premium Resistente Impressora 3D" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Filamento 3D Petg Branco Premium Resistente Impressora 3D</h3>
                 <div class="price">R$ 45,88 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Filamento 3D Petg Branco Premium Resistente Impressora 3D&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Filamento 3D Petg Branco Premium Resistente Impressora 3D (R$ 45,88/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Filamento 3D Petg Branco Premium Resistente Impressora 3D&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Filamento 3D Petg Branco Premium Resistente Impressora 3D (R$ 45,88/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -157,10 +193,10 @@
                 <img src="./img/prod_10.jpg" alt="Pilha Alcalina Aa Pequena Duracell Com 4 Unidades" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Pilha Alcalina Aa Pequena Duracell Com 4 Unidades</h3>
                 <div class="price">R$ 14,84 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Pilha Alcalina Aa Pequena Duracell Com 4 Unidades&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Pilha Alcalina Aa Pequena Duracell Com 4 Unidades (R$ 14,84/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Pilha Alcalina Aa Pequena Duracell Com 4 Unidades&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Pilha Alcalina Aa Pequena Duracell Com 4 Unidades (R$ 14,84/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -169,10 +205,10 @@
                 <img src="./img/prod_11.jpg" alt="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e</h3>
                 <div class="price">R$ 68,32 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e (R$ 68,32/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e (R$ 68,32/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -181,10 +217,10 @@
                 <img src="./img/prod_12.jpg" alt="Telha Pvc Plan Precon 2.42x0.88m Terracota" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Telha Pvc Plan Precon 2.42x0.88m Terracota</h3>
                 <div class="price">R$ 7,15 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Telha Pvc Plan Precon 2.42x0.88m Terracota&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Telha Pvc Plan Precon 2.42x0.88m Terracota (R$ 7,15/un). Quantidade: ">📩 Pedir por E-mail</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Telha Pvc Plan Precon 2.42x0.88m Terracota&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Telha Pvc Plan Precon 2.42x0.88m Terracota (R$ 7,15/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
@@ -193,64 +229,171 @@
                 <img src="./img/prod_13.jpg" alt="Tapete Higiênico Para Cachorro Descartável Alta Absorção" loading="lazy" />
               </div>
               <div class="card-body">
-                <span class="tag">Pronta Encomenda · Sorocaba/SP</span>
+                <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Tapete Higiênico Para Cachorro Descartável Alta Absorção</h3>
                 <div class="price">R$ 46,03 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Pedido Catálogo AXIORYN: Tapete Higiênico Para Cachorro Descartável Alta Absorção&body=Olá AXIORYN! Tenho interesse em pedir/cotar o item: Tapete Higiênico Para Cachorro Descartável Alta Absorção (R$ 46,03/un). Quantidade: ">📩 Pedir por E-mail</a>
-              </div>
-            </article>
-            </div>
-    <h2>🏗️ Construção Civil, Locação de Ferramentas, EPIs &amp; Soluções B2B</h2>
-    <div class="grid">
-            <article class="card service-card">
-              <div class="img-box">
-                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Locação de Ferramentas &amp; Equipamentos p/ Obra" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
-              </div>
-              <div class="card-body">
-                <span class="tag tag-gold">Sob Cotação Rápida</span>
-                <h3>Locação de Ferramentas &amp; Equipamentos p/ Obra</h3>
-                <p>Martelete rompedor, betoneira, andaimes, compactador de solo e geradores (diária, semanal ou mensal em Sorocaba).</p>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=Cotação AXIORYN: Locação de Ferramentas &amp; Equipamentos p/ Obra">📋 Solicitar Orçamento</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Tapete Higiênico Para Cachorro Descartável Alta Absorção&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Tapete Higiênico Para Cachorro Descartável Alta Absorção (R$ 46,03/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
               </div>
             </article>
             
-            <article class="card service-card">
+            <article class="card">
               <div class="img-box">
-                <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Materiais de Construção, Ferramentas &amp; Abrasivos" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+                <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Materiais de Construção, Ferramentas &amp; Abrasivos (Venda)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
               </div>
               <div class="card-body">
-                <span class="tag tag-gold">Preço de Parceiro B2B</span>
-                <h3>Materiais de Construção, Ferramentas &amp; Abrasivos</h3>
+                <span class="tag">🛒 Venda · Atacado &amp; Varejo</span>
+                <h3>Materiais de Construção, Ferramentas &amp; Abrasivos (Venda)</h3>
                 <p>Discos de corte, brocas, parafusos, ferramentas elétricas/manuais e insumos para obras e indústrias.</p>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=Cotação AXIORYN: Materiais de Construção, Ferramentas &amp; Abrasivos">📋 Solicitar Orçamento</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra B2B AXIORYN: Materiais de Construção, Ferramentas &amp; Abrasivos (Venda)&body=Olá AXIORYN! Gostaria de cotar COMPRA de Materiais de Construção, Ferramentas &amp; Abrasivos (Venda). Itens e quantidades: ">🛒 Solicitar Orçamento de Compra</a>
               </div>
             </article>
             
-            <article class="card service-card">
+            <article class="card">
               <div class="img-box">
-                <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="EPIs — Equipamentos de Proteção Individual" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+                <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="EPIs — Equipamentos de Proteção Individual com CA (Venda)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
               </div>
               <div class="card-body">
-                <span class="tag tag-gold">Atacado &amp; Varejo</span>
-                <h3>EPIs — Equipamentos de Proteção Individual</h3>
-                <p>Luvas, botas de segurança, capacetes, óculos de proteção, protetores auriculares e cintos com CA.</p>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=Cotação AXIORYN: EPIs — Equipamentos de Proteção Individual">📋 Solicitar Orçamento</a>
-              </div>
-            </article>
-            
-            <article class="card service-card">
-              <div class="img-box">
-                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Catálogo Digital com Pedido no WhatsApp (R$ 199 único)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
-              </div>
-              <div class="card-body">
-                <span class="tag tag-gold">Implantação Rápida · R$ 199</span>
-                <h3>Catálogo Digital com Pedido no WhatsApp (R$ 199 único)</h3>
-                <p>Implantamos um catálogo igual a este para a sua loja receber pedidos e orçamentos prontos no WhatsApp. Só paga se aprovar.</p>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=Cotação AXIORYN: Catálogo Digital com Pedido no WhatsApp (R$ 199 único)">📋 Solicitar Orçamento</a>
+                <span class="tag">🛒 Venda · Atacado &amp; Varejo</span>
+                <h3>EPIs — Equipamentos de Proteção Individual com CA (Venda)</h3>
+                <p>Luvas, botinas de segurança, capacetes, óculos, protetores auriculares e cintos NR-35.</p>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra B2B AXIORYN: EPIs — Equipamentos de Proteção Individual com CA (Venda)&body=Olá AXIORYN! Gostaria de cotar COMPRA de EPIs — Equipamentos de Proteção Individual com CA (Venda). Itens e quantidades: ">🛒 Solicitar Orçamento de Compra</a>
               </div>
             </article>
             </div>
+    </section>
+
+    <section id="sec-alugueis" class="catalog-section" data-section="alugueis">
+      <div class="section-head">
+        <h2 class="rental-h2">🏗️ EQUIPAMENTOS PARA ALUGUEL (6 categorias · Locação p/ Obra)</h2>
+        <span class="sec-sub">Diária, semanal ou mensal em Sorocaba e região · Entrega e retirada sob cotação</span>
+      </div>
+      <div class="grid">
+            <article class="card rental-card">
+              <div class="img-box">
+                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Martelete Rompedor 10kg / 16kg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
+                <h3>Martelete Rompedor 10kg / 16kg</h3>
+                <p>Ideal para demolição de concreto, pisos e vigas. Ponteiros e talhadeiras inclusos sob consulta.</p>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Martelete Rompedor 10kg / 16kg&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Martelete Rompedor 10kg / 16kg (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+              </div>
+            </article>
+            
+            <article class="card rental-card">
+              <div class="img-box">
+                <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Betoneira 400 Litros Monofásica" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
+                <h3>Betoneira 400 Litros Monofásica</h3>
+                <p>Alta produtividade para concreto e argamassa com entrega e retirada direto na obra em Sorocaba.</p>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Betoneira 400 Litros Monofásica&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Betoneira 400 Litros Monofásica (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+              </div>
+            </article>
+            
+            <article class="card rental-card">
+              <div class="img-box">
+                <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="Torre de Andaime Tubular + Piso Metálico" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
+                <h3>Torre de Andaime Tubular + Piso Metálico</h3>
+                <p>Módulos 1,0m x 1,0m ou 1,5m x 1,0m com rodízios, sapatas e guarda-corpo conforme NR-18.</p>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Torre de Andaime Tubular + Piso Metálico&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Torre de Andaime Tubular + Piso Metálico (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+              </div>
+            </article>
+            
+            <article class="card rental-card">
+              <div class="img-box">
+                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Compactador de Solo (Sapo) 4 Tempos" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
+                <h3>Compactador de Solo (Sapo) 4 Tempos</h3>
+                <p>Compactação de valas, fundações e pisos industriais com motor revisado pronto para uso.</p>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Compactador de Solo (Sapo) 4 Tempos&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Compactador de Solo (Sapo) 4 Tempos (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+              </div>
+            </article>
+            
+            <article class="card rental-card">
+              <div class="img-box">
+                <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Escoras Metálicas Reguláveis (Lote)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-gold">🏗️ Locação · Semanal / Mensal</span>
+                <h3>Escoras Metálicas Reguláveis (Lote)</h3>
+                <p>Lotes a partir de 10 unidades para escoramento de lajes e vigas com regulagem milimétrica.</p>
+                <div class="period-pill">⏱️ Semanal · Mensal</div>
+                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Escoras Metálicas Reguláveis (Lote)&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Escoras Metálicas Reguláveis (Lote) (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+              </div>
+            </article>
+            
+            <article class="card rental-card">
+              <div class="img-box">
+                <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="Gerador de Energia / Cortadora de Piso / Serra Cliper" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
+                <h3>Gerador de Energia / Cortadora de Piso / Serra Cliper</h3>
+                <p>Equipamentos pesados sob cotação rápida para obras, eventos e manutenção industrial em Sorocaba.</p>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Gerador de Energia / Cortadora de Piso / Serra Cliper&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Gerador de Energia / Cortadora de Piso / Serra Cliper (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+              </div>
+            </article>
+            </div>
+    </section>
+
+    <section id="sec-servicos" class="catalog-section" data-section="servicos">
+      <div class="section-head">
+        <h2 class="service-h2">✨ SOLUÇÕES DIGITAIS AXIORYN (Para Empresas Locais)</h2>
+        <span class="sec-sub">Sem mensalidade · Só paga se testar e aprovar</span>
+      </div>
+      <div class="grid">
+            <article class="card service-card">
+              <div class="img-box">
+                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div class="card-body">
+                <span class="tag tag-purple">✨ Serviço Digital · R$ 199,00 único</span>
+                <h3>Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR</h3>
+                <p>Implantamos o Catálogo de Orçamento no WhatsApp da sua empresa, atualizamos seu Perfil no Google e entregamos a Placa QR de Avaliações Reais. Pagamento único sem mensalidade (só paga se aprovar).</p>
+                <div class="price">R$ 199,00 <small>pagamento único</small></div>
+                <a class="btn btn-green" href="./demo.html" style="margin-bottom:8px;">✨ Testar Demonstração Interativa</a>
+                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Serviço Digital AXIORYN: Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR&body=Olá AXIORYN! Quero ver uma demonstração gratuita do Combo Presença Local (R$ 199 único) para minha empresa: ">📩 Solicitar p/ Minha Empresa</a>
+              </div>
+            </article>
+            </div>
+    </section>
   </main>
-  <footer>AXIORYN AI LABS · Sorocaba/SP · Pedidos e Cotações: contato.axioryn@gmail.com</footer>
+
+  <footer>AXIORYN AI LABS · Sorocaba/SP · Vendas, Aluguéis &amp; Soluções Digitais: contato.axioryn@gmail.com</footer>
+
+  <script>
+    function setFilter(mode) {
+      document.querySelectorAll('.catalog-section').forEach((sec) => {
+        const show = mode === 'all' || sec.dataset.section === mode;
+        sec.classList.toggle('hidden', !show);
+      });
+      document.querySelectorAll('.tab-pill').forEach((btn) => {
+        btn.classList.remove('active', 'active-gold', 'active-purple');
+        if (btn.dataset.filter === mode) {
+          if (mode === 'alugueis') btn.classList.add('active-gold');
+          else if (mode === 'servicos') btn.classList.add('active-purple');
+          else btn.classList.add('active');
+        }
+      });
+      if (mode !== 'all') history.replaceState(null, '', '#' + mode);
+      else history.replaceState(null, '', window.location.pathname);
+    }
+    (function initHash() {
+      const h = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (['vendas', 'alugueis', 'servicos'].includes(h)) setFilter(h);
+    })();
+  </script>
 </body>
 </html>
