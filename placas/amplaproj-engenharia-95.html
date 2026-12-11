@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placa QR Avalie-nos no Google — Amplaproj Engenharia</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b1120; color: #0f172a; display: flex; flex-direction: column;
+      align-items: center; padding: 20px; min-height: 100vh;
+    }
+    .toolbar {
+      width: 100%; max-width: 520px; display: flex; gap: 10px; justify-content: center;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .tbtn {
+      padding: 10px 18px; border-radius: 10px; border: none; font-weight: 700;
+      font-size: 0.92rem; cursor: pointer; text-decoration: none;
+    }
+    .tbtn-print { background: #16a34a; color: #fff; }
+    .tbtn-link { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .placard {
+      width: 100%; max-width: 500px; background: #ffffff; border-radius: 24px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      border: 6px solid #0f172a; text-align: center;
+    }
+    .p-head {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff; padding: 28px 24px 22px;
+    }
+    .g-pill {
+      display: inline-block; background: #ffffff; color: #0f172a; font-weight: 800;
+      font-size: 0.85rem; padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .g-pill .g1 { color: #4285F4; }
+    .g-pill .g2 { color: #EA4335; }
+    .g-pill .g3 { color: #FBBC05; }
+    .g-pill .g4 { color: #34A853; }
+    .p-head h1 { margin: 0; font-size: 1.55rem; line-height: 1.25; }
+    .p-head .city { margin-top: 6px; font-size: 0.88rem; color: #cbd5e1; }
+    .p-body { padding: 26px 24px 22px; }
+    .stars { font-size: 2.3rem; color: #f59e0b; letter-spacing: 6px; margin-bottom: 8px; }
+    .cta-title { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+    .cta-sub { font-size: 0.92rem; color: #475569; margin: 0 0 20px; }
+    .qr-frame {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 16px; border: 3px dashed #2563eb; border-radius: 18px; background: #f8fafc;
+    }
+    #reviewQr { width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; }
+    .qr-caption { margin-top: 10px; font-size: 0.8rem; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.06em; }
+    .steps {
+      margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      font-size: 0.78rem; color: #334155;
+    }
+    .step { background: #f1f5f9; border-radius: 10px; padding: 8px 6px; font-weight: 600; }
+    .mini-qr-strip {
+      margin-top: 18px; padding: 12px; border-radius: 14px; background: #ecfdf5;
+      border: 1px solid #86efac; display: flex; align-items: center; gap: 14px; text-align: left;
+    }
+    .mini-qr-box { width: 72px; height: 72px; flex-shrink: 0; background: #fff; padding: 4px; border-radius: 8px; }
+    .mini-qr-text strong { display: block; font-size: 0.88rem; color: #14532d; }
+    .mini-qr-text span { font-size: 0.78rem; color: #166534; }
+    .p-foot {
+      background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 10px 16px;
+      font-size: 0.72rem; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none !important; }
+      .placard { box-shadow: none; max-width: 100%; border-width: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="tbtn tbtn-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+    <a class="tbtn tbtn-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amplaproj+Engenharia+Sorocaba%2FSP" target="_blank" rel="noopener noreferrer">⭐ Testar Link do Google</a>
+  </div>
+  <article class="placard">
+    <header class="p-head">
+      <div class="g-pill"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g2">e</span> · Avaliação Oficial</div>
+      <h1>Amplaproj Engenharia</h1>
+      <div class="city">Sorocaba/SP</div>
+    </header>
+    <section class="p-body">
+      <div class="stars">★★★★★</div>
+      <h2 class="cta-title">Gostou do nosso atendimento?</h2>
+      <p class="cta-sub">Aponte a câmera do celular e deixe sua avaliação no Google!</p>
+      <div class="qr-frame">
+        <div id="reviewQr"></div>
+        <div class="qr-caption">📷 Escaneie com a câmera</div>
+      </div>
+      <div class="steps">
+        <div class="step">1. Abra a câmera</div>
+        <div class="step">2. Aponte p/ o QR</div>
+        <div class="step">3. Deixe sua nota ⭐</div>
+      </div>
+      
+        <div class="mini-qr-strip">
+          <div id="catalogQr" class="mini-qr-box"></div>
+          <div class="mini-qr-text">
+            <strong>💬 Catálogo &amp; Orçamento Rápido</strong>
+            <span>Escaneie para pedir direto no nosso WhatsApp</span>
+          </div>
+        </div>
+        
+    </section>
+    <footer class="p-foot">Obrigado pela confiança! · Placa digital criada por AXIORYN AI LABS (Sorocaba/SP)</footer>
+  </article>
+  <script>
+    const reviewUrl = "https://www.google.com/maps/search/?api=1&query=Amplaproj+Engenharia+Sorocaba%2FSP";
+    const catalogUrl = "https://axiorynlabs.github.io/axioryn-labs/demos/amplaproj-engenharia-95.html";
+    if (window.QRCode) {
+      new window.QRCode(document.getElementById('reviewQr'), {
+        text: reviewUrl, width: 204, height: 204, colorDark: '#0f172a', colorLight: '#f8fafc'
+      });
+      if (catalogUrl && document.getElementById('catalogQr')) {
+        new window.QRCode(document.getElementById('catalogQr'), {
+          text: catalogUrl, width: 64, height: 64, colorDark: '#14532d', colorLight: '#ffffff'
+        });
+      }
+    }
+  </script>
+</body>
+</html>
