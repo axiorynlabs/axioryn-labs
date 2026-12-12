@@ -208,6 +208,16 @@
       width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155;
       background: #070c18; color: #cbd5e1; font-size: 0.74rem; margin-bottom: 10px;
     }
+    .ck-field {
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #334155;
+      background: #070c18; color: #f8fafc; font-size: 0.85rem; margin-bottom: 10px;
+    }
+    .period-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .period-btn {
+      padding: 10px 8px; border-radius: 9px; border: 1px solid #334155; background: #070c18;
+      color: #e2e8f0; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .period-btn.active { background: #ca8a04; border-color: #facc15; color: #fff; }
     .ck-actions { display: flex; flex-direction: column; gap: 8px; }
 
     /* Modal Zoom Foto */
@@ -522,7 +532,7 @@
                 <h3>Martelete Rompedor 10kg / 16kg</h3>
                 <p>Ideal para demolição de concreto, pisos e vigas. Ponteiros e talhadeiras inclusos sob consulta.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
-                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Martelete%20Rompedor%2010kg%20/%2016kg%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
+                <button type="button" class="btn btn-gold" data-title="Martelete Rompedor 10kg / 16kg" onclick="openRentModalFromBtn(this)">🏗️ Cotar Aluguel (2 toques)</button>
               </div>
             </article>
             
@@ -536,7 +546,7 @@
                 <h3>Betoneira 400 Litros Monofásica</h3>
                 <p>Alta produtividade para concreto e argamassa com entrega e retirada direto na obra em Sorocaba.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
-                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Betoneira%20400%20Litros%20Monof%C3%A1sica%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
+                <button type="button" class="btn btn-gold" data-title="Betoneira 400 Litros Monofásica" onclick="openRentModalFromBtn(this)">🏗️ Cotar Aluguel (2 toques)</button>
               </div>
             </article>
             
@@ -550,7 +560,7 @@
                 <h3>Torre de Andaime Tubular + Piso Metálico</h3>
                 <p>Módulos 1,0m x 1,0m ou 1,5m x 1,0m com rodízios, sapatas e guarda-corpo conforme NR-18.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
-                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Torre%20de%20Andaime%20Tubular%20%2B%20Piso%20Met%C3%A1lico%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
+                <button type="button" class="btn btn-gold" data-title="Torre de Andaime Tubular + Piso Metálico" onclick="openRentModalFromBtn(this)">🏗️ Cotar Aluguel (2 toques)</button>
               </div>
             </article>
             
@@ -564,7 +574,7 @@
                 <h3>Compactador de Solo (Sapo) 4 Tempos</h3>
                 <p>Compactação de valas, fundações e pisos industriais com motor revisado pronto para uso.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
-                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Compactador%20de%20Solo%20%28Sapo%29%204%20Tempos%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
+                <button type="button" class="btn btn-gold" data-title="Compactador de Solo (Sapo) 4 Tempos" onclick="openRentModalFromBtn(this)">🏗️ Cotar Aluguel (2 toques)</button>
               </div>
             </article>
             
@@ -578,7 +588,7 @@
                 <h3>Escoras Metálicas Reguláveis (Lote)</h3>
                 <p>Lotes a partir de 10 unidades para escoramento de lajes e vigas com regulagem milimétrica.</p>
                 <div class="period-pill">⏱️ Semanal · Mensal · Entrega Sorocaba</div>
-                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Escoras%20Met%C3%A1licas%20Regul%C3%A1veis%20%28Lote%29%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
+                <button type="button" class="btn btn-gold" data-title="Escoras Metálicas Reguláveis (Lote)" onclick="openRentModalFromBtn(this)">🏗️ Cotar Aluguel (2 toques)</button>
               </div>
             </article>
             
@@ -592,7 +602,7 @@
                 <h3>Gerador de Energia / Cortadora de Piso / Serra Cliper</h3>
                 <p>Equipamentos pesados sob cotação rápida para obras, eventos e manutenção industrial em Sorocaba.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
-                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Gerador%20de%20Energia%20/%20Cortadora%20de%20Piso%20/%20Serra%20Cliper%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
+                <button type="button" class="btn btn-gold" data-title="Gerador de Energia / Cortadora de Piso / Serra Cliper" onclick="openRentModalFromBtn(this)">🏗️ Cotar Aluguel (2 toques)</button>
               </div>
             </article>
             </div>
@@ -665,6 +675,7 @@
         <button type="button" class="ck-close" onclick="closeCheckout()">✕</button>
       </div>
       <div id="ckItemsList" class="ck-items-list"></div>
+      <input id="ckCustomerNote" class="ck-field" type="text" placeholder="Seu nome / bairro em Sorocaba (opcional)" oninput="updateCheckoutLinks()" />
       <div id="ckTotalVal" class="ck-total">R$ 0,00</div>
       <div class="ck-qr-wrap"><div id="ckQrBox"></div></div>
       <div id="ckBenef" class="ck-benef"></div>
@@ -673,6 +684,32 @@
         <button type="button" id="ckCopyBtn" class="btn" onclick="copyPixCode()">📋 Copiar PIX Copia e Cola</button>
         <a id="ckWaPaidBtn" class="btn btn-green" target="_blank" rel="noopener noreferrer">✅ Já paguei o PIX — Enviar Comprovante no WhatsApp</a>
         <a id="ckCardBtn" class="btn btn-purple" target="_blank" rel="noopener noreferrer">💳 Pagar no Cartão (Link InfinitePay via WhatsApp)</a>
+        <button type="button" class="btn btn-outline-light" onclick="clearCart()">🗑️ Limpar Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ALUGUEL RÁPIDO (2 TOQUES) -->
+  <div id="rentModal" class="ck-backdrop" onclick="if(event.target===this) closeRentModal()">
+    <div class="ck-box">
+      <div class="ck-head">
+        <h3>🏗️ Cotação Rápida de Aluguel</h3>
+        <button type="button" class="ck-close" onclick="closeRentModal()">✕</button>
+      </div>
+      <div id="rentMachineName" style="font-weight:700;color:#fde047;margin-bottom:12px;font-size:0.98rem;"></div>
+      <div class="period-btns">
+        <button type="button" class="period-btn active" data-period="Diária" onclick="selectRentPeriod(this)">📅 Diária</button>
+        <button type="button" class="period-btn" data-period="Semanal" onclick="selectRentPeriod(this)">📆 Semanal</button>
+        <button type="button" class="period-btn" data-period="Mensal" onclick="selectRentPeriod(this)">🗓️ Mensal</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;">
+        <button type="button" class="ck-mini-btn" onclick="changeRentQty(-1)">−</button>
+        <span>Quantidade: <strong id="rentQtyVal">1</strong></span>
+        <button type="button" class="ck-mini-btn" onclick="changeRentQty(1)">＋</button>
+      </div>
+      <input id="rentBairro" class="ck-field" type="text" placeholder="Bairro da obra em Sorocaba / seu nome (opcional)" oninput="refreshRentLink()" />
+      <div class="ck-actions">
+        <a id="rentWaBtn" class="btn btn-gold" target="_blank" rel="noopener noreferrer">💬 Enviar Cotação de Aluguel no WhatsApp</a>
       </div>
     </div>
   </div>
@@ -684,8 +721,28 @@
 
   <script>
     const CK_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "infinitePayHandle": ""};
-    let cart = []; // [{ id, title, unitPrice, qty }]
+    const CART_STORAGE_KEY = 'axioryn_cart_v1';
+    let cart = [];
     let currentPixCode = '';
+    let currentTxid = 'AXIORYN';
+    let rentState = { title: '', period: 'Diária', qty: 1 };
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = JSON.parse(raw || '[]');
+        if (Array.isArray(parsed)) cart = parsed.filter((i) => i && i.id && i.qty > 0);
+      } catch { cart = []; }
+    }
+    function saveCart() {
+      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch {}
+    }
+    function clearCart() {
+      cart = [];
+      saveCart();
+      updateCartBar();
+      closeCheckout();
+    }
 
     function emvField(id, val) {
       const s = String(val);
@@ -746,6 +803,7 @@
       const found = cart.find((i) => i.id === id);
       if (found) found.qty = Math.min(50, found.qty + 1);
       else cart.push({ id, title, unitPrice: Number(unitPrice), qty: 1 });
+      saveCart();
       updateCartBar();
     }
     function addToCartFromBtn(btn) {
@@ -766,9 +824,31 @@
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      saveCart();
       updateCartBar();
       if (!cart.length) { closeCheckout(); return; }
       renderCheckoutModal();
+    }
+    function updateCheckoutLinks() {
+      const s = cartSummary();
+      const note = (document.getElementById('ckCustomerNote')?.value || '').trim();
+      const noteLine = note ? ('\nCliente / Bairro: ' + note) : '';
+      const lines = cart.map((i) => '• ' + i.qty + 'x ' + i.title + ' (' + fmtBRL(i.unitPrice * i.qty) + ')').join('\n');
+      const paidMsg = 'Olá AXIORYN! Acabei de realizar o pagamento via PIX do pedido:\n\n'
+        + lines + '\n\nTotal pago: ' + fmtBRL(s.total) + ' (Ref. ' + currentTxid + ')' + noteLine + '\n\n'
+        + 'Segue abaixo o comprovante para entrega/retirada:';
+      document.getElementById('ckWaPaidBtn').href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(paidMsg);
+
+      const cardBtn = document.getElementById('ckCardBtn');
+      if (CK_CFG.infinitePayHandle) {
+        cardBtn.href = 'https://pay.infinitepay.io/' + encodeURIComponent(CK_CFG.infinitePayHandle);
+        cardBtn.textContent = '💳 Pagar no Cartão (Checkout InfinitePay)';
+      } else {
+        const cardMsg = 'Olá AXIORYN! Gostaria de pagar no CARTÃO via link InfinitePay o seguinte pedido:\n\n'
+          + lines + '\n\nTotal: ' + fmtBRL(s.total) + noteLine + '\n\n'
+          + 'Pode me enviar o link de pagamento InfinitePay?';
+        cardBtn.href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(cardMsg);
+      }
     }
     function renderCheckoutModal() {
       const list = document.getElementById('ckItemsList');
@@ -794,33 +874,48 @@
         list.append(row);
       }
       const s = cartSummary();
-      const txid = 'AXPED' + cart.map((i) => i.id).slice(0, 3).join('') + 'Q' + s.qty;
-      const code = buildPixBrCode(s.total, txid);
+      currentTxid = 'AXPED' + cart.map((i) => i.id).slice(0, 3).join('') + 'Q' + s.qty;
+      const code = buildPixBrCode(s.total, currentTxid);
       currentPixCode = code;
       document.getElementById('ckTotalVal').textContent = fmtBRL(s.total);
-      document.getElementById('ckBenef').textContent = 'Favorecido PIX: ' + CK_CFG.merchant + ' · ' + CK_CFG.city + ' (Ref. ' + txid + ')';
+      document.getElementById('ckBenef').textContent = 'Favorecido PIX: ' + CK_CFG.merchant + ' · ' + CK_CFG.city + ' (Ref. ' + currentTxid + ')';
       document.getElementById('ckPixCode').value = code;
       const qrBox = document.getElementById('ckQrBox');
       qrBox.innerHTML = '';
       if (window.QRCode) {
         new window.QRCode(qrBox, { text: code, width: 176, height: 176 });
       }
-      const lines = cart.map((i) => '• ' + i.qty + 'x ' + i.title + ' (' + fmtBRL(i.unitPrice * i.qty) + ')').join('\n');
-      const paidMsg = 'Olá AXIORYN! Acabei de realizar o pagamento via PIX do pedido:\n\n'
-        + lines + '\n\nTotal pago: ' + fmtBRL(s.total) + ' (Ref. ' + txid + ')\n\n'
-        + 'Segue abaixo o comprovante e meu endereço para entrega/retirada:';
-      document.getElementById('ckWaPaidBtn').href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(paidMsg);
-
-      const cardBtn = document.getElementById('ckCardBtn');
-      if (CK_CFG.infinitePayHandle) {
-        cardBtn.href = 'https://pay.infinitepay.io/' + encodeURIComponent(CK_CFG.infinitePayHandle);
-        cardBtn.textContent = '💳 Pagar no Cartão (Checkout InfinitePay)';
-      } else {
-        const cardMsg = 'Olá AXIORYN! Gostaria de pagar no CARTÃO via link InfinitePay o seguinte pedido:\n\n'
-          + lines + '\n\nTotal: ' + fmtBRL(s.total) + '\n\n'
-          + 'Pode me enviar o link de pagamento InfinitePay?';
-        cardBtn.href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(cardMsg);
-      }
+      updateCheckoutLinks();
+    }
+    function openRentModalFromBtn(btn) {
+      rentState = { title: btn.dataset.title || 'Equipamento', period: 'Diária', qty: 1 };
+      document.getElementById('rentMachineName').textContent = rentState.title;
+      document.getElementById('rentQtyVal').textContent = '1';
+      document.querySelectorAll('.period-btn').forEach((b) => b.classList.toggle('active', b.dataset.period === 'Diária'));
+      refreshRentLink();
+      document.getElementById('rentModal').classList.add('open');
+    }
+    function closeRentModal() {
+      document.getElementById('rentModal').classList.remove('open');
+    }
+    function selectRentPeriod(btn) {
+      rentState.period = btn.dataset.period || 'Diária';
+      document.querySelectorAll('.period-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      refreshRentLink();
+    }
+    function changeRentQty(delta) {
+      rentState.qty = Math.max(1, Math.min(50, rentState.qty + delta));
+      document.getElementById('rentQtyVal').textContent = String(rentState.qty);
+      refreshRentLink();
+    }
+    function refreshRentLink() {
+      const bairro = (document.getElementById('rentBairro')?.value || '').trim();
+      const msg = 'Olá AXIORYN! Gostaria de cotar ALUGUEL / LOCAÇÃO em Sorocaba:\n\n'
+        + '• Equipamento: ' + rentState.qty + 'x ' + rentState.title + '\n'
+        + '• Período: ' + rentState.period + '\n'
+        + (bairro ? ('• Obra / Contato: ' + bairro + '\n') : '')
+        + '\nPode informar disponibilidade e valor com entrega/retirada?';
+      document.getElementById('rentWaBtn').href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(msg);
     }
     function openCartCheckout() {
       if (!cart.length) return;
@@ -869,6 +964,8 @@
       else history.replaceState(null, '', window.location.pathname);
     }
     (function initHash() {
+      loadCart();
+      updateCartBar();
       const h = (window.location.hash || '').replace('#', '').toLowerCase();
       if (['vendas', 'alugueis', 'servicos'].includes(h)) setFilter(h);
     })();
