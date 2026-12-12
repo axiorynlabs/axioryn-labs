@@ -3,276 +3,485 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Digital Oficial — Vendas &amp; Aluguéis · AXIORYN AI LABS (Sorocaba/SP)</title>
+  <title>Loja Oficial AXIORYN — Vendas, Aluguéis &amp; Soluções Digitais (Sorocaba/SP)</title>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
+    :root {
+      --bg: #050914;
+      --surface: #0d1526;
+      --surface2: #111c33;
+      --border: #1e2d4a;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --gold: #facc15;
+      --purple: #c084fc;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #070c18; color: #f8fafc; }
-    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-bottom: 1px solid #334155; padding: 28px 20px 22px; text-align: center; }
-    header h1 { margin: 0; font-size: 1.7rem; color: #38bdf8; }
-    header p { margin: 8px auto 0; max-width: 720px; color: #cbd5e1; font-size: 0.95rem; }
-    .hero-ctas { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .hero-btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
-    .hero-btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
-    .hero-btn-ghost { background: rgba(148,163,184,0.14); color: #e2e8f0; border: 1px solid #475569; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #0e1b35 0%, var(--bg) 48%);
+      color: var(--text); padding-bottom: 84px;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(12,30,58,0.95) 100%);
+      border-bottom: 1px solid var(--border); padding: 30px 20px 24px; text-align: center;
+    }
+    .brand-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.32);
+      color: #7dd3fc; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    header h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.05rem); color: #ffffff; letter-spacing: -0.02em; }
+    header h1 span { color: var(--accent); }
+    header p { margin: 10px auto 0; max-width: 720px; color: #cbd5e1; font-size: 0.96rem; line-height: 1.5; }
+    .hero-ctas { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: transform .15s, box-shadow .15s;
+    }
+    .hero-btn:hover { transform: translateY(-2px); }
+    .hero-btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 8px 24px rgba(22,163,74,0.3); }
+    .hero-btn-ghost { background: rgba(148,163,184,0.12); color: #e2e8f0; border: 1px solid #334155; }
+
+    /* Barra de Confiança */
+    .trust-strip {
+      background: #0a1222; border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+      font-size: 0.82rem; color: #cbd5e1; font-weight: 600;
+    }
+    .trust-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Barra Fixa de Busca + Filtros */
     .filter-bar {
-      position: sticky; top: 0; z-index: 20; background: rgba(7, 12, 24, 0.95);
-      backdrop-filter: blur(8px); border-bottom: 1px solid #1e293b;
-      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      position: sticky; top: 0; z-index: 30; background: rgba(5, 9, 20, 0.94);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
+    .search-row { width: 100%; max-width: 720px; display: flex; gap: 8px; }
+    .search-input {
+      flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid #2b3f63;
+      background: var(--surface); color: #fff; font-size: 0.92rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.16); }
+    .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .tab-pill {
-      border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-weight: 700;
-      font-size: 0.9rem; padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: all .15s;
+      border: 1px solid #2b3f63; background: var(--surface); color: #e2e8f0; font-weight: 700;
+      font-size: 0.86rem; padding: 8px 15px; border-radius: 999px; cursor: pointer; transition: all .15s;
     }
-    .tab-pill:hover { border-color: #38bdf8; color: #ffffff; }
+    .tab-pill:hover { border-color: var(--accent); color: #ffffff; }
     .tab-pill.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
     .tab-pill.active-gold { background: #ca8a04; border-color: #facc15; color: #ffffff; }
     .tab-pill.active-purple { background: #7c3aed; border-color: #c084fc; color: #ffffff; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
-    .catalog-section { margin-bottom: 36px; }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 26px 18px 40px; }
+    .catalog-section { margin-bottom: 42px; }
     .catalog-section.hidden { display: none; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
-    h2 { color: #f8fafc; border-left: 4px solid #38bdf8; padding-left: 12px; font-size: 1.28rem; margin: 0; }
-    h2.rental-h2 { border-left-color: #facc15; }
-    h2.service-h2 { border-left-color: #c084fc; }
-    .sec-sub { color: #94a3b8; font-size: 0.86rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+    h2 { color: #f8fafc; border-left: 4px solid var(--accent); padding-left: 12px; font-size: 1.28rem; margin: 0; }
+    h2.rental-h2 { border-left-color: var(--gold); }
+    h2.service-h2 { border-left-color: var(--purple); }
+    .sec-sub { color: var(--muted); font-size: 0.86rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 20px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface) 0%, #091020 100%);
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.55); box-shadow: 0 16px 34px rgba(0,0,0,0.42); }
+    .card.hidden-search { display: none; }
     .rental-card { border-color: rgba(250, 204, 21, 0.28); }
+    .rental-card:hover { border-color: rgba(250, 204, 21, 0.72); }
     .service-card { border-color: rgba(192, 132, 252, 0.35); }
-    .img-box { background: #ffffff; height: 210px; display: flex; align-items: center; justify-content: center; padding: 12px; }
-    .img-box img { max-width: 100%; max-height: 186px; object-fit: contain; }
+    .img-box {
+      position: relative; background: #ffffff; height: 215px; display: flex; align-items: center;
+      justify-content: center; padding: 14px; cursor: zoom-in; overflow: hidden;
+    }
+    .img-box img { max-width: 100%; max-height: 188px; object-fit: contain; transition: transform .22s ease; }
+    .img-box-cover { padding: 0; }
+    .img-box-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .card:hover .img-box img { transform: scale(1.04); }
+    .feat-ribbon {
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      background: linear-gradient(135deg, #ea580c, #dc2626); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(220,38,38,0.4);
+    }
+    .feat-purple { background: linear-gradient(135deg, #7c3aed, #4f46e5); box-shadow: 0 4px 12px rgba(124,58,237,0.4); }
+    .zoom-hint {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #fff;
+      font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; opacity: 0.8;
+    }
     .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-    .tag { display: inline-block; align-self: flex-start; background: rgba(52,211,153,0.15); color: #34d399; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .tag-gold { background: rgba(250,204,21,0.16); color: #facc15; }
-    .tag-purple { background: rgba(192,132,252,0.18); color: #d8b4fe; }
+    .tag { display: inline-block; align-self: flex-start; background: rgba(34,197,94,0.14); color: #4ade80; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .tag-gold { background: rgba(250,204,21,0.16); color: #fde047; }
+    .tag-purple { background: rgba(192,132,252,0.18); color: #e9d5ff; }
     .card h3 { margin: 0 0 10px; font-size: 0.98rem; line-height: 1.4; color: #f1f5f9; flex: 1; }
-    .card p { margin: 0 0 12px; font-size: 0.86rem; color: #94a3b8; line-height: 1.5; flex: 1; }
+    .card p { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; flex: 1; }
     .period-pill { font-size: 0.78rem; color: #fde047; font-weight: 700; margin-bottom: 12px; }
-    .price { font-size: 1.35rem; font-weight: 800; color: #34d399; margin-bottom: 12px; }
-    .price small { font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
+    .price { font-size: 1.42rem; font-weight: 800; color: #4ade80; margin-bottom: 12px; }
+    .price small { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+    .card-btn-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; }
     .btn {
       display: block; width: 100%; text-align: center; background: #0284c7; color: #fff;
-      text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 14px;
-      border-radius: 8px; border: none; cursor: pointer;
+      text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 10px 12px;
+      border-radius: 9px; border: none; cursor: pointer; transition: filter .15s, transform .12s;
     }
-    .btn-gold { background: #ca8a04; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: linear-gradient(135deg, #ca8a04, #b45309); }
     .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
     .btn-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-    .btn-outline-light { background: transparent; border: 1px solid #475569; color: #e2e8f0; }
-    footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.82rem; border-top: 1px solid #1e293b; }
+    .btn-outline-light { background: rgba(30,41,59,0.7); border: 1px solid #475569; color: #e2e8f0; }
 
-    /* Modal Checkout PIX + InfinitePay */
+    /* Como Comprar em 3 Passos */
+    .how-box {
+      background: linear-gradient(135deg, #0d1629 0%, #101e38 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px 20px; margin-top: 10px;
+    }
+    .how-box h3 { margin: 0 0 16px; text-align: center; font-size: 1.15rem; color: #f8fafc; }
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .how-step { background: rgba(7,12,24,0.65); border: 1px solid #1e293b; border-radius: 12px; padding: 14px; text-align: center; }
+    .how-num {
+      width: 32px; height: 32px; border-radius: 999px; background: rgba(56,189,248,0.18);
+      color: var(--accent); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .how-step strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
+    .how-step span { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    footer { text-align: center; padding: 26px 16px; color: #64748b; font-size: 0.82rem; border-top: 1px solid #1e293b; margin-top: 28px; }
+
+    /* Barra Flutuante do Carrinho */
+    .cart-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 60;
+      width: calc(100% - 28px); max-width: 560px; background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid #38bdf8; border-radius: 16px; padding: 12px 16px;
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+    }
+    .cart-bar.visible { display: flex; }
+    .cart-bar-info strong { display: block; font-size: 0.96rem; color: #4ade80; }
+    .cart-bar-info span { font-size: 0.78rem; color: #cbd5e1; }
+    .cart-bar-btn {
+      background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: none;
+      border-radius: 10px; padding: 11px 16px; font-weight: 800; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Botão Flutuante WhatsApp */
+    .wa-fab {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: #16a34a; color: #fff; text-decoration: none; font-weight: 800; font-size: 0.86rem;
+      padding: 12px 16px; border-radius: 999px; box-shadow: 0 10px 26px rgba(22,163,74,0.45);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wa-fab:hover { background: #15803d; }
+
+    /* Modal Checkout PIX + InfinitePay (Multi-itens) */
     .ck-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
-      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(6px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .ck-backdrop.open { display: flex; }
     .ck-box {
-      width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+      width: 100%; max-width: 470px; max-height: 92vh; overflow-y: auto;
       background: #0f172a; border: 1px solid #334155; border-radius: 18px; padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); text-align: center;
     }
-    .ck-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; text-align: left; }
-    .ck-head h3 { margin: 0; font-size: 1.05rem; color: #38bdf8; }
+    .ck-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; text-align: left; }
+    .ck-head h3 { margin: 0; font-size: 1.08rem; color: #38bdf8; }
     .ck-close { background: #1e293b; border: 1px solid #475569; color: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 700; }
-    .ck-prod { font-size: 0.92rem; color: #f1f5f9; font-weight: 700; margin-bottom: 12px; }
-    .ck-qty-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
-    .ck-qty-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
-    .ck-total { font-size: 1.55rem; font-weight: 800; color: #34d399; margin-bottom: 10px; }
-    .ck-qr-wrap { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 10px; }
+    .ck-items-list { text-align: left; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 185px; overflow-y: auto; }
+    .ck-item-row {
+      background: #070c18; border: 1px solid #1e293b; border-radius: 10px; padding: 8px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem;
+    }
+    .ck-item-name { flex: 1; color: #f1f5f9; font-weight: 600; }
+    .ck-item-ctrl { display: flex; align-items: center; gap: 6px; }
+    .ck-mini-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; font-weight: 800; cursor: pointer; }
+    .ck-total { font-size: 1.65rem; font-weight: 800; color: #4ade80; margin: 6px 0 10px; }
+    .ck-qr-wrap { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 8px; }
     .ck-benef { font-size: 0.78rem; color: #94a3b8; margin-bottom: 10px; }
     .ck-code {
       width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155;
-      background: #070c18; color: #cbd5e1; font-size: 0.75rem; margin-bottom: 10px;
+      background: #070c18; color: #cbd5e1; font-size: 0.74rem; margin-bottom: 10px;
     }
     .ck-actions { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Modal Zoom Foto */
+    .zoom-modal {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.92); z-index: 120;
+      display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+    }
+    .zoom-modal.open { display: flex; }
+    .zoom-modal img { max-width: 94vw; max-height: 86vh; border-radius: 14px; background: #fff; padding: 10px; object-fit: contain; }
   </style>
 </head>
 <body>
   <header>
-    <h1>📦 CATÁLOGO OFICIAL — AXIORYN AI LABS</h1>
-    <p>Compre direto pelo site com <strong>QR Code PIX</strong> ou <strong>Cartão (InfinitePay)</strong>, ou solicite cotação de <strong>Aluguel / Locação</strong> em Sorocaba pelo WhatsApp.</p>
+    <div class="brand-badge">⚡ AXIORYN AI LABS · SOROCABA/SP · LOJA OFICIAL</div>
+    <h1>Vendas, <span>Aluguéis p/ Obra</span> &amp; Soluções Digitais</h1>
+    <p>Adicione quantos itens quiser ao carrinho, pague direto com <strong>QR Code PIX</strong> ou solicite o <strong>Link Cartão InfinitePay</strong> no WhatsApp.</p>
     <div class="hero-ctas">
-      <a class="hero-btn hero-btn-green" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%20AI%20LABS%21%20Gostaria%20de%20falar%20com%20um%20consultor%20sobre%20o%20cat%C3%A1logo." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
-      <a class="hero-btn hero-btn-ghost" href="./demo.html">✨ Testar Amostra Interativa</a>
-      <a class="hero-btn hero-btn-ghost" href="../">🏢 Recepção Virtual 3D</a>
+      <a class="hero-btn hero-btn-green" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%20AI%20LABS%21%20Gostaria%20de%20falar%20com%20um%20consultor%20sobre%20o%20cat%C3%A1logo." target="_blank" rel="noopener noreferrer">💬 Atendimento WhatsApp</a>
+      <a class="hero-btn hero-btn-ghost" href="./demo.html">✨ Amostra Interativa</a>
+      <a class="hero-btn hero-btn-ghost" href="../">🏢 Recepção 3D</a>
     </div>
   </header>
 
-  <nav class="filter-bar" aria-label="Filtrar catálogo">
-    <button type="button" class="tab-pill active" data-filter="all" onclick="setFilter('all')">📋 Tudo (22)</button>
-    <button type="button" class="tab-pill" data-filter="vendas" onclick="setFilter('vendas')">🛒 Vendas (15)</button>
-    <button type="button" class="tab-pill" data-filter="alugueis" onclick="setFilter('alugueis')">🏗️ Aluguéis / Locação (6)</button>
-    <button type="button" class="tab-pill" data-filter="servicos" onclick="setFilter('servicos')">✨ Soluções Digitais (1)</button>
+  <div class="trust-strip">
+    <span class="trust-item">🔒 PIX Oficial (Banco Central)</span>
+    <span class="trust-item">💳 Cartão via InfinitePay</span>
+    <span class="trust-item">📍 Sorocaba/SP · CNPJ MEI</span>
+    <span class="trust-item">⚡ Entrega &amp; Retirada Combinada</span>
+  </div>
+
+  <nav class="filter-bar" aria-label="Buscar e filtrar catálogo">
+    <div class="search-row">
+      <input id="catalogSearch" class="search-input" type="search" placeholder="🔍 Buscar produto, EPI, ferramenta ou equipamento..." oninput="filterSearch(this.value)" />
+    </div>
+    <div class="tabs-row">
+      <button type="button" class="tab-pill active" data-filter="all" onclick="setFilter('all')">📋 Tudo (22)</button>
+      <button type="button" class="tab-pill" data-filter="vendas" onclick="setFilter('vendas')">🛒 Vendas (15)</button>
+      <button type="button" class="tab-pill" data-filter="alugueis" onclick="setFilter('alugueis')">🏗️ Aluguéis (6)</button>
+      <button type="button" class="tab-pill" data-filter="servicos" onclick="setFilter('servicos')">✨ Soluções Digitais (1)</button>
+    </div>
   </nav>
 
   <main class="wrap">
     <section id="sec-vendas" class="catalog-section" data-section="vendas">
       <div class="section-head">
-        <h2>🛒 PRODUTOS PARA VENDA (15 itens · Compra Direta c/ PIX ou Cartão)</h2>
-        <span class="sec-sub">Clique em Comprar Agora para gerar seu QR Code PIX na hora ou pedir link InfinitePay no cartão</span>
+        <h2>🛒 PRODUTOS PARA VENDA (15 itens · Compra Direta)</h2>
+        <span class="sec-sub">Toque na foto para ampliar · Adicione ao carrinho ou compre agora em 1 clique</span>
       </div>
       <div class="grid">
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="arvore natal 1,5 metros 600 galhos volumosa pinheiro arvore natal 1,5 metros 600 galhos volumosa pinheiro natalino verde base de metal reforçad venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_1.jpg" alt="Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro</h3>
-                <div class="price">R$ 59,19 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="1" data-title="Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro" data-price="59.19" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 59,19 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="1" data-title="Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro" data-price="59.19" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="1" data-title="Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro" data-price="59.19" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="jogo talheres faqueiro búzios aço inox 24 peças tramontina jogo talheres faqueiro búzios aço inox 24 peças tramontina venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                <span class="feat-ribbon">🔥 Destaque</span>
                 <img src="./img/prod_2.jpg" alt="Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina</h3>
-                <div class="price">R$ 49,05 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="2" data-title="Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina" data-price="49.05" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 49,05 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="2" data-title="Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina" data-price="49.05" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="2" data-title="Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina" data-price="49.05" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="blister triplo pokémon me05 escuridão absoluta blister triplo pokémon me05 escuridão absoluta venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_3.jpg" alt="Blister Triplo Pokémon ME05 Escuridão Absoluta" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Blister Triplo Pokémon ME05 Escuridão Absoluta</h3>
-                <div class="price">R$ 21,05 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="3" data-title="Blister Triplo Pokémon ME05 Escuridão Absoluta" data-price="21.05" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 21,05 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="3" data-title="Blister Triplo Pokémon ME05 Escuridão Absoluta" data-price="21.05" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="3" data-title="Blister Triplo Pokémon ME05 Escuridão Absoluta" data-price="21.05" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="papel fotográfico adesivo a4 branco glossy masterprint 130g papel fotográfico adesivo a4 branco glossy masterprint 130g com 50 folhas venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_4.jpg" alt="Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g</h3>
-                <div class="price">R$ 14,35 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="4" data-title="Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g" data-price="14.35" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 14,35 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="4" data-title="Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g" data-price="14.35" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="4" data-title="Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g" data-price="14.35" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="suporte tv fixo universal 10&quot; a 100&quot; polegadas forte para suporte tv fixo universal 10&quot; a 100&quot; polegadas forte para todas as marcas venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_5.jpg" alt="Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para</h3>
-                <div class="price">R$ 5,98 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="5" data-title="Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para" data-price="5.98" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 5,98 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="5" data-title="Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para" data-price="5.98" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="5" data-title="Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para" data-price="5.98" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="kit 10 fita adesiva embalagem durex caixa 45mm x 500m kit 10 fita adesiva embalagem durex caixa 45mm x 500m transparente venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                <span class="feat-ribbon">🔥 Destaque</span>
                 <img src="./img/prod_6.jpg" alt="Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m</h3>
-                <div class="price">R$ 60,21 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="6" data-title="Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m" data-price="60.21" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 60,21 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="6" data-title="Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m" data-price="60.21" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="6" data-title="Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m" data-price="60.21" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="carregador de bateria 12v 6a bivolt inteligente carro moto carregador de bateria 12v 6a bivolt inteligente carro moto caminhão automotivo 4ah a 100ah venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_7.jpg" alt="Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto</h3>
-                <div class="price">R$ 29,61 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="7" data-title="Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto" data-price="29.61" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 29,61 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="7" data-title="Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto" data-price="29.61" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="7" data-title="Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto" data-price="29.61" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="capa de porta natal papai noel sublimado para decoração em capa de porta natal papai noel sublimado para decoração em tecido 0,80x2,10m veste fácil venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_8.jpg" alt="Capa De Porta Natal Papai Noel Sublimado Para Decoração Em" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Capa De Porta Natal Papai Noel Sublimado Para Decoração Em</h3>
-                <div class="price">R$ 26,99 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="8" data-title="Capa De Porta Natal Papai Noel Sublimado Para Decoração Em" data-price="26.99" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 26,99 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="8" data-title="Capa De Porta Natal Papai Noel Sublimado Para Decoração Em" data-price="26.99" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="8" data-title="Capa De Porta Natal Papai Noel Sublimado Para Decoração Em" data-price="26.99" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="filamento 3d petg branco premium resistente impressora 3d filamento 3d petg branco premium resistente impressora 3d master print 1,75mm - 1kg venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_9.jpg" alt="Filamento 3D Petg Branco Premium Resistente Impressora 3D" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Filamento 3D Petg Branco Premium Resistente Impressora 3D</h3>
-                <div class="price">R$ 45,88 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="9" data-title="Filamento 3D Petg Branco Premium Resistente Impressora 3D" data-price="45.88" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 45,88 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="9" data-title="Filamento 3D Petg Branco Premium Resistente Impressora 3D" data-price="45.88" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="9" data-title="Filamento 3D Petg Branco Premium Resistente Impressora 3D" data-price="45.88" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="pilha alcalina aa pequena duracell com 4 unidades pilha alcalina aa pequena duracell com 4 unidades venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_10.jpg" alt="Pilha Alcalina Aa Pequena Duracell Com 4 Unidades" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Pilha Alcalina Aa Pequena Duracell Com 4 Unidades</h3>
-                <div class="price">R$ 14,84 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="10" data-title="Pilha Alcalina Aa Pequena Duracell Com 4 Unidades" data-price="14.84" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 14,84 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="10" data-title="Pilha Alcalina Aa Pequena Duracell Com 4 Unidades" data-price="14.84" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="10" data-title="Pilha Alcalina Aa Pequena Duracell Com 4 Unidades" data-price="14.84" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="fone de ouvido soundcore by anker p20i graves poderosos e fone de ouvido soundcore by anker p20i graves poderosos e impactantes bluetooth 5.3 30h de venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_11.jpg" alt="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e</h3>
-                <div class="price">R$ 68,32 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="11" data-title="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e" data-price="68.32" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 68,32 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="11" data-title="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e" data-price="68.32" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="11" data-title="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e" data-price="68.32" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="telha pvc plan precon 2.42x0.88m terracota telha pvc plan precon 2.42x0.88m terracota venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                
                 <img src="./img/prod_12.jpg" alt="Telha Pvc Plan Precon 2.42x0.88m Terracota" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Telha Pvc Plan Precon 2.42x0.88m Terracota</h3>
-                <div class="price">R$ 7,15 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="12" data-title="Telha Pvc Plan Precon 2.42x0.88m Terracota" data-price="7.15" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 7,15 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="12" data-title="Telha Pvc Plan Precon 2.42x0.88m Terracota" data-price="7.15" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="12" data-title="Telha Pvc Plan Precon 2.42x0.88m Terracota" data-price="7.15" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="tapete higiênico para cachorro descartável alta absorção tapete higiênico para cachorro descartável alta absorção 60x60 60 unidades secagem rápida venda produto">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
+                <span class="feat-ribbon">🔥 Destaque</span>
                 <img src="./img/prod_13.jpg" alt="Tapete Higiênico Para Cachorro Descartável Alta Absorção" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Tapete Higiênico Para Cachorro Descartável Alta Absorção</h3>
-                <div class="price">R$ 46,03 <small>/ un.</small></div>
-                <button type="button" class="btn btn-green" data-id="13" data-title="Tapete Higiênico Para Cachorro Descartável Alta Absorção" data-price="46.03" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
+                <div class="price">R$ 46,03 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="card-btn-row">
+                  <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="13" data-title="Tapete Higiênico Para Cachorro Descartável Alta Absorção" data-price="46.03" onclick="addToCartFromBtn(this)">＋ Carrinho</button>
+                  <button type="button" class="btn btn-green" data-id="13" data-title="Tapete Higiênico Para Cachorro Descartável Alta Absorção" data-price="46.03" onclick="buyNowFromBtn(this)">⚡ Comprar</button>
+                </div>
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="materiais de construção, ferramentas &amp; abrasivos (venda) discos de corte, brocas, parafusos, ferramentas elétricas/manuais e insumos para obras e indústrias. venda b2b construcao epi">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
                 <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Materiais de Construção, Ferramentas &amp; Abrasivos (Venda)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 Venda · Atacado &amp; Varejo</span>
@@ -282,9 +491,10 @@
               </div>
             </article>
             
-            <article class="card">
-              <div class="img-box">
+            <article class="card" data-search="epis — equipamentos de proteção individual com ca (venda) luvas, botinas de segurança, capacetes, óculos, protetores auriculares e cintos nr-35. venda b2b construcao epi">
+              <div class="img-box" onclick="openZoom(this.querySelector('img'))">
                 <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="EPIs — Equipamentos de Proteção Individual com CA (Venda)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag">🛒 Venda · Atacado &amp; Varejo</span>
@@ -298,84 +508,90 @@
 
     <section id="sec-alugueis" class="catalog-section" data-section="alugueis">
       <div class="section-head">
-        <h2 class="rental-h2">🏗️ EQUIPAMENTOS PARA ALUGUEL (6 categorias · Locação p/ Obra)</h2>
-        <span class="sec-sub">Diária, semanal ou mensal em Sorocaba e região · Entrega e retirada sob cotação</span>
+        <h2 class="rental-h2">🏗️ EQUIPAMENTOS PARA ALUGUEL (6 máquinas · Locação p/ Obra)</h2>
+        <span class="sec-sub">Diária, semanal ou mensal em Sorocaba e região · Entrega e retirada na obra</span>
       </div>
       <div class="grid">
-            <article class="card rental-card">
-              <div class="img-box">
-                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Martelete Rompedor 10kg / 16kg" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card rental-card" data-search="martelete rompedor 10kg / 16kg ideal para demolição de concreto, pisos e vigas. ponteiros e talhadeiras inclusos sob consulta. aluguel locacao obra">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <img src="./img/rent_martelete.jpg" alt="Martelete Rompedor 10kg / 16kg" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
                 <h3>Martelete Rompedor 10kg / 16kg</h3>
                 <p>Ideal para demolição de concreto, pisos e vigas. Ponteiros e talhadeiras inclusos sob consulta.</p>
-                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
                 <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Martelete%20Rompedor%2010kg%20/%2016kg%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
-            <article class="card rental-card">
-              <div class="img-box">
-                <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Betoneira 400 Litros Monofásica" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card rental-card" data-search="betoneira 400 litros monofásica alta produtividade para concreto e argamassa com entrega e retirada direto na obra em sorocaba. aluguel locacao obra">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <img src="./img/rent_betoneira.jpg" alt="Betoneira 400 Litros Monofásica" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
                 <h3>Betoneira 400 Litros Monofásica</h3>
                 <p>Alta produtividade para concreto e argamassa com entrega e retirada direto na obra em Sorocaba.</p>
-                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
                 <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Betoneira%20400%20Litros%20Monof%C3%A1sica%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
-            <article class="card rental-card">
-              <div class="img-box">
-                <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="Torre de Andaime Tubular + Piso Metálico" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card rental-card" data-search="torre de andaime tubular + piso metálico módulos 1,0m x 1,0m ou 1,5m x 1,0m com rodízios, sapatas e guarda-corpo conforme nr-18. aluguel locacao obra">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <img src="./img/rent_andaime.jpg" alt="Torre de Andaime Tubular + Piso Metálico" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
                 <h3>Torre de Andaime Tubular + Piso Metálico</h3>
                 <p>Módulos 1,0m x 1,0m ou 1,5m x 1,0m com rodízios, sapatas e guarda-corpo conforme NR-18.</p>
-                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
                 <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Torre%20de%20Andaime%20Tubular%20%2B%20Piso%20Met%C3%A1lico%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
-            <article class="card rental-card">
-              <div class="img-box">
-                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Compactador de Solo (Sapo) 4 Tempos" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card rental-card" data-search="compactador de solo (sapo) 4 tempos compactação de valas, fundações e pisos industriais com motor revisado pronto para uso. aluguel locacao obra">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <img src="./img/rent_compactador.jpg" alt="Compactador de Solo (Sapo) 4 Tempos" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
                 <h3>Compactador de Solo (Sapo) 4 Tempos</h3>
                 <p>Compactação de valas, fundações e pisos industriais com motor revisado pronto para uso.</p>
-                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
                 <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Compactador%20de%20Solo%20%28Sapo%29%204%20Tempos%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
-            <article class="card rental-card">
-              <div class="img-box">
-                <img src="./img/supply-tile-cutter-DBHRYfN_.jpg" alt="Escoras Metálicas Reguláveis (Lote)" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card rental-card" data-search="escoras metálicas reguláveis (lote) lotes a partir de 10 unidades para escoramento de lajes e vigas com regulagem milimétrica. aluguel locacao obra">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <img src="./img/rent_escoras.jpg" alt="Escoras Metálicas Reguláveis (Lote)" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag tag-gold">🏗️ Locação · Semanal / Mensal</span>
                 <h3>Escoras Metálicas Reguláveis (Lote)</h3>
                 <p>Lotes a partir de 10 unidades para escoramento de lajes e vigas com regulagem milimétrica.</p>
-                <div class="period-pill">⏱️ Semanal · Mensal</div>
+                <div class="period-pill">⏱️ Semanal · Mensal · Entrega Sorocaba</div>
                 <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Escoras%20Met%C3%A1licas%20Regul%C3%A1veis%20%28Lote%29%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
-            <article class="card rental-card">
-              <div class="img-box">
-                <img src="./img/supply-toolbox-CEynYHJX.jpg" alt="Gerador de Energia / Cortadora de Piso / Serra Cliper" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card rental-card" data-search="gerador de energia / cortadora de piso / serra cliper equipamentos pesados sob cotação rápida para obras, eventos e manutenção industrial em sorocaba. aluguel locacao obra">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <img src="./img/rent_gerador.jpg" alt="Gerador de Energia / Cortadora de Piso / Serra Cliper" loading="lazy" />
+                <span class="zoom-hint">🔍</span>
               </div>
               <div class="card-body">
                 <span class="tag tag-gold">🏗️ Locação · Diária / Semanal / Mensal</span>
                 <h3>Gerador de Energia / Cortadora de Piso / Serra Cliper</h3>
                 <p>Equipamentos pesados sob cotação rápida para obras, eventos e manutenção industrial em Sorocaba.</p>
-                <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
+                <div class="period-pill">⏱️ Diária · Semanal · Mensal · Entrega Sorocaba</div>
                 <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Gerador%20de%20Energia%20/%20Cortadora%20de%20Piso%20/%20Serra%20Cliper%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
@@ -388,9 +604,10 @@
         <span class="sec-sub">Sem mensalidade · Só paga se testar e aprovar</span>
       </div>
       <div class="grid">
-            <article class="card service-card">
-              <div class="img-box">
-                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <article class="card service-card" data-search="combo presença local: catálogo whatsapp + google maps + placa qr implantamos o catálogo de orçamento no whatsapp da sua empresa, atualizamos seu perfil no google e entregamos a placa qr de avaliações reais. pagamento único sem mensalidade (só paga se aprovar). catalogo google maps qr code 199">
+              <div class="img-box img-box-cover" onclick="openZoom(this.querySelector('img'))">
+                <span class="feat-ribbon feat-purple">✨ Sem Mensalidade</span>
+                <img src="./img/supply-drill-BbrFihiF.jpg" alt="Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR" loading="lazy" />
               </div>
               <div class="card-body">
                 <span class="tag tag-purple">✨ Serviço Digital · R$ 199,00 único</span>
@@ -398,28 +615,56 @@
                 <p>Implantamos o Catálogo de Orçamento no WhatsApp da sua empresa, atualizamos seu Perfil no Google e entregamos a Placa QR de Avaliações Reais. Pagamento único sem mensalidade (só paga se aprovar).</p>
                 <div class="price">R$ 199,00 <small>pagamento único</small></div>
                 <a class="btn btn-outline-light" href="./demo.html" style="margin-bottom:8px;">✨ Testar Demonstração Interativa</a>
-                <button type="button" class="btn btn-green" data-id="199" data-title="Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR" data-price="199.00" onclick="openCheckoutFromBtn(this)">⚡ Contratar Agora (PIX / Cartão)</button>
+                <button type="button" class="btn btn-green" data-id="199" data-title="Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR" data-price="199.00" onclick="buyNowFromBtn(this)">⚡ Contratar Agora (PIX / Cartão)</button>
               </div>
             </article>
             </div>
+    </section>
+
+    <section class="how-box">
+      <h3>✅ Como comprar na AXIORYN em 3 passos simples</h3>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <strong>Escolha os produtos</strong>
+          <span>Clique em <b>＋ Carrinho</b> para juntar vários itens ou em <b>⚡ Comprar</b> direto no produto desejado.</span>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <strong>Pague no PIX ou Cartão</strong>
+          <span>Escaneie o <b>QR Code PIX</b> na hora (valor exato) ou toque em <b>Link InfinitePay</b> para pagar no cartão.</span>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <strong>Receba ou retire em Sorocaba</strong>
+          <span>Envie o comprovante no WhatsApp com seu endereço para combinarmos a entrega rápida ou retirada.</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>AXIORYN AI LABS · Sorocaba/SP · WhatsApp: (15) 99141-9420 · contato.axioryn@gmail.com</footer>
 
-  <!-- MODAL CHECKOUT PIX + INFINITEPAY -->
+  <!-- BARRA FLUTUANTE DO CARRINHO -->
+  <div id="cartBar" class="cart-bar">
+    <div class="cart-bar-info">
+      <strong id="cartBarTotal">R$ 0,00</strong>
+      <span id="cartBarCount">0 itens no carrinho</span>
+    </div>
+    <button type="button" class="cart-bar-btn" onclick="openCartCheckout()">⚡ Finalizar PIX / Cartão</button>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a id="waFab" class="wa-fab" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Estou%20no%20cat%C3%A1logo%20digital%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer">💬 Dúvidas? WhatsApp</a>
+
+  <!-- MODAL CHECKOUT PIX + INFINITEPAY (MULTI-ITENS) -->
   <div id="ckModal" class="ck-backdrop" onclick="if(event.target===this) closeCheckout()">
     <div class="ck-box">
       <div class="ck-head">
-        <h3>⚡ Compra Rápida — AXIORYN</h3>
+        <h3>⚡ Finalizar Pedido — AXIORYN</h3>
         <button type="button" class="ck-close" onclick="closeCheckout()">✕</button>
       </div>
-      <div id="ckProdName" class="ck-prod"></div>
-      <div class="ck-qty-row">
-        <button type="button" class="ck-qty-btn" onclick="changeQty(-1)">−</button>
-        <span>Qtd: <strong id="ckQtyVal">1</strong></span>
-        <button type="button" class="ck-qty-btn" onclick="changeQty(1)">＋</button>
-      </div>
+      <div id="ckItemsList" class="ck-items-list"></div>
       <div id="ckTotalVal" class="ck-total">R$ 0,00</div>
       <div class="ck-qr-wrap"><div id="ckQrBox"></div></div>
       <div id="ckBenef" class="ck-benef"></div>
@@ -432,9 +677,15 @@
     </div>
   </div>
 
+  <!-- MODAL ZOOM DA FOTO -->
+  <div id="zoomModal" class="zoom-modal" onclick="this.classList.remove('open')">
+    <img id="zoomImg" src="" alt="Visualização ampliada" />
+  </div>
+
   <script>
     const CK_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "infinitePayHandle": ""};
-    let ckState = { id: 0, title: '', unitPrice: 0, qty: 1, pixCode: '' };
+    let cart = []; // [{ id, title, unitPrice, qty }]
+    let currentPixCode = '';
 
     function emvField(id, val) {
       const s = String(val);
@@ -472,14 +723,81 @@
     function fmtBRL(v) {
       return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
-    function refreshCheckout() {
-      const total = Math.round(ckState.unitPrice * ckState.qty * 100) / 100;
-      const txid = 'AXCAT' + ckState.id + 'Q' + ckState.qty;
-      const code = buildPixBrCode(total, txid);
-      ckState.pixCode = code;
-      document.getElementById('ckProdName').textContent = ckState.title;
-      document.getElementById('ckQtyVal').textContent = String(ckState.qty);
-      document.getElementById('ckTotalVal').textContent = fmtBRL(total);
+    function cartSummary() {
+      const qty = cart.reduce((a, i) => a + i.qty, 0);
+      const total = Math.round(cart.reduce((a, i) => a + i.unitPrice * i.qty, 0) * 100) / 100;
+      return { qty, total };
+    }
+    function updateCartBar() {
+      const bar = document.getElementById('cartBar');
+      const fab = document.getElementById('waFab');
+      const s = cartSummary();
+      if (s.qty > 0) {
+        document.getElementById('cartBarTotal').textContent = fmtBRL(s.total);
+        document.getElementById('cartBarCount').textContent = s.qty + (s.qty === 1 ? ' item no carrinho' : ' itens no carrinho');
+        bar.classList.add('visible');
+        if (fab) fab.style.bottom = '86px';
+      } else {
+        bar.classList.remove('visible');
+        if (fab) fab.style.bottom = '20px';
+      }
+    }
+    function addItemToCart(id, title, unitPrice) {
+      const found = cart.find((i) => i.id === id);
+      if (found) found.qty = Math.min(50, found.qty + 1);
+      else cart.push({ id, title, unitPrice: Number(unitPrice), qty: 1 });
+      updateCartBar();
+    }
+    function addToCartFromBtn(btn) {
+      addItemToCart(Number(btn.dataset.id || 0), btn.dataset.title || '', Number(btn.dataset.price || 0));
+      const old = btn.textContent;
+      btn.textContent = '✔ Adicionado';
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }
+    function buyNowFromBtn(btn) {
+      const id = Number(btn.dataset.id || 0);
+      const title = btn.dataset.title || '';
+      const price = Number(btn.dataset.price || 0);
+      if (!cart.find((i) => i.id === id)) addItemToCart(id, title, price);
+      openCartCheckout();
+    }
+    function changeCartItem(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      updateCartBar();
+      if (!cart.length) { closeCheckout(); return; }
+      renderCheckoutModal();
+    }
+    function renderCheckoutModal() {
+      const list = document.getElementById('ckItemsList');
+      list.innerHTML = '';
+      for (const item of cart) {
+        const row = document.createElement('div');
+        row.className = 'ck-item-row';
+        const nm = document.createElement('span');
+        nm.className = 'ck-item-name';
+        nm.textContent = item.title + ' (' + fmtBRL(item.unitPrice) + ')';
+        const ctrl = document.createElement('div');
+        ctrl.className = 'ck-item-ctrl';
+        const bMinus = document.createElement('button');
+        bMinus.type = 'button'; bMinus.className = 'ck-mini-btn'; bMinus.textContent = '−';
+        bMinus.onclick = () => changeCartItem(item.id, -1);
+        const q = document.createElement('strong');
+        q.textContent = String(item.qty);
+        const bPlus = document.createElement('button');
+        bPlus.type = 'button'; bPlus.className = 'ck-mini-btn'; bPlus.textContent = '＋';
+        bPlus.onclick = () => changeCartItem(item.id, 1);
+        ctrl.append(bMinus, q, bPlus);
+        row.append(nm, ctrl);
+        list.append(row);
+      }
+      const s = cartSummary();
+      const txid = 'AXPED' + cart.map((i) => i.id).slice(0, 3).join('') + 'Q' + s.qty;
+      const code = buildPixBrCode(s.total, txid);
+      currentPixCode = code;
+      document.getElementById('ckTotalVal').textContent = fmtBRL(s.total);
       document.getElementById('ckBenef').textContent = 'Favorecido PIX: ' + CK_CFG.merchant + ' · ' + CK_CFG.city + ' (Ref. ' + txid + ')';
       document.getElementById('ckPixCode').value = code;
       const qrBox = document.getElementById('ckQrBox');
@@ -487,9 +805,9 @@
       if (window.QRCode) {
         new window.QRCode(qrBox, { text: code, width: 176, height: 176 });
       }
+      const lines = cart.map((i) => '• ' + i.qty + 'x ' + i.title + ' (' + fmtBRL(i.unitPrice * i.qty) + ')').join('\n');
       const paidMsg = 'Olá AXIORYN! Acabei de realizar o pagamento via PIX do pedido:\n\n'
-        + '• ' + ckState.qty + 'x ' + ckState.title + '\n'
-        + '• Valor total: ' + fmtBRL(total) + ' (Ref. ' + txid + ')\n\n'
+        + lines + '\n\nTotal pago: ' + fmtBRL(s.total) + ' (Ref. ' + txid + ')\n\n'
         + 'Segue abaixo o comprovante e meu endereço para entrega/retirada:';
       document.getElementById('ckWaPaidBtn').href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(paidMsg);
 
@@ -499,38 +817,41 @@
         cardBtn.textContent = '💳 Pagar no Cartão (Checkout InfinitePay)';
       } else {
         const cardMsg = 'Olá AXIORYN! Gostaria de pagar no CARTÃO via link InfinitePay o seguinte pedido:\n\n'
-          + '• ' + ckState.qty + 'x ' + ckState.title + '\n'
-          + '• Valor total: ' + fmtBRL(total) + '\n\n'
+          + lines + '\n\nTotal: ' + fmtBRL(s.total) + '\n\n'
           + 'Pode me enviar o link de pagamento InfinitePay?';
         cardBtn.href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(cardMsg);
       }
     }
-    function openCheckoutFromBtn(btn) {
-      openCheckout(Number(btn.dataset.id || 0), btn.dataset.title || '', Number(btn.dataset.price || 0));
-    }
-    function openCheckout(id, title, unitPrice) {
-      ckState = { id, title, unitPrice: Number(unitPrice), qty: 1, pixCode: '' };
-      refreshCheckout();
+    function openCartCheckout() {
+      if (!cart.length) return;
+      renderCheckoutModal();
       document.getElementById('ckModal').classList.add('open');
     }
     function closeCheckout() {
       document.getElementById('ckModal').classList.remove('open');
     }
-    function changeQty(delta) {
-      ckState.qty = Math.max(1, Math.min(50, ckState.qty + delta));
-      refreshCheckout();
-    }
     async function copyPixCode() {
       const btn = document.getElementById('ckCopyBtn');
       try {
-        await navigator.clipboard.writeText(ckState.pixCode);
+        await navigator.clipboard.writeText(currentPixCode);
         btn.textContent = '✔ PIX Copia e Cola Copiado!';
         setTimeout(() => { btn.textContent = '📋 Copiar PIX Copia e Cola'; }, 2500);
       } catch {
         document.getElementById('ckPixCode').select();
       }
     }
-
+    function openZoom(imgEl) {
+      if (!imgEl || !imgEl.src) return;
+      document.getElementById('zoomImg').src = imgEl.src;
+      document.getElementById('zoomModal').classList.add('open');
+    }
+    function filterSearch(raw) {
+      const q = (raw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      document.querySelectorAll('.card').forEach((card) => {
+        const hay = (card.dataset.search || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        card.classList.toggle('hidden-search', Boolean(q) && !hay.includes(q));
+      });
+    }
     function setFilter(mode) {
       document.querySelectorAll('.catalog-section').forEach((sec) => {
         const show = mode === 'all' || sec.dataset.section === mode;
