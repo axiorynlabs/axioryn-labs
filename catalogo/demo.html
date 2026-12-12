@@ -208,7 +208,7 @@
       box.style.display = 'block';
       box.textContent = '✅ Mensagem gerada automaticamente (é exatamente isso que chega no WhatsApp da sua empresa):\n\n' + text;
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      window.location.href = 'mailto:contato.axioryn@gmail.com?subject=' + encodeURIComponent('Orçamento pelo Catálogo Interativo AXIORYN') + '&body=' + encodeURIComponent(text);
+      window.open('https://wa.me/5515991419420?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
   </script>
 </body>

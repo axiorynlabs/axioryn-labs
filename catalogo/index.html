@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo Digital Oficial — Vendas &amp; Aluguéis · AXIORYN AI LABS (Sorocaba/SP)</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #070c18; color: #f8fafc; }
@@ -50,18 +51,51 @@
     .period-pill { font-size: 0.78rem; color: #fde047; font-weight: 700; margin-bottom: 12px; }
     .price { font-size: 1.35rem; font-weight: 800; color: #34d399; margin-bottom: 12px; }
     .price small { font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
-    .btn { display: block; text-align: center; background: #0284c7; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 10px 14px; border-radius: 8px; }
+    .btn {
+      display: block; width: 100%; text-align: center; background: #0284c7; color: #fff;
+      text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 14px;
+      border-radius: 8px; border: none; cursor: pointer;
+    }
     .btn-gold { background: #ca8a04; }
-    .btn-green { background: #16a34a; }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .btn-outline-light { background: transparent; border: 1px solid #475569; color: #e2e8f0; }
     footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.82rem; border-top: 1px solid #1e293b; }
+
+    /* Modal Checkout PIX + InfinitePay */
+    .ck-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .ck-backdrop.open { display: flex; }
+    .ck-box {
+      width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+      background: #0f172a; border: 1px solid #334155; border-radius: 18px; padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); text-align: center;
+    }
+    .ck-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; text-align: left; }
+    .ck-head h3 { margin: 0; font-size: 1.05rem; color: #38bdf8; }
+    .ck-close { background: #1e293b; border: 1px solid #475569; color: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 700; }
+    .ck-prod { font-size: 0.92rem; color: #f1f5f9; font-weight: 700; margin-bottom: 12px; }
+    .ck-qty-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
+    .ck-qty-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+    .ck-total { font-size: 1.55rem; font-weight: 800; color: #34d399; margin-bottom: 10px; }
+    .ck-qr-wrap { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 10px; }
+    .ck-benef { font-size: 0.78rem; color: #94a3b8; margin-bottom: 10px; }
+    .ck-code {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155;
+      background: #070c18; color: #cbd5e1; font-size: 0.75rem; margin-bottom: 10px;
+    }
+    .ck-actions { display: flex; flex-direction: column; gap: 8px; }
   </style>
 </head>
 <body>
   <header>
     <h1>📦 CATÁLOGO OFICIAL — AXIORYN AI LABS</h1>
-    <p>Separado em <strong>Produtos para Venda</strong>, <strong>Equipamentos para Aluguel / Locação</strong> e <strong>Soluções Digitais</strong> para Sorocaba e Região.</p>
+    <p>Compre direto pelo site com <strong>QR Code PIX</strong> ou <strong>Cartão (InfinitePay)</strong>, ou solicite cotação de <strong>Aluguel / Locação</strong> em Sorocaba pelo WhatsApp.</p>
     <div class="hero-ctas">
-      <a class="hero-btn hero-btn-green" href="./demo.html">✨ Testar Amostra Interativa no WhatsApp</a>
+      <a class="hero-btn hero-btn-green" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%20AI%20LABS%21%20Gostaria%20de%20falar%20com%20um%20consultor%20sobre%20o%20cat%C3%A1logo." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+      <a class="hero-btn hero-btn-ghost" href="./demo.html">✨ Testar Amostra Interativa</a>
       <a class="hero-btn hero-btn-ghost" href="../">🏢 Recepção Virtual 3D</a>
     </div>
   </header>
@@ -76,8 +110,8 @@
   <main class="wrap">
     <section id="sec-vendas" class="catalog-section" data-section="vendas">
       <div class="section-head">
-        <h2>🛒 PRODUTOS PARA VENDA (15 itens · Compra Direta &amp; Revenda)</h2>
-        <span class="sec-sub">Produtos físicos com fotos reais, pronta encomenda, materiais de construção e EPIs para compra</span>
+        <h2>🛒 PRODUTOS PARA VENDA (15 itens · Compra Direta c/ PIX ou Cartão)</h2>
+        <span class="sec-sub">Clique em Comprar Agora para gerar seu QR Code PIX na hora ou pedir link InfinitePay no cartão</span>
       </div>
       <div class="grid">
             <article class="card">
@@ -88,7 +122,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro</h3>
                 <div class="price">R$ 59,19 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro (R$ 59,19/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="1" data-title="Arvore Natal 1,5 Metros 600 Galhos Volumosa Pinheiro" data-price="59.19" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -100,7 +134,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina</h3>
                 <div class="price">R$ 49,05 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina (R$ 49,05/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="2" data-title="Jogo Talheres Faqueiro Búzios Aço Inox 24 Peças Tramontina" data-price="49.05" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -112,7 +146,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Blister Triplo Pokémon ME05 Escuridão Absoluta</h3>
                 <div class="price">R$ 21,05 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Blister Triplo Pokémon ME05 Escuridão Absoluta&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Blister Triplo Pokémon ME05 Escuridão Absoluta (R$ 21,05/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="3" data-title="Blister Triplo Pokémon ME05 Escuridão Absoluta" data-price="21.05" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -124,7 +158,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g</h3>
                 <div class="price">R$ 14,35 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g (R$ 14,35/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="4" data-title="Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g" data-price="14.35" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -136,7 +170,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para</h3>
                 <div class="price">R$ 5,98 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para (R$ 5,98/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="5" data-title="Suporte TV Fixo Universal 10&quot; a 100&quot; Polegadas Forte Para" data-price="5.98" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -148,7 +182,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m</h3>
                 <div class="price">R$ 60,21 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m (R$ 60,21/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="6" data-title="Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m" data-price="60.21" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -160,7 +194,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto</h3>
                 <div class="price">R$ 29,61 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto (R$ 29,61/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="7" data-title="Carregador de Bateria 12V 6A Bivolt Inteligente Carro Moto" data-price="29.61" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -172,7 +206,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Capa De Porta Natal Papai Noel Sublimado Para Decoração Em</h3>
                 <div class="price">R$ 26,99 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Capa De Porta Natal Papai Noel Sublimado Para Decoração Em&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Capa De Porta Natal Papai Noel Sublimado Para Decoração Em (R$ 26,99/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="8" data-title="Capa De Porta Natal Papai Noel Sublimado Para Decoração Em" data-price="26.99" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -184,7 +218,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Filamento 3D Petg Branco Premium Resistente Impressora 3D</h3>
                 <div class="price">R$ 45,88 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Filamento 3D Petg Branco Premium Resistente Impressora 3D&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Filamento 3D Petg Branco Premium Resistente Impressora 3D (R$ 45,88/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="9" data-title="Filamento 3D Petg Branco Premium Resistente Impressora 3D" data-price="45.88" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -196,7 +230,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Pilha Alcalina Aa Pequena Duracell Com 4 Unidades</h3>
                 <div class="price">R$ 14,84 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Pilha Alcalina Aa Pequena Duracell Com 4 Unidades&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Pilha Alcalina Aa Pequena Duracell Com 4 Unidades (R$ 14,84/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="10" data-title="Pilha Alcalina Aa Pequena Duracell Com 4 Unidades" data-price="14.84" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -208,7 +242,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e</h3>
                 <div class="price">R$ 68,32 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e (R$ 68,32/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="11" data-title="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e" data-price="68.32" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -220,7 +254,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Telha Pvc Plan Precon 2.42x0.88m Terracota</h3>
                 <div class="price">R$ 7,15 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Telha Pvc Plan Precon 2.42x0.88m Terracota&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Telha Pvc Plan Precon 2.42x0.88m Terracota (R$ 7,15/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="12" data-title="Telha Pvc Plan Precon 2.42x0.88m Terracota" data-price="7.15" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -232,7 +266,7 @@
                 <span class="tag">🛒 VENDA · Pronta Encomenda</span>
                 <h3>Tapete Higiênico Para Cachorro Descartável Alta Absorção</h3>
                 <div class="price">R$ 46,03 <small>/ un.</small></div>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra — Catálogo AXIORYN: Tapete Higiênico Para Cachorro Descartável Alta Absorção&body=Olá AXIORYN! Quero COMPRAR/COTAR o produto: Tapete Higiênico Para Cachorro Descartável Alta Absorção (R$ 46,03/un). Quantidade: ">🛒 Pedir Compra por E-mail</a>
+                <button type="button" class="btn btn-green" data-id="13" data-title="Tapete Higiênico Para Cachorro Descartável Alta Absorção" data-price="46.03" onclick="openCheckoutFromBtn(this)">⚡ Comprar Agora (PIX / Cartão)</button>
               </div>
             </article>
             
@@ -244,7 +278,7 @@
                 <span class="tag">🛒 Venda · Atacado &amp; Varejo</span>
                 <h3>Materiais de Construção, Ferramentas &amp; Abrasivos (Venda)</h3>
                 <p>Discos de corte, brocas, parafusos, ferramentas elétricas/manuais e insumos para obras e indústrias.</p>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra B2B AXIORYN: Materiais de Construção, Ferramentas &amp; Abrasivos (Venda)&body=Olá AXIORYN! Gostaria de cotar COMPRA de Materiais de Construção, Ferramentas &amp; Abrasivos (Venda). Itens e quantidades: ">🛒 Solicitar Orçamento de Compra</a>
+                <a class="btn" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20COMPRA%20de%20Materiais%20de%20Constru%C3%A7%C3%A3o%2C%20Ferramentas%20%26%20Abrasivos%20%28Venda%29.%20Itens%20e%20quantidades%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Compra no WhatsApp</a>
               </div>
             </article>
             
@@ -256,7 +290,7 @@
                 <span class="tag">🛒 Venda · Atacado &amp; Varejo</span>
                 <h3>EPIs — Equipamentos de Proteção Individual com CA (Venda)</h3>
                 <p>Luvas, botinas de segurança, capacetes, óculos, protetores auriculares e cintos NR-35.</p>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Compra B2B AXIORYN: EPIs — Equipamentos de Proteção Individual com CA (Venda)&body=Olá AXIORYN! Gostaria de cotar COMPRA de EPIs — Equipamentos de Proteção Individual com CA (Venda). Itens e quantidades: ">🛒 Solicitar Orçamento de Compra</a>
+                <a class="btn" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20COMPRA%20de%20EPIs%20%E2%80%94%20Equipamentos%20de%20Prote%C3%A7%C3%A3o%20Individual%20com%20CA%20%28Venda%29.%20Itens%20e%20quantidades%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Compra no WhatsApp</a>
               </div>
             </article>
             </div>
@@ -277,7 +311,7 @@
                 <h3>Martelete Rompedor 10kg / 16kg</h3>
                 <p>Ideal para demolição de concreto, pisos e vigas. Ponteiros e talhadeiras inclusos sob consulta.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Martelete Rompedor 10kg / 16kg&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Martelete Rompedor 10kg / 16kg (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Martelete%20Rompedor%2010kg%20/%2016kg%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
@@ -290,7 +324,7 @@
                 <h3>Betoneira 400 Litros Monofásica</h3>
                 <p>Alta produtividade para concreto e argamassa com entrega e retirada direto na obra em Sorocaba.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Betoneira 400 Litros Monofásica&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Betoneira 400 Litros Monofásica (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Betoneira%20400%20Litros%20Monof%C3%A1sica%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
@@ -303,7 +337,7 @@
                 <h3>Torre de Andaime Tubular + Piso Metálico</h3>
                 <p>Módulos 1,0m x 1,0m ou 1,5m x 1,0m com rodízios, sapatas e guarda-corpo conforme NR-18.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Torre de Andaime Tubular + Piso Metálico&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Torre de Andaime Tubular + Piso Metálico (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Torre%20de%20Andaime%20Tubular%20%2B%20Piso%20Met%C3%A1lico%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
@@ -316,7 +350,7 @@
                 <h3>Compactador de Solo (Sapo) 4 Tempos</h3>
                 <p>Compactação de valas, fundações e pisos industriais com motor revisado pronto para uso.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Compactador de Solo (Sapo) 4 Tempos&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Compactador de Solo (Sapo) 4 Tempos (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Compactador%20de%20Solo%20%28Sapo%29%204%20Tempos%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
@@ -329,7 +363,7 @@
                 <h3>Escoras Metálicas Reguláveis (Lote)</h3>
                 <p>Lotes a partir de 10 unidades para escoramento de lajes e vigas com regulagem milimétrica.</p>
                 <div class="period-pill">⏱️ Semanal · Mensal</div>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Escoras Metálicas Reguláveis (Lote)&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Escoras Metálicas Reguláveis (Lote) (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Escoras%20Met%C3%A1licas%20Regul%C3%A1veis%20%28Lote%29%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             
@@ -342,7 +376,7 @@
                 <h3>Gerador de Energia / Cortadora de Piso / Serra Cliper</h3>
                 <p>Equipamentos pesados sob cotação rápida para obras, eventos e manutenção industrial em Sorocaba.</p>
                 <div class="period-pill">⏱️ Diária · Semanal · Mensal</div>
-                <a class="btn btn-gold" href="mailto:contato.axioryn@gmail.com?subject=ALUGUEL / LOCAÇÃO AXIORYN: Gerador de Energia / Cortadora de Piso / Serra Cliper&body=Olá AXIORYN! Gostaria de cotar o ALUGUEL de: Gerador de Energia / Cortadora de Piso / Serra Cliper (Período desejado — Diária / Semanal / Mensal — e bairro da obra em Sorocaba): ">🏗️ Cotar Aluguel / Locação</a>
+                <a class="btn btn-gold" href="https://wa.me/5515991419420?text=Ol%C3%A1%20AXIORYN%21%20Gostaria%20de%20cotar%20o%20ALUGUEL%20de%3A%20Gerador%20de%20Energia%20/%20Cortadora%20de%20Piso%20/%20Serra%20Cliper%20%28Per%C3%ADodo%3A%20Di%C3%A1ria%20/%20Semanal%20/%20Mensal%20%C2%B7%20Bairro%20em%20Sorocaba%29%3A" target="_blank" rel="noopener noreferrer">💬 Cotar Aluguel no WhatsApp</a>
               </div>
             </article>
             </div>
@@ -363,17 +397,140 @@
                 <h3>Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR</h3>
                 <p>Implantamos o Catálogo de Orçamento no WhatsApp da sua empresa, atualizamos seu Perfil no Google e entregamos a Placa QR de Avaliações Reais. Pagamento único sem mensalidade (só paga se aprovar).</p>
                 <div class="price">R$ 199,00 <small>pagamento único</small></div>
-                <a class="btn btn-green" href="./demo.html" style="margin-bottom:8px;">✨ Testar Demonstração Interativa</a>
-                <a class="btn" href="mailto:contato.axioryn@gmail.com?subject=Serviço Digital AXIORYN: Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR&body=Olá AXIORYN! Quero ver uma demonstração gratuita do Combo Presença Local (R$ 199 único) para minha empresa: ">📩 Solicitar p/ Minha Empresa</a>
+                <a class="btn btn-outline-light" href="./demo.html" style="margin-bottom:8px;">✨ Testar Demonstração Interativa</a>
+                <button type="button" class="btn btn-green" data-id="199" data-title="Combo Presença Local: Catálogo WhatsApp + Google Maps + Placa QR" data-price="199.00" onclick="openCheckoutFromBtn(this)">⚡ Contratar Agora (PIX / Cartão)</button>
               </div>
             </article>
             </div>
     </section>
   </main>
 
-  <footer>AXIORYN AI LABS · Sorocaba/SP · Vendas, Aluguéis &amp; Soluções Digitais: contato.axioryn@gmail.com</footer>
+  <footer>AXIORYN AI LABS · Sorocaba/SP · WhatsApp: (15) 99141-9420 · contato.axioryn@gmail.com</footer>
+
+  <!-- MODAL CHECKOUT PIX + INFINITEPAY -->
+  <div id="ckModal" class="ck-backdrop" onclick="if(event.target===this) closeCheckout()">
+    <div class="ck-box">
+      <div class="ck-head">
+        <h3>⚡ Compra Rápida — AXIORYN</h3>
+        <button type="button" class="ck-close" onclick="closeCheckout()">✕</button>
+      </div>
+      <div id="ckProdName" class="ck-prod"></div>
+      <div class="ck-qty-row">
+        <button type="button" class="ck-qty-btn" onclick="changeQty(-1)">−</button>
+        <span>Qtd: <strong id="ckQtyVal">1</strong></span>
+        <button type="button" class="ck-qty-btn" onclick="changeQty(1)">＋</button>
+      </div>
+      <div id="ckTotalVal" class="ck-total">R$ 0,00</div>
+      <div class="ck-qr-wrap"><div id="ckQrBox"></div></div>
+      <div id="ckBenef" class="ck-benef"></div>
+      <input id="ckPixCode" class="ck-code" type="text" readonly />
+      <div class="ck-actions">
+        <button type="button" id="ckCopyBtn" class="btn" onclick="copyPixCode()">📋 Copiar PIX Copia e Cola</button>
+        <a id="ckWaPaidBtn" class="btn btn-green" target="_blank" rel="noopener noreferrer">✅ Já paguei o PIX — Enviar Comprovante no WhatsApp</a>
+        <a id="ckCardBtn" class="btn btn-purple" target="_blank" rel="noopener noreferrer">💳 Pagar no Cartão (Link InfinitePay via WhatsApp)</a>
+      </div>
+    </div>
+  </div>
 
   <script>
+    const CK_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "infinitePayHandle": ""};
+    let ckState = { id: 0, title: '', unitPrice: 0, qty: 1, pixCode: '' };
+
+    function emvField(id, val) {
+      const s = String(val);
+      return id + String(s.length).padStart(2, '0') + s;
+    }
+    function cleanAscii(str, maxLen) {
+      return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, maxLen);
+    }
+    function crc16Ccitt(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= (payload.charCodeAt(i) << 8);
+        for (let b = 0; b < 8; b++) {
+          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function buildPixBrCode(amount, txid) {
+      const m26 = emvField('00', 'br.gov.bcb.pix') + emvField('01', CK_CFG.pixKey);
+      const a62 = emvField('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || 'AXIORYN');
+      const base = emvField('00', '01')
+        + emvField('26', m26)
+        + emvField('52', '0000')
+        + emvField('53', '986')
+        + emvField('54', amount.toFixed(2))
+        + emvField('58', 'BR')
+        + emvField('59', cleanAscii(CK_CFG.merchant, 25) || 'AXIORYN AI LABS')
+        + emvField('60', cleanAscii(CK_CFG.city, 15) || 'SOROCABA')
+        + emvField('62', a62)
+        + '6304';
+      return base + crc16Ccitt(base);
+    }
+    function fmtBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function refreshCheckout() {
+      const total = Math.round(ckState.unitPrice * ckState.qty * 100) / 100;
+      const txid = 'AXCAT' + ckState.id + 'Q' + ckState.qty;
+      const code = buildPixBrCode(total, txid);
+      ckState.pixCode = code;
+      document.getElementById('ckProdName').textContent = ckState.title;
+      document.getElementById('ckQtyVal').textContent = String(ckState.qty);
+      document.getElementById('ckTotalVal').textContent = fmtBRL(total);
+      document.getElementById('ckBenef').textContent = 'Favorecido PIX: ' + CK_CFG.merchant + ' · ' + CK_CFG.city + ' (Ref. ' + txid + ')';
+      document.getElementById('ckPixCode').value = code;
+      const qrBox = document.getElementById('ckQrBox');
+      qrBox.innerHTML = '';
+      if (window.QRCode) {
+        new window.QRCode(qrBox, { text: code, width: 176, height: 176 });
+      }
+      const paidMsg = 'Olá AXIORYN! Acabei de realizar o pagamento via PIX do pedido:\n\n'
+        + '• ' + ckState.qty + 'x ' + ckState.title + '\n'
+        + '• Valor total: ' + fmtBRL(total) + ' (Ref. ' + txid + ')\n\n'
+        + 'Segue abaixo o comprovante e meu endereço para entrega/retirada:';
+      document.getElementById('ckWaPaidBtn').href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(paidMsg);
+
+      const cardBtn = document.getElementById('ckCardBtn');
+      if (CK_CFG.infinitePayHandle) {
+        cardBtn.href = 'https://pay.infinitepay.io/' + encodeURIComponent(CK_CFG.infinitePayHandle);
+        cardBtn.textContent = '💳 Pagar no Cartão (Checkout InfinitePay)';
+      } else {
+        const cardMsg = 'Olá AXIORYN! Gostaria de pagar no CARTÃO via link InfinitePay o seguinte pedido:\n\n'
+          + '• ' + ckState.qty + 'x ' + ckState.title + '\n'
+          + '• Valor total: ' + fmtBRL(total) + '\n\n'
+          + 'Pode me enviar o link de pagamento InfinitePay?';
+        cardBtn.href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(cardMsg);
+      }
+    }
+    function openCheckoutFromBtn(btn) {
+      openCheckout(Number(btn.dataset.id || 0), btn.dataset.title || '', Number(btn.dataset.price || 0));
+    }
+    function openCheckout(id, title, unitPrice) {
+      ckState = { id, title, unitPrice: Number(unitPrice), qty: 1, pixCode: '' };
+      refreshCheckout();
+      document.getElementById('ckModal').classList.add('open');
+    }
+    function closeCheckout() {
+      document.getElementById('ckModal').classList.remove('open');
+    }
+    function changeQty(delta) {
+      ckState.qty = Math.max(1, Math.min(50, ckState.qty + delta));
+      refreshCheckout();
+    }
+    async function copyPixCode() {
+      const btn = document.getElementById('ckCopyBtn');
+      try {
+        await navigator.clipboard.writeText(ckState.pixCode);
+        btn.textContent = '✔ PIX Copia e Cola Copiado!';
+        setTimeout(() => { btn.textContent = '📋 Copiar PIX Copia e Cola'; }, 2500);
+      } catch {
+        document.getElementById('ckPixCode').select();
+      }
+    }
+
     function setFilter(mode) {
       document.querySelectorAll('.catalog-section').forEach((sec) => {
         const show = mode === 'all' || sec.dataset.section === mode;
