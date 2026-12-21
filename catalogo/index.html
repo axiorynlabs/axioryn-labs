@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Loja Oficial AXIORYN — Vendas, Aluguéis &amp; Soluções Digitais (Sorocaba/SP)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='28' font-weight='800' fill='%2338bdf8'%3EAX%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     :root {
@@ -211,6 +212,31 @@
     .how-step strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
     .how-step span { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
+    /* Parceiros e Patrocinadores Oficiais */
+    .sponsors-box {
+      background: linear-gradient(135deg, #0b1324 0%, #0f1b33 100%);
+      border: 1px solid rgba(56,189,248,0.28); border-radius: 18px; padding: 26px 20px; margin-top: 28px;
+    }
+    .sponsors-head { text-align: center; margin-bottom: 18px; }
+    .sponsors-head h3 { margin: 0 0 6px; font-size: 1.18rem; color: #f8fafc; }
+    .sponsors-head p { margin: 0 auto; max-width: 660px; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+    .sponsors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .sponsor-slot {
+      background: rgba(7,12,24,0.72); border: 1px dashed #334155; border-radius: 14px;
+      padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color .15s, transform .15s;
+    }
+    .sponsor-slot:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .sponsor-tier {
+      display: inline-block; align-self: flex-start; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+      background: rgba(56,189,248,0.14); color: #7dd3fc;
+    }
+    .sponsor-slot strong { font-size: 0.96rem; color: #f8fafc; }
+    .sponsor-slot p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; flex: 1; }
+    .sponsor-price { font-size: 1.1rem; font-weight: 800; color: #4ade80; }
+    .sponsor-price small { font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+
     footer { text-align: center; padding: 26px 16px; color: #64748b; font-size: 0.82rem; border-top: 1px solid #1e293b; margin-top: 28px; }
 
     /* Barra Flutuante do Carrinho */
@@ -304,6 +330,7 @@
         <button type="button" class="nav-link" data-nav="alugueis" onclick="goSection('alugueis')">Locação</button>
         <button type="button" class="nav-link" data-nav="servicos" onclick="goSection('servicos')">Soluções Digitais</button>
         <a class="nav-link" href="#como-comprar">Como Comprar</a>
+        <a class="nav-link" href="#patrocinadores">Patrocinadores</a>
         <a class="nav-link" href="../">Recepção 3D</a>
       </nav>
       <div class="nav-actions">
@@ -734,6 +761,36 @@
           <div class="how-num">3</div>
           <strong>Entrega ou retirada em Sorocaba</strong>
           <span>Envie o comprovante pelo WhatsApp com o endereço para agendamento da entrega ou retirada.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="patrocinadores" class="sponsors-box">
+      <div class="sponsors-head">
+        <h3>Parceiros &amp; Patrocinadores Oficiais — Sorocaba / SP</h3>
+        <p>Espaço exclusivo para empresas locais exibirem sua marca, serviços e botão direto de WhatsApp na vitrine oficial da AXIORYN AI LABS.</p>
+      </div>
+      <div class="sponsors-grid">
+        <div class="sponsor-slot">
+          <span class="sponsor-tier">Cota Destaque Principal</span>
+          <strong>Anuncie sua Empresa em Destaque</strong>
+          <p>Logotipo institucional, descrição dos serviços e botão direto para o seu WhatsApp no topo da vitrine e na Recepção 3D.</p>
+          <div class="sponsor-price">R$ 199,00 <small>/ mês · sem fidelidade</small></div>
+          <a class="btn btn-green" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Tenho%20interesse%20na%20Cota%20Destaque%20Principal%20de%20Patrocinador%20Oficial%20%28R%24%20199/m%C3%AAs%29%20no%20site." target="_blank" rel="noopener noreferrer">Reservar Espaço via WhatsApp</a>
+        </div>
+        <div class="sponsor-slot">
+          <span class="sponsor-tier">Construção, Locação &amp; EPIs</span>
+          <strong>Parceiro do Setor de Obras</strong>
+          <p>Ideal para locadoras, depósitos de materiais, distribuidores de ferramentas e lojas de EPI que atendem Sorocaba e região.</p>
+          <div class="sponsor-price">R$ 149,00 <small>/ mês · sem fidelidade</small></div>
+          <a class="btn" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Tenho%20interesse%20na%20Cota%20Parceiro%20de%20Constru%C3%A7%C3%A3o%20%26%20Loca%C3%A7%C3%A3o%20%28R%24%20149/m%C3%AAs%29%20no%20cat%C3%A1logo%20oficial." target="_blank" rel="noopener noreferrer">Anunciar Minha Empresa</a>
+        </div>
+        <div class="sponsor-slot">
+          <span class="sponsor-tier">Comércio &amp; Serviços Locais</span>
+          <strong>Parceiro Comercial Local</strong>
+          <p>Divulgue sua loja, oficina, clínica ou prestador de serviços diretamente para empresas e compradores de Sorocaba.</p>
+          <div class="sponsor-price">R$ 99,00 <small>/ mês · sem fidelidade</small></div>
+          <a class="btn btn-outline-light" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Tenho%20interesse%20na%20Cota%20Parceiro%20Comercial%20Local%20%28R%24%2099/m%C3%AAs%29%20no%20cat%C3%A1logo%20oficial." target="_blank" rel="noopener noreferrer">Solicitar Mídia Kit</a>
         </div>
       </div>
     </section>
