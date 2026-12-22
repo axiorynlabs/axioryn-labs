@@ -26,61 +26,156 @@
       background: radial-gradient(circle at top center, #0e1b35 0%, var(--bg) 48%);
       color: var(--text); padding-bottom: 84px;
     }
-    /* Barra Corporativa Superior Fixa */
+    /* Faixa Promocional 5% OFF */
+    .promo-ribbon {
+      background: linear-gradient(90deg, #064e3b 0%, #0f766e 50%, #065f46 100%);
+      border-bottom: 1px solid rgba(52,211,153,0.45);
+      padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      font-size: 0.8rem; color: #ecfdf5; text-align: center;
+    }
+    .promo-pill {
+      background: #22c55e; color: #052e16; font-weight: 900; font-size: 0.72rem;
+      padding: 2px 9px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .promo-slots {
+      background: rgba(5,46,22,0.55); border: 1px solid rgba(110,231,183,0.45);
+      color: #a7f3d0; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    }
+    .price-promo {
+      font-size: 0.76rem; color: #7dd3fc; margin: -6px 0 11px; font-weight: 500;
+    }
+    .price-promo strong { color: #4ade80; font-weight: 800; }
+
+    /* Barra Corporativa Superior Premium (Glassmorphism + Submenus) */
     .top-nav {
       position: sticky; top: 0; z-index: 45;
-      background: rgba(5, 10, 22, 0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(5, 10, 22, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56,189,248,0.22);
+      box-shadow: 0 8px 28px rgba(2, 6, 23, 0.55);
+    }
+    .top-nav::before {
+      content: ""; display: block; height: 2px; width: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #22c55e, #0284c7);
     }
     .top-nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 11px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      max-width: 1180px; margin: 0 auto; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .nav-brand {
       display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #f8fafc;
     }
     .nav-monogram {
-      width: 34px; height: 34px; border-radius: 9px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      border: 1px solid rgba(56,189,248,0.45);
+      border: 1px solid rgba(56,189,248,0.6); box-shadow: 0 0 18px rgba(56,189,248,0.25);
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.88rem; letter-spacing: 0.04em; color: #fff;
+      font-weight: 900; font-size: 0.9rem; letter-spacing: 0.04em; color: #fff;
     }
-    .nav-brand-txt strong { display: block; font-size: 0.92rem; letter-spacing: 0.04em; line-height: 1.1; }
+    .nav-brand-txt strong { display: block; font-size: 0.94rem; letter-spacing: 0.04em; line-height: 1.1; }
     .nav-brand-txt small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 500; }
-    .nav-links {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-link {
+      display: inline-flex; align-items: center; gap: 6px;
       background: transparent; border: 1px solid transparent; color: #cbd5e1;
       text-decoration: none; font-size: 0.84rem; font-weight: 600;
-      padding: 7px 11px; border-radius: 8px; cursor: pointer; transition: all .15s;
+      padding: 8px 12px; border-radius: 9px; cursor: pointer; transition: all .15s;
       font-family: inherit;
     }
+    .nav-link svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.85; }
     .nav-link:hover, .nav-link.is-active {
-      color: #ffffff; background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.3);
+      color: #ffffff; background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.34);
     }
+    .nav-pill-tag {
+      font-size: 0.64rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(250,204,21,0.18); color: #fde047; letter-spacing: 0.02em;
+    }
+    .nav-pill-purple { background: rgba(192,132,252,0.22); color: #e9d5ff; }
+
+    /* Dropdowns elegantes no Menu */
+    .nav-drop { position: relative; }
+    .nav-drop-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; min-width: 230px;
+      background: rgba(9, 15, 30, 0.98); border: 1px solid #2a3e63; border-radius: 12px;
+      padding: 6px; box-shadow: 0 20px 44px rgba(0,0,0,0.68);
+      display: none; flex-direction: column; gap: 2px; z-index: 70;
+    }
+    .nav-drop:hover .nav-drop-menu, .nav-drop.open .nav-drop-menu { display: flex; }
+    .nav-drop-item {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      background: transparent; border: none; color: #e2e8f0; text-decoration: none;
+      font-size: 0.82rem; font-weight: 600; padding: 9px 11px; border-radius: 8px;
+      cursor: pointer; text-align: left; font-family: inherit;
+    }
+    .nav-drop-item:hover { background: rgba(56,189,248,0.14); color: #ffffff; }
+    .nav-drop-item small { color: var(--muted); font-size: 0.72rem; font-weight: 700; }
+
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .nav-cart-btn {
-      background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; color: #f8fafc;
-      font-size: 0.82rem; font-weight: 700; padding: 8px 13px; border-radius: 9px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; color: #f8fafc;
+      font-size: 0.82rem; font-weight: 700; padding: 8px 12px; border-radius: 9px;
       cursor: pointer; transition: border-color .15s, background .15s; font-family: inherit;
     }
     .nav-cart-btn:hover { border-color: var(--accent); background: #13213c; }
+    .nav-cart-btn svg { width: 15px; height: 15px; }
     .nav-cart-badge {
-      display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 5px;
-      border-radius: 999px; background: #0284c7; color: #fff; font-size: 0.74rem; font-weight: 800;
+      display: inline-block; min-width: 20px; padding: 1px 6px;
+      border-radius: 999px; background: #0284c7; color: #fff; font-size: 0.72rem; font-weight: 800;
     }
+    .nav-cart-total { color: #4ade80; font-size: 0.78rem; font-weight: 800; display: none; }
+    .nav-cart-total.show { display: inline; }
     .nav-wa-btn {
+      display: inline-flex; align-items: center; gap: 7px;
       background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; text-decoration: none;
-      font-size: 0.82rem; font-weight: 700; padding: 8px 14px; border-radius: 9px;
-      transition: filter .15s;
+      font-size: 0.82rem; font-weight: 700; padding: 8px 13px; border-radius: 9px;
+      transition: filter .15s; box-shadow: 0 6px 18px rgba(22,163,74,0.3);
     }
     .nav-wa-btn:hover { filter: brightness(1.08); }
-    @media (max-width: 820px) {
-      .nav-links { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-top: 4px; }
-      .nav-link { white-space: nowrap; }
+    .online-dot {
+      width: 8px; height: 8px; border-radius: 999px; background: #86efac;
+      box-shadow: 0 0 0 0 rgba(134,239,172,0.75); animation: pulseOnline 2s infinite;
     }
+    @keyframes pulseOnline {
+      0% { box-shadow: 0 0 0 0 rgba(134,239,172,0.75); }
+      70% { box-shadow: 0 0 0 7px rgba(134,239,172,0); }
+      100% { box-shadow: 0 0 0 0 rgba(134,239,172,0); }
+    }
+
+    /* Barra Inferior Estilo Aplicativo no Celular */
+    .mobile-app-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 65;
+      background: rgba(7, 13, 26, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(56,189,248,0.28); padding: 6px 8px env(safe-area-inset-bottom, 6px);
+      grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .mob-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: transparent; border: none; color: #94a3b8; font-size: 0.68rem; font-weight: 700;
+      padding: 6px 4px; border-radius: 8px; cursor: pointer; font-family: inherit; position: relative;
+    }
+    .mob-tab.is-active, .mob-tab:hover { color: #38bdf8; background: rgba(56,189,248,0.1); }
+    .mob-tab svg { width: 18px; height: 18px; }
+    .mob-badge {
+      position: absolute; top: 2px; right: 18%; background: #22c55e; color: #052e16;
+      font-size: 0.64rem; font-weight: 900; min-width: 17px; padding: 0 4px; border-radius: 999px;
+    }
+    @media (max-width: 860px) {
+      body { padding-bottom: 138px; }
+      .nav-links { display: none; }
+      .nav-cart-total { display: none !important; }
+      .mobile-app-bar { display: grid; }
+      .wa-fab { bottom: 72px; right: 14px; font-size: 0.78rem; padding: 10px 14px; }
+      .cart-bar { bottom: 72px; }
+    }
+
+    /* Resumo de Desconto 5% no Modal de Checkout */
+    .ck-breakdown {
+      background: #070c18; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px; text-align: left; font-size: 0.82rem;
+    }
+    .ck-brk-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; color: #cbd5e1; }
+    .ck-brk-row:last-child { margin-bottom: 0; }
+    .ck-brk-disc { color: #4ade80; font-weight: 700; }
 
     header {
       background: linear-gradient(135deg, rgba(15,23,42,0.96) 0%, rgba(12,30,58,0.96) 100%);
@@ -382,6 +477,11 @@
   </style>
 </head>
 <body>
+  <div class="promo-ribbon">
+    <span class="promo-pill">5% OFF</span>
+    <span><strong>Boas-Vindas AXIORYN:</strong> 5% de desconto automático no carrinho para as <strong>5 primeiras compras</strong></span>
+    <span class="promo-slots">Restam 5 de 5 vagas</span>
+  </div>
   <div class="top-nav">
     <div class="top-nav-inner">
       <a class="nav-brand" href="#topo" onclick="goSection('all'); return false;">
@@ -392,16 +492,52 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Navegação Principal">
-        <button type="button" class="nav-link is-active" data-nav="all" onclick="goSection('all')">Início</button>
-        <button type="button" class="nav-link" data-nav="vendas" onclick="goSection('vendas')">Vendas</button>
-        <button type="button" class="nav-link" data-nav="alugueis" onclick="goSection('alugueis')">Locação</button>
-        <button type="button" class="nav-link" data-nav="servicos" onclick="goSection('servicos')">Para Empresas</button>
-        <a class="nav-link" href="#sobre">Conheça a AXIORYN</a>
-        <a class="nav-link" href="#patrocinadores">Patrocinadores</a>
+        <div class="nav-drop">
+          <button type="button" class="nav-link is-active" data-nav="vendas" onclick="goSection('vendas')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Loja ▾
+          </button>
+          <div class="nav-drop-menu">
+            <button type="button" class="nav-drop-item" onclick="goSalesCat('all')"><span>Todos os Produtos</span><small>15</small></button>
+            <button type="button" class="nav-drop-item" onclick="goSalesCat('obra')"><span>Obra &amp; Ferramentas</span><small>4</small></button>
+            <button type="button" class="nav-drop-item" onclick="goSalesCat('casa')"><span>Casa &amp; Utilidades</span><small>3</small></button>
+            <button type="button" class="nav-drop-item" onclick="goSalesCat('tech')"><span>Eletrônicos &amp; 3D</span><small>4</small></button>
+            <button type="button" class="nav-drop-item" onclick="goSalesCat('pet')"><span>Pet &amp; Cuidados</span><small>1</small></button>
+            <button type="button" class="nav-drop-item" onclick="goSalesCat('sazonal')"><span>Sazonal</span><small>3</small></button>
+          </div>
+        </div>
+        <button type="button" class="nav-link" data-nav="alugueis" onclick="goSection('alugueis')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          Locação <span class="nav-pill-tag">Sorocaba</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="servicos" onclick="goSection('servicos')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          Para Empresas <span class="nav-pill-tag nav-pill-purple">R$ 199</span>
+        </button>
+        <div class="nav-drop">
+          <button type="button" class="nav-link" onclick="document.getElementById('sobre')?.scrollIntoView({behavior:'smooth'})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            AXIORYN ▾
+          </button>
+          <div class="nav-drop-menu">
+            <a class="nav-drop-item" href="#sobre"><span>Conheça a AXIORYN</span><small>Sorocaba</small></a>
+            <a class="nav-drop-item" href="#como-comprar"><span>Como Comprar (PIX / Cartão)</span><small>3 passos</small></a>
+            <a class="nav-drop-item" href="#patrocinadores"><span>Seja um Patrocinador</span><small>Anuncie</small></a>
+            <a class="nav-drop-item" href="../"><span>Recepção Virtual 3D</span><small>Tour</small></a>
+          </div>
+        </div>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="nav-cart-btn" onclick="navOpenCart()">Carrinho <span id="navCartCount" class="nav-cart-badge">0</span></button>
-        <a class="nav-wa-btn" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Gostaria%20de%20falar%20com%20o%20atendimento%20comercial%20sobre%20o%20cat%C3%A1logo%20oficial." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button type="button" class="nav-cart-btn" onclick="navOpenCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Carrinho</span>
+          <span id="navCartCount" class="nav-cart-badge">0</span>
+          <span id="navCartTotal" class="nav-cart-total"></span>
+        </button>
+        <a class="nav-wa-btn" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Gostaria%20de%20falar%20com%20o%20atendimento%20comercial%20sobre%20o%20cat%C3%A1logo%20oficial." target="_blank" rel="noopener noreferrer">
+          <span class="online-dot"></span>
+          <span>Atendimento</span>
+        </a>
       </div>
     </div>
   </div>
@@ -531,7 +667,8 @@
               <div class="card-body">
                 <span class="tag">Sazonal</span>
                 <h3 class="clickable-title" data-id="1" data-title="Árvore de Natal Pinheiro 1,5m (600 Galhos)" data-price="59.19" data-price-brl="R$ 59,19" data-cat="Sazonal" data-img="./img/prod_1.jpg" onclick="openProductDetail(this)">Árvore de Natal Pinheiro 1,5m (600 Galhos)</h3>
-                <div class="price">R$ 59,19 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 59,19 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 56,23</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="1" data-title="Árvore de Natal Pinheiro 1,5m (600 Galhos)" data-price="59.19" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="1" data-title="Árvore de Natal Pinheiro 1,5m (600 Galhos)" data-price="59.19" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -548,7 +685,8 @@
               <div class="card-body">
                 <span class="tag">Casa &amp; Utilidades</span>
                 <h3 class="clickable-title" data-id="2" data-title="Faqueiro Tramontina Búzios Aço Inox (24 Peças)" data-price="49.05" data-price-brl="R$ 49,05" data-cat="Casa &amp; Utilidades" data-img="./img/prod_2.jpg" onclick="openProductDetail(this)">Faqueiro Tramontina Búzios Aço Inox (24 Peças)</h3>
-                <div class="price">R$ 49,05 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 49,05 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 46,60</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="2" data-title="Faqueiro Tramontina Búzios Aço Inox (24 Peças)" data-price="49.05" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="2" data-title="Faqueiro Tramontina Búzios Aço Inox (24 Peças)" data-price="49.05" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -565,7 +703,8 @@
               <div class="card-body">
                 <span class="tag">Colecionáveis</span>
                 <h3 class="clickable-title" data-id="3" data-title="Blister Triplo Pokémon — Escuridão Absoluta" data-price="21.05" data-price-brl="R$ 21,05" data-cat="Colecionáveis" data-img="./img/prod_3.jpg" onclick="openProductDetail(this)">Blister Triplo Pokémon — Escuridão Absoluta</h3>
-                <div class="price">R$ 21,05 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 21,05 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 20,00</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="3" data-title="Blister Triplo Pokémon — Escuridão Absoluta" data-price="21.05" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="3" data-title="Blister Triplo Pokémon — Escuridão Absoluta" data-price="21.05" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -582,7 +721,8 @@
               <div class="card-body">
                 <span class="tag">Casa &amp; Utilidades</span>
                 <h3 class="clickable-title" data-id="4" data-title="Papel Fotográfico Adesivo A4 Glossy 130g" data-price="14.35" data-price-brl="R$ 14,35" data-cat="Casa &amp; Utilidades" data-img="./img/prod_4.jpg" onclick="openProductDetail(this)">Papel Fotográfico Adesivo A4 Glossy 130g</h3>
-                <div class="price">R$ 14,35 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 14,35 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 13,63</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="4" data-title="Papel Fotográfico Adesivo A4 Glossy 130g" data-price="14.35" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="4" data-title="Papel Fotográfico Adesivo A4 Glossy 130g" data-price="14.35" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -599,7 +739,8 @@
               <div class="card-body">
                 <span class="tag">Casa &amp; Utilidades</span>
                 <h3 class="clickable-title" data-id="5" data-title="Suporte Fixo Universal para TV (10&quot; a 100&quot;)" data-price="5.98" data-price-brl="R$ 5,98" data-cat="Casa &amp; Utilidades" data-img="./img/prod_5.jpg" onclick="openProductDetail(this)">Suporte Fixo Universal para TV (10&quot; a 100&quot;)</h3>
-                <div class="price">R$ 5,98 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 5,98 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 5,68</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="5" data-title="Suporte Fixo Universal para TV (10&quot; a 100&quot;)" data-price="5.98" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="5" data-title="Suporte Fixo Universal para TV (10&quot; a 100&quot;)" data-price="5.98" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -616,7 +757,8 @@
               <div class="card-body">
                 <span class="tag">Obra &amp; Embalagem</span>
                 <h3 class="clickable-title" data-id="6" data-title="Kit 10 Fitas Adesivas Embalagem 45mm x 500m" data-price="60.21" data-price-brl="R$ 60,21" data-cat="Obra &amp; Embalagem" data-img="./img/prod_6.jpg" onclick="openProductDetail(this)">Kit 10 Fitas Adesivas Embalagem 45mm x 500m</h3>
-                <div class="price">R$ 60,21 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 60,21 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 57,20</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="6" data-title="Kit 10 Fitas Adesivas Embalagem 45mm x 500m" data-price="60.21" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="6" data-title="Kit 10 Fitas Adesivas Embalagem 45mm x 500m" data-price="60.21" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -633,7 +775,8 @@
               <div class="card-body">
                 <span class="tag">Automotivo &amp; Tech</span>
                 <h3 class="clickable-title" data-id="7" data-title="Carregador Inteligente de Bateria 12V 6A Bivolt" data-price="29.61" data-price-brl="R$ 29,61" data-cat="Automotivo &amp; Tech" data-img="./img/prod_7.jpg" onclick="openProductDetail(this)">Carregador Inteligente de Bateria 12V 6A Bivolt</h3>
-                <div class="price">R$ 29,61 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 29,61 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 28,13</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="7" data-title="Carregador Inteligente de Bateria 12V 6A Bivolt" data-price="29.61" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="7" data-title="Carregador Inteligente de Bateria 12V 6A Bivolt" data-price="29.61" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -650,7 +793,8 @@
               <div class="card-body">
                 <span class="tag">Sazonal</span>
                 <h3 class="clickable-title" data-id="8" data-title="Capa Decorativa de Porta — Tema Natalino" data-price="26.99" data-price-brl="R$ 26,99" data-cat="Sazonal" data-img="./img/prod_8.jpg" onclick="openProductDetail(this)">Capa Decorativa de Porta — Tema Natalino</h3>
-                <div class="price">R$ 26,99 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 26,99 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 25,64</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="8" data-title="Capa Decorativa de Porta — Tema Natalino" data-price="26.99" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="8" data-title="Capa Decorativa de Porta — Tema Natalino" data-price="26.99" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -667,7 +811,8 @@
               <div class="card-body">
                 <span class="tag">Eletrônicos &amp; 3D</span>
                 <h3 class="clickable-title" data-id="9" data-title="Filamento PETG Premium Branco para Impressora 3D" data-price="45.88" data-price-brl="R$ 45,88" data-cat="Eletrônicos &amp; 3D" data-img="./img/prod_9.jpg" onclick="openProductDetail(this)">Filamento PETG Premium Branco para Impressora 3D</h3>
-                <div class="price">R$ 45,88 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 45,88 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 43,59</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="9" data-title="Filamento PETG Premium Branco para Impressora 3D" data-price="45.88" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="9" data-title="Filamento PETG Premium Branco para Impressora 3D" data-price="45.88" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -684,7 +829,8 @@
               <div class="card-body">
                 <span class="tag">Eletrônicos &amp; 3D</span>
                 <h3 class="clickable-title" data-id="10" data-title="Pilha Alcalina AA Duracell (Cartela com 4 un.)" data-price="14.84" data-price-brl="R$ 14,84" data-cat="Eletrônicos &amp; 3D" data-img="./img/prod_10.jpg" onclick="openProductDetail(this)">Pilha Alcalina AA Duracell (Cartela com 4 un.)</h3>
-                <div class="price">R$ 14,84 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 14,84 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 14,10</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="10" data-title="Pilha Alcalina AA Duracell (Cartela com 4 un.)" data-price="14.84" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="10" data-title="Pilha Alcalina AA Duracell (Cartela com 4 un.)" data-price="14.84" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -701,7 +847,8 @@
               <div class="card-body">
                 <span class="tag">Eletrônicos &amp; 3D</span>
                 <h3 class="clickable-title" data-id="11" data-title="Fone Bluetooth Soundcore P20i — Anker" data-price="68.32" data-price-brl="R$ 68,32" data-cat="Eletrônicos &amp; 3D" data-img="./img/prod_11.jpg" onclick="openProductDetail(this)">Fone Bluetooth Soundcore P20i — Anker</h3>
-                <div class="price">R$ 68,32 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 68,32 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 64,90</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="11" data-title="Fone Bluetooth Soundcore P20i — Anker" data-price="68.32" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="11" data-title="Fone Bluetooth Soundcore P20i — Anker" data-price="68.32" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -718,7 +865,8 @@
               <div class="card-body">
                 <span class="tag">Obra &amp; Construção</span>
                 <h3 class="clickable-title" data-id="12" data-title="Telha PVC Plan Precon 2,42m x 0,88m Terracota" data-price="7.15" data-price-brl="R$ 7,15" data-cat="Obra &amp; Construção" data-img="./img/prod_12.jpg" onclick="openProductDetail(this)">Telha PVC Plan Precon 2,42m x 0,88m Terracota</h3>
-                <div class="price">R$ 7,15 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 7,15 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 6,79</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="12" data-title="Telha PVC Plan Precon 2,42m x 0,88m Terracota" data-price="7.15" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="12" data-title="Telha PVC Plan Precon 2,42m x 0,88m Terracota" data-price="7.15" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -735,7 +883,8 @@
               <div class="card-body">
                 <span class="tag">Pet &amp; Cuidados</span>
                 <h3 class="clickable-title" data-id="13" data-title="Tapete Higiênico Descartável Alta Absorção (Pet)" data-price="46.03" data-price-brl="R$ 46,03" data-cat="Pet &amp; Cuidados" data-img="./img/prod_13.jpg" onclick="openProductDetail(this)">Tapete Higiênico Descartável Alta Absorção (Pet)</h3>
-                <div class="price">R$ 46,03 <small>/ un. · PIX ou Cartão</small></div>
+                <div class="price">R$ 46,03 <small>/ un.</small></div>
+                <div class="price-promo">5% OFF no carrinho: <strong>R$ 43,73</strong></div>
                 <div class="card-btn-row">
                   <button type="button" class="btn btn-outline-light btn-sm-cart" data-id="13" data-title="Tapete Higiênico Descartável Alta Absorção (Pet)" data-price="46.03" onclick="addToCartFromBtn(this)">+ Carrinho</button>
                   <button type="button" class="btn btn-green" data-id="13" data-title="Tapete Higiênico Descartável Alta Absorção (Pet)" data-price="46.03" onclick="buyNowFromBtn(this)">Comprar</button>
@@ -965,6 +1114,27 @@
 
   <footer>AXIORYN AI LABS · Sorocaba/SP · WhatsApp Comercial: (15) 99141-9420 · contato.axioryn@gmail.com</footer>
 
+  <!-- BARRA INFERIOR ESTILO APP (CELULAR) -->
+  <nav class="mobile-app-bar" aria-label="Menu rápido mobile">
+    <button type="button" class="mob-tab is-active" data-mob="all" onclick="goSection('all')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" class="mob-tab" data-mob="vendas" onclick="goSection('vendas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>Loja</span>
+    </button>
+    <button type="button" class="mob-tab" data-mob="alugueis" onclick="goSection('alugueis')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Locação</span>
+    </button>
+    <button type="button" class="mob-tab" onclick="navOpenCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span id="mobCartBadge" class="mob-badge" style="display:none;">0</span>
+      <span>Carrinho</span>
+    </button>
+  </nav>
+
   <!-- BARRA FLUTUANTE DO CARRINHO -->
   <div id="cartBar" class="cart-bar">
     <div class="cart-bar-info">
@@ -986,6 +1156,10 @@
       </div>
       <div id="ckItemsList" class="ck-items-list"></div>
       <input id="ckCustomerNote" class="ck-field" type="text" placeholder="Seu nome / bairro em Sorocaba (opcional)" oninput="updateCheckoutLinks()" />
+      <div id="ckBreakdown" class="ck-breakdown" style="display:none;">
+        <div class="ck-brk-row"><span>Subtotal dos itens</span><span id="ckSubtotalVal">R$ 0,00</span></div>
+        <div class="ck-brk-row ck-brk-disc"><span id="ckPromoLabel">Desconto 1ª Compra (5% OFF)</span><span id="ckDiscountVal">- R$ 0,00</span></div>
+      </div>
       <div id="ckTotalVal" class="ck-total">R$ 0,00</div>
       <div class="ck-qr-wrap"><div id="ckQrBox"></div></div>
       <div id="ckBenef" class="ck-benef"></div>
@@ -1055,7 +1229,7 @@
   </div>
 
   <script>
-    const CK_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "infinitePayHandle": ""};
+    const CK_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "infinitePayHandle": "", "promoActive": true, "promoPct": 5, "promoRemaining": 5, "promoLimit": 5};
     const CART_STORAGE_KEY = 'axioryn_cart_v1';
     let cart = [];
     let currentPixCode = '';
@@ -1117,24 +1291,44 @@
     }
     function cartSummary() {
       const qty = cart.reduce((a, i) => a + i.qty, 0);
-      const total = Math.round(cart.reduce((a, i) => a + i.unitPrice * i.qty, 0) * 100) / 100;
-      return { qty, total };
+      const subtotal = Math.round(cart.reduce((a, i) => a + i.unitPrice * i.qty, 0) * 100) / 100;
+      const pct = (CK_CFG.promoActive && CK_CFG.promoPct > 0) ? Number(CK_CFG.promoPct) : 0;
+      const discount = pct > 0 ? Math.round(subtotal * (pct / 100) * 100) / 100 : 0;
+      const total = Math.max(0, Math.round((subtotal - discount) * 100) / 100);
+      return { qty, subtotal, discount, total, pct };
     }
     function updateCartBar() {
       const bar = document.getElementById('cartBar');
       const fab = document.getElementById('waFab');
       const navCount = document.getElementById('navCartCount');
+      const navTotal = document.getElementById('navCartTotal');
+      const mobBadge = document.getElementById('mobCartBadge');
       const s = cartSummary();
       if (navCount) navCount.textContent = String(s.qty);
+      if (navTotal) {
+        navTotal.textContent = s.qty > 0 ? ('· ' + fmtBRL(s.total)) : '';
+        navTotal.classList.toggle('show', s.qty > 0);
+      }
+      if (mobBadge) {
+        mobBadge.textContent = String(s.qty);
+        mobBadge.style.display = s.qty > 0 ? 'inline-block' : 'none';
+      }
+      const isMob = window.innerWidth <= 860;
       if (s.qty > 0) {
-        document.getElementById('cartBarTotal').textContent = fmtBRL(s.total);
+        document.getElementById('cartBarTotal').textContent = fmtBRL(s.total) + (s.discount > 0 ? ' (5% OFF aplicado)' : '');
         document.getElementById('cartBarCount').textContent = s.qty + (s.qty === 1 ? ' item no carrinho' : ' itens no carrinho');
         bar.classList.add('visible');
-        if (fab) fab.style.bottom = '86px';
+        if (fab) fab.style.bottom = isMob ? '144px' : '86px';
       } else {
         bar.classList.remove('visible');
-        if (fab) fab.style.bottom = '20px';
+        if (fab) fab.style.bottom = isMob ? '72px' : '20px';
       }
+    }
+    function goSalesCat(cat) {
+      setFilter('vendas');
+      setSalesSubcat(cat);
+      const target = document.getElementById('sec-vendas');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function navOpenCart() {
       if (cart.length > 0) {
@@ -1187,18 +1381,21 @@
       const note = (document.getElementById('ckCustomerNote')?.value || '').trim();
       const noteLine = note ? ('\nCliente / Bairro: ' + note) : '';
       const lines = cart.map((i) => '• ' + i.qty + 'x ' + i.title + ' (' + fmtBRL(i.unitPrice * i.qty) + ')').join('\n');
-      const paidMsg = 'Olá AXIORYN! Acabei de realizar o pagamento via PIX do pedido:\n\n'
-        + lines + '\n\nTotal pago: ' + fmtBRL(s.total) + ' (Ref. ' + currentTxid + ')' + noteLine + '\n\n'
+      const discLine = s.discount > 0
+        ? ('\nSubtotal: ' + fmtBRL(s.subtotal) + '\nDesconto Boas-Vindas (5% OFF · 5 primeiras compras): -' + fmtBRL(s.discount))
+        : '';
+      const paidMsg = 'Olá, equipe AXIORYN AI LABS. Acabei de realizar o pagamento via PIX do pedido:\n\n'
+        + lines + discLine + '\nTotal pago: ' + fmtBRL(s.total) + ' (Ref. ' + currentTxid + ')' + noteLine + '\n\n'
         + 'Segue abaixo o comprovante para entrega/retirada:';
       document.getElementById('ckWaPaidBtn').href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(paidMsg);
 
       const cardBtn = document.getElementById('ckCardBtn');
       if (CK_CFG.infinitePayHandle) {
         cardBtn.href = 'https://pay.infinitepay.io/' + encodeURIComponent(CK_CFG.infinitePayHandle);
-        cardBtn.textContent = '💳 Pagar no Cartão (Checkout InfinitePay)';
+        cardBtn.textContent = 'Pagar no Cartão (Checkout InfinitePay)';
       } else {
-        const cardMsg = 'Olá AXIORYN! Gostaria de pagar no CARTÃO via link InfinitePay o seguinte pedido:\n\n'
-          + lines + '\n\nTotal: ' + fmtBRL(s.total) + noteLine + '\n\n'
+        const cardMsg = 'Olá, equipe AXIORYN AI LABS. Gostaria de pagar no CARTÃO via link InfinitePay o seguinte pedido:\n\n'
+          + lines + discLine + '\nTotal com desconto: ' + fmtBRL(s.total) + noteLine + '\n\n'
           + 'Pode me enviar o link de pagamento InfinitePay?';
         cardBtn.href = 'https://wa.me/' + CK_CFG.ownerWa + '?text=' + encodeURIComponent(cardMsg);
       }
@@ -1230,6 +1427,17 @@
       currentTxid = 'AXPED' + cart.map((i) => i.id).slice(0, 3).join('') + 'Q' + s.qty;
       const code = buildPixBrCode(s.total, currentTxid);
       currentPixCode = code;
+      const brk = document.getElementById('ckBreakdown');
+      if (brk) {
+        if (s.discount > 0) {
+          brk.style.display = 'block';
+          document.getElementById('ckSubtotalVal').textContent = fmtBRL(s.subtotal);
+          document.getElementById('ckDiscountVal').textContent = '− ' + fmtBRL(s.discount);
+          document.getElementById('ckPromoLabel').textContent = 'Desconto 1ª Compra (' + s.pct + '% OFF · ' + CK_CFG.promoRemaining + '/' + CK_CFG.promoLimit + ' vagas)';
+        } else {
+          brk.style.display = 'none';
+        }
+      }
       document.getElementById('ckTotalVal').textContent = fmtBRL(s.total);
       document.getElementById('ckBenef').textContent = 'Favorecido PIX: ' + CK_CFG.merchant + ' · ' + CK_CFG.city + ' (Ref. ' + currentTxid + ')';
       document.getElementById('ckPixCode').value = code;
@@ -1355,6 +1563,9 @@
       });
       document.querySelectorAll('.nav-link[data-nav]').forEach((nl) => {
         nl.classList.toggle('is-active', nl.dataset.nav === mode);
+      });
+      document.querySelectorAll('.mob-tab[data-mob]').forEach((mt) => {
+        mt.classList.toggle('is-active', mt.dataset.mob === mode);
       });
       if (mode !== 'all') history.replaceState(null, '', '#' + mode);
       else history.replaceState(null, '', window.location.pathname);
