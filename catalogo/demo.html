@@ -79,7 +79,7 @@
   <header>
     <div class="badge">🚀 AXIORYN AI LABS · Sorocaba/SP</div>
     <h1>Demonstração de Orçamento Rápido</h1>
-    <p>Selecione itens abaixo com o botão ＋ e veja o pedido montado pronto para WhatsApp ou E-mail. Implantamos igual para a sua empresa por <strong>R$ 199,00 único</strong> (só paga se aprovar).</p>
+    <p>Selecione itens abaixo com o botão ＋ e veja o pedido montado pronto para WhatsApp ou E-mail. Implantamos igual para a sua empresa por <strong>R$ 49,90 único</strong> (só paga se aprovar).</p>
   </header>
   <main class="wrap">
     <div class="section-title">1. Selecione os itens de teste</div>
@@ -164,7 +164,7 @@
                 <div class="item-emoji">✨</div>
                 <div>
                   <div class="item-title">Quero um Catálogo Igual p/ Minha Empresa</div>
-                  <div class="item-desc">Implantação completa por R$ 199,00 único</div>
+                  <div class="item-desc">Valor de início: R$ 49,90 único (de R$ 199)</div>
                 </div>
               </div>
               <div class="qty-box">
@@ -202,7 +202,7 @@
       names.forEach((n, i) => { if (qty[i] > 0) chosen.push('• ' + qty[i] + 'x ' + n); });
       const who = (document.getElementById('custName').value || '').trim();
       let text = 'Olá, AXIORYN AI LABS! Gostaria de um orçamento:\n\n';
-      text += chosen.length ? chosen.join('\n') : '• Quero conhecer o Catálogo Digital com Orçamento no WhatsApp (R$ 199 único).';
+      text += chosen.length ? chosen.join('\n') : '• Quero conhecer o Catálogo Digital com Orçamento no WhatsApp (valor de início R$ 49,90 único).';
       if (who) text += '\n\nEmpresa/Obs.: ' + who;
       const box = document.getElementById('msgPreview');
       box.style.display = 'block';
