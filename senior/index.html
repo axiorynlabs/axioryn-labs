@@ -45,12 +45,27 @@
     }
     .brand strong { display: block; font-size: 1.05rem; line-height: 1.1; }
     .brand small { display: block; font-size: 0.72rem; color: #ccfbf1; }
-    .a11y-controls { display: flex; align-items: center; gap: 6px; }
+    .a11y-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .a11y-btn {
       background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.55); color: #ffffff;
-      font-weight: 800; font-size: 0.85rem; padding: 8px 11px; border-radius: 10px; cursor: pointer;
+      font-weight: 800; font-size: 0.8rem; padding: 7px 10px; border-radius: 10px; cursor: pointer;
     }
     .a11y-btn.voice-on { background: #22c55e; border-color: #bbf7d0; color: #052e16; }
+    .voice-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      background: #ffffff; border: 2px solid var(--border); border-radius: 16px; padding: 12px 14px;
+      align-items: center; justify-content: space-between;
+    }
+    .voice-bar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .voice-pill {
+      border: 2px solid #94a3b8; background: #f8fafc; color: var(--text);
+      font-weight: 800; font-size: 0.82rem; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+    }
+    .voice-pill.active { background: var(--primary); border-color: var(--primary-dark); color: #ffffff; }
+    .listen-again-btn {
+      margin-top: 10px; background: #0f766e; color: #ffffff; border: none; border-radius: 10px;
+      padding: 10px 14px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    }
 
     .container { max-width: 680px; margin: 0 auto; padding: 16px 14px; }
 
@@ -201,11 +216,24 @@
   </header>
 
   <main class="container">
+    <!-- BARRA DE VOZ (FEMININA / MASCULINA + VELOCIDADE) -->
+    <section class="voice-bar" aria-label="Escolher voz do assistente">
+      <div class="voice-bar-group">
+        <strong style="font-size:0.86rem;color:var(--primary-dark);">Voz:</strong>
+        <button type="button" id="voiceFemBtn" class="voice-pill active" onclick="setVoiceGender('female')">Feminina (Clara)</button>
+        <button type="button" id="voiceMaleBtn" class="voice-pill" onclick="setVoiceGender('male')">Masculina (Carlos)</button>
+      </div>
+      <div class="voice-bar-group">
+        <button type="button" id="voiceSpeedBtn" class="voice-pill" onclick="toggleVoiceSpeed()">Ritmo: Calmo</button>
+        <button type="button" class="voice-pill" onclick="testSelectedVoice()">Testar Voz</button>
+      </div>
+    </section>
+
     <!-- BOAS-VINDAS -->
     <section class="greeting-card">
       <h1 id="greetingTitle">Olá! Como posso ajudar hoje?</h1>
       <div id="greetingDate" class="greeting-date">Carregando data e hora...</div>
-      <button type="button" class="speak-big-btn" onclick="startVoiceAssistant()">
+      <button type="button" id="mainMicBtn" class="speak-big-btn" onclick="startVoiceAssistant()">
         Falar com o Assistente (Microfone)
       </button>
     </section>
@@ -238,6 +266,8 @@
         <button type="button" class="chip-btn" onclick="askAssistant('Que dia e que horas são agora?')">Que horas são?</button>
         <button type="button" class="chip-btn" onclick="askAssistant('Qual é meu próximo remédio?')">Próximo remédio</button>
         <button type="button" class="chip-btn" onclick="askAssistant('Como evitar golpes no WhatsApp e PIX?')">Dica contra golpes</button>
+        <button type="button" class="chip-btn" onclick="askAssistant('Me dê uma mensagem bonita de bom dia para a família')">Mensagem de Bom Dia</button>
+        <button type="button" class="chip-btn" onclick="askAssistant('Como aumentar o som ou brilho do celular?')">Ajuda no celular</button>
         <button type="button" class="chip-btn" onclick="askAssistant('Me dê uma dica de saúde e bem-estar para hoje')">Dica de saúde</button>
       </div>
       <input id="askInput" class="field-lg" type="text" placeholder="Digite sua pergunta aqui..." />
@@ -336,23 +366,136 @@
     const STORAGE_MEDS = 'axioryn_senior_meds_v1';
     const STORAGE_FAM = 'axioryn_senior_fam_v1';
     const STORAGE_FONT = 'axioryn_senior_font_v1';
+    const STORAGE_VOICE_GENDER = 'axioryn_senior_voice_gender_v1';
+    const STORAGE_VOICE_RATE = 'axioryn_senior_voice_rate_v1';
     let voiceEnabled = true;
+    let voiceGender = 'female';
+    let voiceRate = 0.88;
+    let availableVoices = [];
+    let lastSpokenText = '';
     let baseFont = 19;
     let meds = [];
     let activeAlarmMedId = null;
     let lastAlarmMinute = '';
     let subPixStr = '';
 
+    function refreshVoices() {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      } catch { availableVoices = []; }
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickBestPtBrVoice(gender) {
+      refreshVoices();
+      const ptVoices = availableVoices.filter((v) => /pt[-_]?br/i.test(v.lang || ''))
+        .concat(availableVoices.filter((v) => /^pt/i.test(v.lang || '') && !/pt[-_]?br/i.test(v.lang || '')));
+      if (!ptVoices.length) return null;
+
+      const femaleHints = ['francisca', 'maria', 'luciana', 'thalita', 'vitoria', 'vitória', 'camila', 'raquel', 'fernanda', 'google português', 'female', 'feminina'];
+      const maleHints = ['antonio', 'antônio', 'daniel', 'felipe', 'ricardo', 'tiago', 'humberto', 'fabio', 'fábio', 'nicolau', 'male', 'masculina'];
+      const preferred = gender === 'male' ? maleHints : femaleHints;
+
+      const scored = ptVoices.map((v) => {
+        const name = (v.name || '').toLowerCase();
+        let score = 0;
+        if (/pt[-_]?br/i.test(v.lang || '')) score += 20;
+        if (name.includes('natural') || name.includes('online') || name.includes('google') || name.includes('neural')) score += 15;
+        if (preferred.some((h) => name.includes(h))) score += 30;
+        return { v, score };
+      }).sort((a, b) => b.score - a.score);
+      return scored[0]?.v || ptVoices[0];
+    }
+
+    function prepareSpeechText(raw) {
+      if (!raw) return '';
+      let txt = String(raw);
+      // Remove URLs para a voz não soletrar https://...
+      txt = txt.replace(/https?:\/\/\S+/gi, 'no link exibido na tela');
+      // Converte preços R$ 19,90 -> "19 reais e 90 centavos"
+      txt = txt.replace(/R\$\s*(\d+),(\d{2})/gi, (_, reais, cents) => {
+        const c = parseInt(cents, 10);
+        return c > 0 ? (reais + ' reais e ' + c + ' centavos') : (reais + ' reais');
+      });
+      txt = txt.replace(/R\$\s*(\d+)/gi, '$1 reais');
+      // Converte horários 08:00 -> "8 horas" e 08:30 -> "8 horas e 30 minutos"
+      txt = txt.replace(/(\d{1,2}):(\d{2})/g, (_, hh, mm) => {
+        const h = parseInt(hh, 10);
+        const m = parseInt(mm, 10);
+        if (m === 0) return h + (h === 1 ? ' hora' : ' horas');
+        return h + (h === 1 ? ' hora e ' : ' horas e ') + m + ' minutos';
+      });
+      // Ajustes fonéticos de siglas, marcas e unidades em português
+      txt = txt
+        .replace(/AXIORYN/gi, 'Acsiórin')
+        .replace(/WhatsApp/gi, 'Uatzáp')
+        .replace(/PIX/gi, 'Pícs')
+        .replace(/INSS/gi, 'I N S S')
+        .replace(/SMS/gi, 'S M S')
+        .replace(/SAMU/gi, 'Samú')
+        .replace(/QR\s*Code/gi, 'código QR')
+        .replace(/(\d+)\s*mg/gi, '$1 miligramas')
+        .replace(/(\d+)\s*ml/gi, '$1 mililitros')
+        .replace(/senhor\(a\)/gi, 'senhor ou senhora')
+        .replace(/filho\(a\)/gi, 'filho ou filha')
+        .replace(/tranquilo\(a\)/gi, 'tranquilo')
+        .replace(/[·•✓✕—–_#*]/g, ', ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return txt;
+    }
+
     function speakText(text) {
-      if (!voiceEnabled || !('speechSynthesis' in window) || !text) return;
+      if (!text) return;
+      lastSpokenText = text;
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
+        const clean = prepareSpeechText(text);
+        const u = new SpeechSynthesisUtterance(clean);
         u.lang = 'pt-BR';
-        u.rate = 0.92;
-        u.pitch = 1.0;
+        const chosen = pickBestPtBrVoice(voiceGender);
+        if (chosen) u.voice = chosen;
+        u.rate = voiceRate;
+        // Se o aparelho só tiver 1 voz padrão, ajusta levemente o timbre para diferenciar feminina/masculina
+        const chosenName = (chosen?.name || '').toLowerCase();
+        const isClearlyMale = ['antonio', 'antônio', 'daniel', 'felipe', 'ricardo'].some((h) => chosenName.includes(h));
+        const isClearlyFemale = ['francisca', 'maria', 'luciana', 'thalita', 'camila', 'raquel'].some((h) => chosenName.includes(h));
+        if (voiceGender === 'female') {
+          u.pitch = isClearlyFemale ? 1.02 : 1.14;
+        } else {
+          u.pitch = isClearlyMale ? 0.96 : 0.84;
+        }
         window.speechSynthesis.speak(u);
       } catch {}
+    }
+
+    function setVoiceGender(gender) {
+      voiceGender = gender === 'male' ? 'male' : 'female';
+      try { localStorage.setItem(STORAGE_VOICE_GENDER, voiceGender); } catch {}
+      document.getElementById('voiceFemBtn')?.classList.toggle('active', voiceGender === 'female');
+      document.getElementById('voiceMaleBtn')?.classList.toggle('active', voiceGender === 'male');
+      const intro = voiceGender === 'female'
+        ? 'Olá! Agora eu sou a Clara, sua assistente da AXIORYN Sênior. Pode contar comigo.'
+        : 'Olá! Agora eu sou o Carlos, seu assistente da AXIORYN Sênior. Pode contar comigo.';
+      speakText(intro);
+    }
+
+    function toggleVoiceSpeed() {
+      voiceRate = voiceRate < 0.92 ? 0.98 : 0.86;
+      try { localStorage.setItem(STORAGE_VOICE_RATE, String(voiceRate)); } catch {}
+      const btn = document.getElementById('voiceSpeedBtn');
+      if (btn) btn.textContent = voiceRate < 0.92 ? 'Ritmo: Calmo' : 'Ritmo: Normal';
+      speakText(voiceRate < 0.92 ? 'Ritmo calmo ativado, falando bem devagar.' : 'Ritmo normal ativado.');
+    }
+
+    function testSelectedVoice() {
+      const who = voiceGender === 'female' ? 'Clara' : 'Carlos';
+      speakText('Olá! Eu sou ' + who + ', da AXIORYN Sênior. Hoje vou ajudar com seus remédios, proteger contra golpes no WhatsApp e no PIX, sempre falando com calma.');
     }
 
     function toggleVoice() {
@@ -517,10 +660,32 @@
     }
 
     // ---------------- ASSISTENTE DE VOZ & PERGUNTAS ----------------
-    function showAssistantReply(text) {
+    function showAssistantReply(text, extraWaText = '') {
       const box = document.getElementById('assistantReply');
       box.className = 'reply-box show';
-      box.textContent = text;
+      box.innerHTML = '';
+      const p = document.createElement('div');
+      p.textContent = text;
+      box.appendChild(p);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'listen-again-btn';
+      btn.textContent = 'Ouvir Novamente';
+      btn.onclick = () => speakText(text);
+      box.appendChild(btn);
+      if (extraWaText) {
+        const wa = document.createElement('a');
+        wa.className = 'listen-again-btn';
+        wa.style.display = 'inline-block';
+        wa.style.marginLeft = '8px';
+        wa.style.background = '#15803d';
+        wa.style.textDecoration = 'none';
+        wa.target = '_blank';
+        wa.rel = 'noopener noreferrer';
+        wa.href = 'https://wa.me/?text=' + encodeURIComponent(extraWaText);
+        wa.textContent = 'Mandar no WhatsApp';
+        box.appendChild(wa);
+      }
       speakText(text);
     }
     function askFromInput() {
@@ -529,9 +694,27 @@
       if (!q) { speakText('Digite ou fale sua pergunta.'); return; }
       askAssistant(q);
     }
+    function trySimpleMath(q) {
+      const norm = q.replace(/,/g, '.').replace(/mais/g, '+').replace(/menos/g, '-')
+        .replace(/vezes/g, '*').replace(/dividido por/g, '/');
+      const m = norm.match(/(\d+(?:\.\d+)?)\s*([+\-*/x])\s*(\d+(?:\.\d+)?)/);
+      if (!m) return null;
+      const a = parseFloat(m[1]), op = m[2], b = parseFloat(m[3]);
+      let res = 0;
+      if (op === '+') res = a + b;
+      else if (op === '-') res = a - b;
+      else if (op === '*' || op === 'x') res = a * b;
+      else if (op === '/' && b !== 0) res = a / b;
+      else return null;
+      const fmt = Number.isInteger(res) ? String(res) : res.toFixed(2).replace('.', ',');
+      return 'O resultado da conta é ' + fmt + '.';
+    }
     function askAssistant(question) {
       const q = (question || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const now = new Date();
+      const mathAns = trySimpleMath(q);
+      if (mathAns) { showAssistantReply(mathAns); return; }
+
       if (q.includes('hora') || q.includes('dia') || q.includes('data')) {
         const d = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
         const t = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -548,44 +731,66 @@
         }
         return;
       }
+      if (q.includes('bom dia') || q.includes('mensagem bonita')) {
+        const msg = 'Bom dia, família! Desejo um dia abençoado, com muita saúde, paz e alegria para todos nós.';
+        showAssistantReply('Preparei esta mensagem para você mandar no WhatsApp: ' + msg, msg);
+        return;
+      }
+      if (q.includes('som') || q.includes('volume') || q.includes('brilho') || q.includes('celular')) {
+        showAssistantReply('Para aumentar o som, aperte o botão na lateral direita do celular para cima. Para melhorar o brilho da tela, arraste o dedo de cima para baixo no topo da tela e deslize a barra do solzinho para a direita.');
+        return;
+      }
+      if (q.includes('tontura') || q.includes('pressao') || q.includes('dor no peito') || q.includes('passando mal')) {
+        jumpTo('sec-familia', '');
+        showAssistantReply('Atenção: sente-se agora em um lugar seguro, respire devagar e avise sua família pelo botão verde logo abaixo. Se a dor ou falta de ar continuar, ligue para o SAMU 192 imediatamente.');
+        return;
+      }
       if (q.includes('golpe') || q.includes('pix') || q.includes('banco') || q.includes('inss') || q.includes('troquei de numero')) {
         showAssistantReply('Regra de segurança: nenhum banco ou INSS pede senha, código de SMS ou envio de cartão por motoboy. Se alguém pedir PIX dizendo que trocou de número, ligue antes para confirmar.');
         return;
       }
       if (q.includes('saude') || q.includes('agua') || q.includes('bem-estar') || q.includes('dica')) {
-        showAssistantReply('Dica de hoje: beba um copo de água agora, alongue os ombros devagar por 1 minuto e confira seus horários de remédios. Pequenos cuidados diários fazem toda diferença.');
+        showAssistantReply('Dica de hoje: beba um copo de água agora, alongue os ombros devagar por um minuto e confira seus horários de remédios. Pequenos cuidados diários fazem toda diferença.');
         return;
       }
       if (q.includes('familia') || q.includes('ajuda') || q.includes('filho') || q.includes('filha') || q.includes('emergencia')) {
         jumpTo('sec-familia', 'Abrindo os botões da sua família e emergência.');
-        showAssistantReply('Você pode chamar seu contato de confiança no botão verde Família & Ajuda logo abaixo.');
+        showAssistantReply('Você pode chamar seu contato de confiança no botão verde Família e Ajuda logo abaixo.');
         return;
       }
-      showAssistantReply('Entendi sua pergunta: "' + question + '". Posso te ajudar com horários de remédios, verificação contra golpes no WhatsApp, data e hora ou chamar sua família em um toque.');
+      showAssistantReply('Entendi o que você disse: ' + question + '. Posso ajudar com horários de remédios, contas simples, dicas do celular, proteção contra golpes no WhatsApp ou chamar sua família em um toque.');
     }
 
     function startVoiceAssistant() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('mainMicBtn');
       if (!SR) {
         showAssistantReply('Neste navegador o microfone não está disponível. Você pode tocar nos botões grandes ou digitar sua pergunta.');
         return;
       }
       try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         const rec = new SR();
         rec.lang = 'pt-BR';
         rec.interimResults = false;
         rec.maxAlternatives = 1;
-        speakText('Pode falar, estou ouvindo.');
+        if (micBtn) micBtn.textContent = 'Estou ouvindo... fale devagar';
         rec.onresult = (ev) => {
+          if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
           const spoken = ev.results?.[0]?.[0]?.transcript || '';
           document.getElementById('askInput').value = spoken;
           if (spoken) askAssistant(spoken);
         };
         rec.onerror = () => {
-          showAssistantReply('Não consegui ouvir agora. Tente novamente mais perto do microfone ou toque em um botão pronto.');
+          if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
+          showAssistantReply('Não consegui ouvir agora. Tente falar mais perto do microfone ou toque em um botão pronto.');
+        };
+        rec.onend = () => {
+          if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
         };
         rec.start();
       } catch {
+        if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
         showAssistantReply('Não foi possível abrir o microfone neste aparelho. Use os botões grandes abaixo.');
       }
     }
@@ -694,7 +899,20 @@
           baseFont = savedFont;
           document.documentElement.style.setProperty('--base-font', baseFont + 'px');
         }
+        const savedGender = localStorage.getItem(STORAGE_VOICE_GENDER);
+        if (savedGender === 'male' || savedGender === 'female') {
+          voiceGender = savedGender;
+          document.getElementById('voiceFemBtn')?.classList.toggle('active', voiceGender === 'female');
+          document.getElementById('voiceMaleBtn')?.classList.toggle('active', voiceGender === 'male');
+        }
+        const savedRate = Number(localStorage.getItem(STORAGE_VOICE_RATE) || 0.88);
+        if (savedRate >= 0.7 && savedRate <= 1.2) {
+          voiceRate = savedRate;
+          const spBtn = document.getElementById('voiceSpeedBtn');
+          if (spBtn) spBtn.textContent = voiceRate < 0.92 ? 'Ritmo: Calmo' : 'Ritmo: Normal';
+        }
       } catch {}
+      refreshVoices();
       loadMeds();
       renderMeds();
       loadFamily();
