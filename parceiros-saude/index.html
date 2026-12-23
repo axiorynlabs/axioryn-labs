@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Parceria B2B para Clínicas de Home Care — AXIORYN AI LABS (Sorocaba/SP)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='28' font-weight='800' fill='%23ffffff'%3EAX%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg:#060c18; --panel:#0f172a; --line:#1e293b; --text:#f1f5f9; --muted:#94a3b8;
+      --teal:#14b8a6; --emerald:#10b981; --sky:#38bdf8; --amber:#f59e0b;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:radial-gradient(circle at top,#0f2933 0%,#060c18 52%); color:var(--text); line-height:1.58; }
+    .wrap { max-width:980px; margin:0 auto; padding:22px 16px 64px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:24px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:0.4px; }
+    .brand-mark { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#0f766e,#0284c7); display:grid; place-items:center; color:#fff; font-weight:900; }
+    .top-links { display:flex; gap:10px; flex-wrap:wrap; }
+    .top-links a { color:#cbd5e1; text-decoration:none; font-size:0.86rem; font-weight:600; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:rgba(15,23,42,0.75); }
+    .top-links a:hover { border-color:var(--sky); color:#fff; }
+
+    .hero { background:linear-gradient(145deg,rgba(15,61,62,0.72),rgba(15,23,42,0.96)); border:1px solid rgba(20,184,166,0.38); border-radius:22px; padding:30px 26px; margin-bottom:22px; }
+    .pill { display:inline-block; background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.38); border-radius:999px; padding:5px 12px; font-size:0.78rem; font-weight:700; margin-bottom:12px; }
+    .hero h1 { margin:0 0 12px; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.2; }
+    .hero p { margin:0 0 20px; color:#cbd5e1; font-size:1.02rem; max-width:760px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 20px; border-radius:12px; font-weight:800; font-size:0.95rem; text-decoration:none; transition:transform .12s ease; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:linear-gradient(135deg,#10b981,#0f766e); color:#fff; box-shadow:0 10px 24px rgba(16,185,129,0.22); }
+    .btn-outline { background:rgba(15,23,42,0.85); color:#e2e8f0; border:1px solid #334155; }
+
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:20px; }
+    @media (max-width:780px) { .grid3, .grid2 { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .card h2, .card h3 { margin:0 0 8px; color:#7dd3fc; font-size:1.05rem; }
+    .card p { margin:0; color:#cbd5e1; font-size:0.92rem; }
+    .kpi { font-size:1.55rem; font-weight:900; color:#6ee7b7; margin-bottom:4px; }
+    ul.clean { margin:10px 0 0; padding-left:18px; color:#cbd5e1; font-size:0.91rem; }
+    ul.clean li { margin-bottom:8px; }
+
+    .pilot { background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(15,23,42,0.96)); border:1px solid rgba(56,189,248,0.4); border-radius:18px; padding:24px; margin-bottom:20px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+    @media (max-width:740px) { .steps { grid-template-columns:1fr; } }
+    .step { background:rgba(2,6,23,0.65); border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .step-num { display:inline-block; width:26px; height:26px; border-radius:8px; background:#0284c7; color:#fff; font-weight:800; text-align:center; line-height:26px; font-size:0.84rem; margin-bottom:6px; }
+
+    .footer { text-align:center; color:var(--muted); font-size:0.82rem; margin-top:26px; padding-top:16px; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">AX</span>
+        <span>AXIORYN AI LABS <small style="color:#94a3b8;font-weight:600;">· Parcerias Saúde Sorocaba/SP</small></span>
+      </div>
+      <nav class="top-links">
+        <a href="../senior/">Testar App AXIORYN Sênior</a>
+        <a href="../catalogo/">Loja &amp; Soluções</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Sorocaba e Votorantim/SP · Seleção de 2 Clínicas Parceiras</span>
+      <h1>Receba Famílias Qualificadas para Visitas de Check-up Domiciliar — Sem Custo Fixo</h1>
+      <p>
+        A <strong>AXIORYN AI LABS</strong> desenvolveu o aplicativo <strong>AXIORYN Sênior</strong> para rotina diária de idosos e
+        suas famílias. Estamos selecionando <strong>Clínicas de Home Care e Enfermagem Domiciliar regularizadas</strong>
+        (com CNPJ de saúde, Alvará Sanitário e Enfermeiro Responsável Técnico COREN-SP) para executar visitas presenciais
+        de acompanhamento semanal em Sorocaba.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS%21%20Vi%20a%20p%C3%A1gina%20da%20Parceria%20B2B%20para%20Cl%C3%ADnicas%20de%20Home%20Care%20em%20Sorocaba%20e%20gostaria%20de%20agendar%20uma%20conversa%20r%C3%A1pida%20de%2010%20minutos." target="_blank" rel="noopener noreferrer">Agendar Conversa Rápida (10 min) no WhatsApp</a>
+        <a class="btn btn-outline" href="../senior/">Conhecer o AXIORYN Sênior no Celular</a>
+      </div>
+    </section>
+
+    <section class="grid3">
+      <div class="card">
+        <div class="kpi">R$ 0 / mês</div>
+        <h3>Zero Custo Fixo para a Clínica</h3>
+        <p>Sem mensalidade, sem taxa de adesão e sem exclusividade. A parceria remunera apenas por atendimento efetivamente realizado e pago.</p>
+      </div>
+      <div class="card">
+        <div class="kpi">80% a 85%</div>
+        <h3>Repasse Transparente à Clínica</h3>
+        <p>A clínica opera com sua própria equipe COREN-SP e tabela alinhada; a AXIORYN recebe 15% a 20% de comissão comercial pela captação e tecnologia.</p>
+      </div>
+      <div class="card">
+        <div class="kpi">100% COREN-RT</div>
+        <h3>Autonomia Técnica Preservada</h3>
+        <p>A AXIORYN atua estritamente como canal tecnológico e agendamento. Todo ato clínico segue sob responsabilidade técnica exclusiva da clínica parceira.</p>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Blindagem Jurídica e Antifraude (Segurança para Todos)</h2>
+        <ul class="clean">
+          <li><strong>Pagamento 100% Antecipado:</strong> regra expressa <em>Zero Dinheiro / Zero PIX na Porta</em> — elimina conflitos de cobrança na casa do idoso.</li>
+          <li><strong>Receita Médica Obrigatória:</strong> qualquer aplicação de insulina ou medicação só é agendada mediante envio prévio de prescrição médica válida.</li>
+          <li><strong>Crachá Digital + PIN de 4 Dígitos:</strong> família recebe foto, nome e nº COREN-SP do profissional antes da visita, com código de conferência na porta.</li>
+          <li><strong>1ª Visita Acompanhada:</strong> presença de familiar responsável obrigatória na visita inicial e sempre que houver déficit de memória relevante.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Logística Realista para a Equipe de Campo (Trânsito e Distância)</h2>
+        <ul class="clean">
+          <li><strong>24h a 48h antes (Oferta):</strong> a clínica visualiza bairro/região em Sorocaba, horário e procedimento para encaixar na rota da equipe.</li>
+          <li><strong>3h a 4h antes (ou 20h da noite anterior para visitas de 07h às 10h59):</strong> liberação do endereço completo e ponto de referência — deslocamento sem correria.</li>
+          <li><strong>Confirmação 60–90 min antes:</strong> aviso simples de saída <em>"A caminho"</em> com protocolo rápido de apoio em caso de trânsito ou imprevisto.</li>
+          <li><strong>Relatório Rápido à Família:</strong> registro objetivo de pressão arterial, glicemia e observações entregue no WhatsApp do familiar responsável.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pilot">
+      <h2 style="margin:0 0 6px;color:#fff;font-size:1.2rem;">Piloto de 30 Dias Sem Exclusividade — Como Começamos</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:0.93rem;">Modelo enxuto para sua clínica testar o retorno na prática antes de qualquer compromisso de longo prazo:</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <strong style="display:block;margin-bottom:4px;">Conversa de 10 minutos</strong>
+          <span style="font-size:0.86rem;color:#cbd5e1;">Alinhamento de bairros atendidos em Sorocaba, valores de visita avulsa/semanal e canal direto de agenda.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <strong style="display:block;margin-bottom:4px;">Validação B2B &amp; Termo</strong>
+          <span style="font-size:0.86rem;color:#cbd5e1;">Conferência de CNPJ, Alvará Sanitário, COREN-RT e assinatura do Termo de Parceria Comercial B2B.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <strong style="display:block;margin-bottom:4px;">Primeiras Famílias Encaminhadas</strong>
+          <span style="font-size:0.86rem;color:#cbd5e1;">A AXIORYN inicia a captação local pelo AXIORYN Sênior e encaminha os agendamentos confirmados para sua equipe.</span>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS%21%20Vi%20a%20p%C3%A1gina%20da%20Parceria%20B2B%20para%20Cl%C3%ADnicas%20de%20Home%20Care%20em%20Sorocaba%20e%20gostaria%20de%20agendar%20uma%20conversa%20r%C3%A1pida%20de%2010%20minutos." target="_blank" rel="noopener noreferrer">Falar com a AXIORYN no WhatsApp Agora</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      AXIORYN AI LABS · Tecnologia e Parcerias Comerciais · Sorocaba/SP ·
+      <a href="../senior/" style="color:#7dd3fc;">AXIORYN Sênior</a> ·
+      <a href="../catalogo/" style="color:#7dd3fc;">Loja Oficial</a>
+    </footer>
+  </div>
+</body>
+</html>
