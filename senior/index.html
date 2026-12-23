@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
   <meta name="theme-color" content="#0f3d3e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>AXIORYN Sênior — Companheiro Digital no Celular (R$ 19,90/mês)</title>
+  <title>AXIORYN Sênior — Companheiro Digital Simples para Idosos</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='28' font-weight='800' fill='%23ffffff'%3EAX%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --base-font: 19px;
-      --bg: #f6f9f8;
+      --base-font: 20px;
+      --bg: #f4f8f7;
       --surface: #ffffff;
       --primary: #0f766e;
       --primary-dark: #115e59;
@@ -24,93 +24,91 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; }
-    html { font-size: var(--base-font); scroll-behavior: smooth; }
+    html { font-size: var(--base-font); }
     body {
       margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
-      background: var(--bg); color: var(--text); padding-bottom: 42px;
-      line-height: 1.45;
+      background: var(--bg); color: var(--text); padding-bottom: 36px; line-height: 1.42;
     }
 
-    /* Topo limpo com controle de tamanho de letra e voz */
+    /* Topo minimalista (sem poluição para o idoso) */
     .top-bar {
       position: sticky; top: 0; z-index: 40;
       background: var(--primary-dark); color: #ffffff;
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 12px; background: #ffffff; color: var(--primary-dark);
-      font-weight: 900; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 11px; background: #ffffff; color: var(--primary-dark);
+      font-weight: 900; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center;
     }
-    .brand strong { display: block; font-size: 1.05rem; line-height: 1.1; }
-    .brand small { display: block; font-size: 0.72rem; color: #ccfbf1; }
-    .a11y-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .a11y-btn {
-      background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.55); color: #ffffff;
-      font-weight: 800; font-size: 0.8rem; padding: 7px 10px; border-radius: 10px; cursor: pointer;
+    .brand strong { display: block; font-size: 1.02rem; line-height: 1.1; }
+    .brand small { display: block; font-size: 0.7rem; color: #ccfbf1; }
+    .voice-chip {
+      background: #22c55e; border: 2px solid #bbf7d0; color: #052e16;
+      font-weight: 800; font-size: 0.8rem; padding: 8px 12px; border-radius: 10px; cursor: pointer;
     }
-    .a11y-btn.voice-on { background: #22c55e; border-color: #bbf7d0; color: #052e16; }
-    .voice-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-      background: #ffffff; border: 2px solid var(--border); border-radius: 16px; padding: 12px 14px;
-      align-items: center; justify-content: space-between;
-    }
-    .voice-bar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .voice-pill {
-      border: 2px solid #94a3b8; background: #f8fafc; color: var(--text);
-      font-weight: 800; font-size: 0.82rem; padding: 8px 12px; border-radius: 10px; cursor: pointer;
-    }
-    .voice-pill.active { background: var(--primary); border-color: var(--primary-dark); color: #ffffff; }
-    .listen-again-btn {
-      margin-top: 10px; background: #0f766e; color: #ffffff; border: none; border-radius: 10px;
-      padding: 10px 14px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
-    }
+    .voice-chip.off { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); color: #ffffff; }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 16px 14px; }
+    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
 
-    /* Cartão de Boas-Vindas + Relógio Falado */
-    .greeting-card {
+    /* Controle de Telas (1 tela limpa por vez!) */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .back-btn {
+      width: 100%; min-height: 58px; border-radius: 14px; border: 2px solid var(--primary-dark);
+      background: #e6fffa; color: var(--primary-dark); font-size: 1.02rem; font-weight: 900;
+      margin-bottom: 14px; cursor: pointer; font-family: inherit;
+    }
+    .back-btn:active { transform: scale(0.98); }
+
+    /* Cartão de Orientação Diária (para memória fraca) */
+    .orient-card {
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-      color: #ffffff; border-radius: 20px; padding: 20px 18px; margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+      color: #ffffff; border-radius: 20px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
     }
-    .greeting-card h1 { margin: 0 0 6px; font-size: 1.35rem; }
-    .greeting-date { font-size: 0.95rem; color: #e6fffa; margin-bottom: 14px; }
-    .speak-big-btn {
-      width: 100%; min-height: 62px; border-radius: 14px; border: 2px solid #ffffff;
-      background: #ffffff; color: var(--primary-dark); font-size: 1.05rem; font-weight: 800;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+    .orient-card h1 { margin: 0 0 6px; font-size: 1.32rem; }
+    .orient-date { font-size: 0.96rem; color: #e6fffa; font-weight: 600; margin-bottom: 10px; }
+    .orient-next {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 12px;
     }
-    .speak-big-btn:active { transform: scale(0.98); }
+    .orient-listen {
+      width: 100%; min-height: 54px; border-radius: 12px; border: 2px solid #ffffff;
+      background: #ffffff; color: var(--primary-dark); font-size: 0.96rem; font-weight: 900;
+      cursor: pointer; font-family: inherit;
+    }
 
-    /* Menu de 4 Botões Gigantes */
-    .big-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-    @media (max-width: 440px) { .big-grid { grid-template-columns: 1fr; } }
+    /* 4 Botões Gigantes da Tela Inicial */
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 460px) { .home-grid { grid-template-columns: 1fr; } }
     .big-tile {
-      min-height: 110px; border-radius: 18px; border: 2px solid var(--border);
-      background: var(--surface); padding: 16px 14px; text-align: left; cursor: pointer;
+      min-height: 118px; border-radius: 18px; border: 3px solid var(--border);
+      background: var(--surface); padding: 16px 15px; text-align: left; cursor: pointer;
       display: flex; flex-direction: column; justify-content: center; gap: 6px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); color: var(--text); font-family: inherit;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07); color: var(--text); font-family: inherit;
     }
-    .big-tile strong { font-size: 1.06rem; display: block; }
-    .big-tile span { font-size: 0.82rem; color: var(--muted); }
+    .big-tile:active { transform: scale(0.98); }
+    .big-tile strong { font-size: 1.12rem; display: block; }
+    .big-tile span { font-size: 0.84rem; color: var(--muted); }
+    .tile-talk { border-color: #1d4ed8; background: #eff6ff; }
     .tile-meds { border-color: #0f766e; background: #f0fdfa; }
     .tile-scam { border-color: #b91c1c; background: #fef2f2; }
-    .tile-talk { border-color: #1d4ed8; background: #eff6ff; }
     .tile-fam { border-color: #b45309; background: #fffbeb; }
 
-    /* Seções / Cartões de Função */
+    /* Painéis Internos */
     .panel {
-      background: var(--surface); border: 2px solid var(--border); border-radius: 20px;
-      padding: 18px 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+      padding: 18px 16px; margin-bottom: 14px;
     }
     .panel h2 { margin: 0 0 6px; font-size: 1.18rem; color: var(--primary-dark); }
     .panel-sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
 
     .btn-lg {
       width: 100%; min-height: 58px; border-radius: 14px; border: none;
-      font-size: 1rem; font-weight: 800; padding: 12px 16px; cursor: pointer;
+      font-size: 0.98rem; font-weight: 800; padding: 12px 14px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       text-decoration: none; font-family: inherit;
     }
@@ -121,59 +119,72 @@
     .btn-outline { background: #f1f5f9; color: var(--text); border: 2px solid #94a3b8; }
 
     .field-lg {
-      width: 100%; min-height: 54px; padding: 12px 14px; border-radius: 12px;
-      border: 2px solid #94a3b8; font-size: 0.98rem; font-family: inherit;
+      width: 100%; min-height: 52px; padding: 11px 13px; border-radius: 12px;
+      border: 2px solid #94a3b8; font-size: 0.95rem; font-family: inherit;
       background: #ffffff; color: var(--text); margin-bottom: 10px;
     }
     textarea.field-lg { min-height: 104px; resize: vertical; }
 
-    /* Lista de Remédios */
-    .med-item {
-      border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px;
-      margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px;
-      background: #f8fafc;
+    /* Remédios com Proteção contra Dose Dupla */
+    .med-card {
+      border: 3px solid #cbd5e1; border-radius: 16px; padding: 15px; margin-bottom: 12px;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 10px;
     }
-    .med-item.taken { border-color: #16a34a; background: #f0fdf4; }
+    .med-card.taken { border-color: #16a34a; background: #f0fdf4; }
     .med-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .med-time {
-      background: var(--primary); color: #fff; font-weight: 900; padding: 4px 12px;
-      border-radius: 999px; font-size: 0.95rem;
-    }
-    .med-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .med-time { background: var(--primary); color: #fff; font-weight: 900; padding: 4px 12px; border-radius: 999px; font-size: 0.92rem; }
+    .med-lock-note { font-size: 0.84rem; font-weight: 700; color: #166534; }
 
-    /* Caixa de Resposta do Assistente e Escudo Anti-Golpe */
+    /* Respostas & Chips */
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .chip-btn {
+      background: #e0f2fe; border: 2px solid #7dd3fc; color: #0c4a6e;
+      font-size: 0.84rem; font-weight: 700; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+    }
     .reply-box {
-      border-radius: 16px; padding: 16px; margin-top: 12px; font-size: 0.98rem;
+      border-radius: 14px; padding: 15px; margin-top: 12px; font-size: 0.96rem;
       border: 2px solid #93c5fd; background: #eff6ff; color: #0f172a; display: none;
     }
     .reply-box.show { display: block; }
     .reply-box.danger { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
     .reply-box.safe { border-color: #16a34a; background: #f0fdf4; color: #14532d; }
     .reply-box.warn { border-color: #d97706; background: #fffbeb; color: #78350f; }
-
-    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
-    .chip-btn {
-      background: #e0f2fe; border: 2px solid #7dd3fc; color: #0c4a6e;
-      font-size: 0.84rem; font-weight: 700; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+    .listen-again-btn {
+      margin-top: 10px; background: #0f766e; color: #ffffff; border: none; border-radius: 10px;
+      padding: 10px 14px; font-weight: 800; font-size: 0.86rem; cursor: pointer;
     }
 
-    /* Cartão de Plano R$ 19,90/mês (para a Família) */
-    .plan-card {
-      background: linear-gradient(135deg, #0b1324 0%, #112240 100%);
-      color: #f8fafc; border-radius: 20px; padding: 22px 18px; margin-top: 20px;
-      border: 2px solid #38bdf8;
+    /* Ficha de Segurança do Idoso */
+    .id-card {
+      background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px;
+      padding: 15px; margin-bottom: 14px; font-size: 0.92rem;
     }
-    .plan-badge {
-      display: inline-block; background: #22c55e; color: #052e16; font-weight: 900;
-      font-size: 0.74rem; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .plan-card h2 { color: #ffffff; margin: 0 0 8px; font-size: 1.22rem; }
-    .plan-price { font-size: 1.8rem; font-weight: 900; color: #4ade80; margin: 8px 0; }
-    .plan-price small { font-size: 0.85rem; color: #cbd5e1; font-weight: 500; }
-    .plan-list { margin: 10px 0 16px 18px; padding: 0; font-size: 0.88rem; color: #e2e8f0; }
-    .plan-list li { margin-bottom: 6px; }
+    .id-card div { margin-bottom: 6px; }
 
-    /* Modal PIX Assinatura */
+    /* Botão discreto para Área da Família no rodapé */
+    .family-footer {
+      margin-top: 24px; text-align: center; padding-top: 16px; border-top: 1px dashed #cbd5e1;
+    }
+    .family-entry-btn {
+      background: #e2e8f0; color: #334155; border: 1px solid #94a3b8;
+      font-size: 0.78rem; font-weight: 700; padding: 10px 16px; border-radius: 10px; cursor: pointer;
+    }
+
+    /* Área da Família (Configurações + Planos + Rede COREN-SP) */
+    .voice-pill {
+      border: 2px solid #94a3b8; background: #f8fafc; color: var(--text);
+      font-weight: 800; font-size: 0.82rem; padding: 9px 12px; border-radius: 10px; cursor: pointer;
+    }
+    .voice-pill.active { background: var(--primary); border-color: var(--primary-dark); color: #ffffff; }
+    .plan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .plan-box {
+      background: #0f172a; color: #f8fafc; border: 2px solid #38bdf8; border-radius: 16px; padding: 16px;
+    }
+    .plan-box.plan-highlight { border-color: #22c55e; }
+    .plan-price { font-size: 1.45rem; font-weight: 900; color: #4ade80; margin: 4px 0 8px; }
+    .plan-price small { font-size: 0.78rem; color: #cbd5e1; font-weight: 500; }
+
+    /* Modal PIX + Alarme Tela Cheia */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); z-index: 90;
       display: none; align-items: center; justify-content: center; padding: 14px;
@@ -181,22 +192,17 @@
     .modal-bg.open { display: flex; }
     .modal-box {
       width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
-      background: #ffffff; color: #0f172a; border-radius: 20px; padding: 20px; text-align: center;
+      background: #ffffff; color: #0f172a; border-radius: 18px; padding: 20px; text-align: center;
     }
-    .qr-wrap { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px; display: inline-block; margin: 10px 0; }
-
-    /* Banner Alarme de Remédio */
+    .qr-wrap { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px; display: inline-block; margin: 10px 0; }
     .alarm-banner {
-      position: fixed; inset: 0; background: rgba(15, 118, 110, 0.96); color: #ffffff;
+      position: fixed; inset: 0; background: rgba(15, 118, 110, 0.97); color: #ffffff;
       z-index: 120; display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; text-align: center; gap: 16px;
     }
     .alarm-banner.open { display: flex; }
-    .alarm-banner h2 { font-size: 1.7rem; margin: 0; }
-    .alarm-banner p { font-size: 1.2rem; margin: 0; }
-
-    footer { text-align: center; margin-top: 22px; font-size: 0.8rem; color: var(--muted); }
-    footer a { color: var(--primary-dark); font-weight: 700; }
+    .alarm-banner h2 { font-size: 1.65rem; margin: 0; }
+    .alarm-banner p { font-size: 1.15rem; margin: 0; }
   </style>
 </head>
 <body>
@@ -205,152 +211,191 @@
       <span class="brand-icon">AX</span>
       <div>
         <strong>AXIORYN Sênior</strong>
-        <small>Assistente no Celular · Voz &amp; Proteção</small>
+        <small id="topSub">Companheiro Digital</small>
       </div>
     </div>
-    <div class="a11y-controls">
-      <button type="button" class="a11y-btn" onclick="changeFont(-2)" aria-label="Diminuir letra">A−</button>
-      <button type="button" class="a11y-btn" onclick="changeFont(2)" aria-label="Aumentar letra">A+</button>
-      <button type="button" id="voiceToggleBtn" class="a11y-btn voice-on" onclick="toggleVoice()">Voz: ON</button>
-    </div>
+    <button type="button" id="voiceToggleBtn" class="voice-chip" onclick="toggleVoice()">Voz: ON</button>
   </header>
 
   <main class="container">
-    <!-- BARRA DE VOZ (FEMININA / MASCULINA + VELOCIDADE) -->
-    <section class="voice-bar" aria-label="Escolher voz do assistente">
-      <div class="voice-bar-group">
-        <strong style="font-size:0.86rem;color:var(--primary-dark);">Voz:</strong>
-        <button type="button" id="voiceFemBtn" class="voice-pill active" onclick="setVoiceGender('female')">Feminina (Clara)</button>
-        <button type="button" id="voiceMaleBtn" class="voice-pill" onclick="setVoiceGender('male')">Masculina (Carlos)</button>
+    <!-- ==================== TELA 0: INÍCIO DO IDOSO (TELA ÚNICA LIMPA) ==================== -->
+    <section id="view-home" class="view active">
+      <div class="orient-card">
+        <h1 id="greetingTitle">Olá!</h1>
+        <div id="greetingDate" class="orient-date">Carregando dia e hora...</div>
+        <div id="nextMedBanner" class="orient-next">Verificando seus remédios de hoje...</div>
+        <button type="button" class="orient-listen" onclick="speakDayOrientation()">Ouvir o Dia e os Remédios</button>
       </div>
-      <div class="voice-bar-group">
-        <button type="button" id="voiceSpeedBtn" class="voice-pill" onclick="toggleVoiceSpeed()">Ritmo: Calmo</button>
-        <button type="button" class="voice-pill" onclick="testSelectedVoice()">Testar Voz</button>
+
+      <nav class="home-grid" aria-label="Opções principais">
+        <button type="button" class="big-tile tile-talk" onclick="openView('view-talk', 'Estou aqui. Pode tocar no botão azul para falar comigo.')">
+          <strong id="tileTalkLabel">Falar com a Clara</strong>
+          <span>Perguntar a hora, contas ou dúvidas com voz calma</span>
+        </button>
+        <button type="button" class="big-tile tile-meds" onclick="openView('view-meds', 'Abrindo seus remédios de hoje.')">
+          <strong>Meus Remédios</strong>
+          <span>Ver horários e confirmar quando já tomou</span>
+        </button>
+        <button type="button" class="big-tile tile-scam" onclick="openView('view-scam', 'Abrindo verificação contra golpes no WhatsApp.')">
+          <strong>É Golpe?</strong>
+          <span>Conferir mensagens suspeitas antes de fazer PIX</span>
+        </button>
+        <button type="button" class="big-tile tile-fam" onclick="openView('view-family-call', 'Abrindo contatos da família e sua ficha.')">
+          <strong>Família &amp; Minha Ficha</strong>
+          <span>Ligar para a família, ver seu endereço ou SAMU 192</span>
+        </button>
+      </nav>
+
+      <div class="family-footer">
+        <button type="button" class="family-entry-btn" onclick="openView('view-admin', '')">
+          Área da Família (Configurar Remédios, Voz e Planos)
+        </button>
       </div>
     </section>
 
-    <!-- BOAS-VINDAS -->
-    <section class="greeting-card">
-      <h1 id="greetingTitle">Olá! Como posso ajudar hoje?</h1>
-      <div id="greetingDate" class="greeting-date">Carregando data e hora...</div>
-      <button type="button" id="mainMicBtn" class="speak-big-btn" onclick="startVoiceAssistant()">
-        Falar com o Assistente (Microfone)
-      </button>
+    <!-- ==================== TELA 1: FALAR COM A CLARA / CARLOS ==================== -->
+    <section id="view-talk" class="view">
+      <button type="button" class="back-btn" onclick="openView('view-home', 'Voltando para a tela inicial.')">← VOLTAR AO INÍCIO</button>
+      <div class="panel">
+        <h2 id="talkHeading">Falar com a Clara</h2>
+        <p class="panel-sub">Toque no botão azul e fale devagar, ou toque em uma pergunta pronta:</p>
+        <button type="button" id="mainMicBtn" class="btn-lg btn-blue" style="margin-bottom:12px;" onclick="startVoiceAssistant()">Falar no Microfone Agora</button>
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" onclick="askAssistant('Que dia e que horas são agora?')">Que horas são?</button>
+          <button type="button" class="chip-btn" onclick="askAssistant('Qual é meu próximo remédio?')">Próximo remédio</button>
+          <button type="button" class="chip-btn" onclick="askAssistant('Me dê uma mensagem bonita de bom dia para a família')">Bom Dia p/ Família</button>
+          <button type="button" class="chip-btn" onclick="askAssistant('Como evitar golpes no WhatsApp e PIX?')">Dica contra golpes</button>
+          <button type="button" class="chip-btn" onclick="askAssistant('Como aumentar o som ou brilho do celular?')">Ajuda no celular</button>
+        </div>
+        <input id="askInput" class="field-lg" type="text" placeholder="Ou escreva sua pergunta aqui..." />
+        <button type="button" class="btn-lg btn-primary" onclick="askFromInput()">Responder</button>
+        <div id="assistantReply" class="reply-box" role="status" aria-live="polite"></div>
+      </div>
     </section>
 
-    <!-- 4 BOTÕES GIGANTES -->
-    <nav class="big-grid" aria-label="Menu principal">
-      <button type="button" class="big-tile tile-meds" onclick="jumpTo('sec-remedios', 'Abrindo seus remédios.')">
-        <strong>Meus Remédios</strong>
-        <span>Horários, lembrete falado e confirmação</span>
-      </button>
-      <button type="button" class="big-tile tile-scam" onclick="jumpTo('sec-golpe', 'Abrindo o escudo contra golpes.')">
-        <strong>É Golpe? (Verificar)</strong>
-        <span>Confere mensagens suspeitas e PIX falso</span>
-      </button>
-      <button type="button" class="big-tile tile-talk" onclick="jumpTo('sec-conversa', 'Pode perguntar o que precisar.')">
-        <strong>Tirar Dúvidas</strong>
-        <span>Pergunte por voz ou texto com resposta calma</span>
-      </button>
-      <button type="button" class="big-tile tile-fam" onclick="jumpTo('sec-familia', 'Abrindo contatos da família e emergência.')">
-        <strong>Família &amp; Ajuda</strong>
-        <span>Chamar família no WhatsApp ou SAMU 192</span>
-      </button>
-    </nav>
-
-    <!-- 1. CONVERSA & DÚVIDAS POR VOZ -->
-    <section id="sec-conversa" class="panel">
-      <h2>Conversar com o Assistente</h2>
-      <p class="panel-sub">Toque em uma pergunta pronta, use o microfone ou escreva abaixo:</p>
-      <div class="quick-chips">
-        <button type="button" class="chip-btn" onclick="askAssistant('Que dia e que horas são agora?')">Que horas são?</button>
-        <button type="button" class="chip-btn" onclick="askAssistant('Qual é meu próximo remédio?')">Próximo remédio</button>
-        <button type="button" class="chip-btn" onclick="askAssistant('Como evitar golpes no WhatsApp e PIX?')">Dica contra golpes</button>
-        <button type="button" class="chip-btn" onclick="askAssistant('Me dê uma mensagem bonita de bom dia para a família')">Mensagem de Bom Dia</button>
-        <button type="button" class="chip-btn" onclick="askAssistant('Como aumentar o som ou brilho do celular?')">Ajuda no celular</button>
-        <button type="button" class="chip-btn" onclick="askAssistant('Me dê uma dica de saúde e bem-estar para hoje')">Dica de saúde</button>
+    <!-- ==================== TELA 2: MEUS REMÉDIOS (PROTEÇÃO DOSE DUPLA) ==================== -->
+    <section id="view-meds" class="view">
+      <button type="button" class="back-btn" onclick="openView('view-home', 'Voltando para a tela inicial.')">← VOLTAR AO INÍCIO</button>
+      <div class="panel">
+        <h2>Meus Remédios de Hoje</h2>
+        <p class="panel-sub">Toque em <strong>JÁ TOMEI</strong> depois de tomar. O aplicativo grava a hora exata para você não tomar duas vezes por engano.</p>
+        <div id="medsListSenior"></div>
       </div>
-      <input id="askInput" class="field-lg" type="text" placeholder="Digite sua pergunta aqui..." />
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <button type="button" class="btn-lg btn-blue" onclick="startVoiceAssistant()">Usar Microfone</button>
-        <button type="button" class="btn-lg btn-primary" onclick="askFromInput()">Perguntar</button>
-      </div>
-      <div id="assistantReply" class="reply-box" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- 2. MEUS REMÉDIOS -->
-    <section id="sec-remedios" class="panel">
-      <h2>Meus Remédios de Hoje</h2>
-      <p class="panel-sub">Cadastre os horários uma vez. O celular avisa falando em voz alta.</p>
-      <div id="medsList"></div>
-      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0;">
-        <input id="medNameInput" class="field-lg" type="text" placeholder="Nome do remédio (ex.: Losartana 50mg)" />
+    <!-- ==================== TELA 3: É GOLPE? ==================== -->
+    <section id="view-scam" class="view">
+      <button type="button" class="back-btn" onclick="openView('view-home', 'Voltando para a tela inicial.')">← VOLTAR AO INÍCIO</button>
+      <div class="panel">
+        <h2 style="color:var(--danger);">Verificar se é Golpe</h2>
+        <p class="panel-sub">Cole ou digite a mensagem recebida no WhatsApp/SMS antes de clicar ou fazer PIX:</p>
+        <textarea id="scamInput" class="field-lg" placeholder="Exemplo: Oi mãe, troquei de número, preciso de um PIX urgente..."></textarea>
+        <button type="button" class="btn-lg btn-danger" onclick="checkScamMessage()">Verificar Agora</button>
+        <div id="scamResult" class="reply-box" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 4: FAMÍLIA & MINHA FICHA (MEMÓRIA) ==================== -->
+    <section id="view-family-call" class="view">
+      <button type="button" class="back-btn" onclick="openView('view-home', 'Voltando para a tela inicial.')">← VOLTAR AO INÍCIO</button>
+      <div class="panel">
+        <h2 style="color:var(--warn);">Minha Ficha &amp; Família</h2>
+        <div id="seniorIdCard" class="id-card"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="famWaBtn" class="btn-lg btn-ok" href="#" target="_blank" rel="noopener noreferrer">Chamar Família no WhatsApp</a>
+          <a id="famCallBtn" class="btn-lg btn-blue" href="tel:192">Ligar para Família</a>
+          <a class="btn-lg btn-danger" href="tel:192">Emergência Médica — SAMU 192</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 5: ÁREA DA FAMÍLIA (CONFIGURAÇÕES + PLANOS) ==================== -->
+    <section id="view-admin" class="view">
+      <button type="button" class="back-btn" onclick="openView('view-home', '')">← VOLTAR PARA TELA DO IDOSO</button>
+
+      <div class="panel">
+        <h2>1. Dados do Idoso &amp; Ficha de Memória</h2>
+        <p class="panel-sub">Aparece na saudação diária e no cartão "Minha Ficha" caso dê um branco no endereço.</p>
+        <input id="cfgSeniorName" class="field-lg" type="text" placeholder="Nome carinhoso do idoso (ex.: Dona Maria)" />
+        <input id="cfgSeniorAddress" class="field-lg" type="text" placeholder="Endereço de casa em Sorocaba (opcional)" />
+        <input id="cfgSeniorHealth" class="field-lg" type="text" placeholder="Observação médica / alergias (ex.: hipertensão, diabetes)" />
+        <input id="cfgFamName" class="field-lg" type="text" placeholder="Nome do familiar responsável (ex.: Filha Ana)" />
+        <input id="cfgFamPhone" class="field-lg" type="tel" placeholder="WhatsApp do familiar (ex.: 15 99999-9999)" />
+        <button type="button" class="btn-lg btn-primary" onclick="saveProfileConfig()">Salvar Dados da Família</button>
+      </div>
+
+      <div class="panel">
+        <h2>2. Voz e Tamanho da Letra</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button type="button" id="voiceFemBtn" class="voice-pill active" onclick="setVoiceGender('female')">Feminina (Clara)</button>
+          <button type="button" id="voiceMaleBtn" class="voice-pill" onclick="setVoiceGender('male')">Masculina (Carlos)</button>
+          <button type="button" id="voiceSpeedBtn" class="voice-pill" onclick="toggleVoiceSpeed()">Ritmo: Calmo</button>
+          <button type="button" class="voice-pill" onclick="testSelectedVoice()">Testar Voz</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="voice-pill" onclick="changeFont(-2)">Diminuir Letra (A−)</button>
+          <button type="button" class="voice-pill" onclick="changeFont(2)">Aumentar Letra (A+)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>3. Gerenciar Remédios e Rotina</h2>
+        <p class="panel-sub">Apenas aqui na Área da Família é possível adicionar, remover ou desmarcar um remédio.</p>
+        <div id="medsListAdmin"></div>
+        <input id="medNameInput" class="field-lg" type="text" placeholder="Nome do remédio ou rotina (ex.: Losartana 50mg)" />
         <input id="medTimeInput" class="field-lg" type="time" value="08:00" />
-        <button type="button" class="btn-lg btn-primary" onclick="addMedication()">+ Adicionar Remédio</button>
+        <button type="button" class="btn-lg btn-primary" onclick="addMedication()">+ Adicionar Horário</button>
+      </div>
+
+      <div class="panel">
+        <h2>4. Planos Transparentes — AXIORYN Sênior</h2>
+        <p class="panel-sub">Apoio diário de rotina, memória e segurança digital (não substitui acompanhamento médico ou cuidador presencial).</p>
+        <div class="plan-grid">
+          <div class="plan-box plan-highlight">
+            <strong style="color:#86efac;">Opção 1 · Instalação Completa (Sem Mensalidade)</strong>
+            <div class="plan-price">R$ 29,90 <small>pagamento único</small></div>
+            <p style="margin:0 0 12px;font-size:0.84rem;color:#cbd5e1;">Instalação na tela inicial do celular + configuração inicial dos remédios, voz e ficha da família.</p>
+            <button type="button" class="btn-lg btn-ok" onclick="openSubPixModal('once')">Ativar via PIX (R$ 29,90 único)</button>
+          </div>
+          <div class="plan-box">
+            <strong style="color:#7dd3fc;">Opção 2 · Suporte Mensal Família (WhatsApp)</strong>
+            <div class="plan-price">R$ 9,90 <small>/ mês · cancele quando quiser</small></div>
+            <p style="margin:0 0 12px;font-size:0.84rem;color:#cbd5e1;">Inclui o aplicativo + suporte mensal no WhatsApp para atualizar remédios e tirar dúvidas sobre golpes.</p>
+            <button type="button" class="btn-lg btn-blue" onclick="openSubPixModal('monthly')">Assinar via PIX (R$ 9,90/mês)</button>
+          </div>
+          <div class="plan-box" style="border-color:#f59e0b;">
+            <strong style="color:#fde047;">Rede Parceira em Sorocaba · Visitas Presenciais</strong>
+            <p style="margin:6px 0 12px;font-size:0.84rem;color:#cbd5e1;">Visitas de check-up clínico (pressão, glicemia e insulina com prescrição) são realizadas exclusivamente por <strong>profissionais credenciados com COREN-SP ativo</strong>.</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a class="btn-lg btn-ok" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Quero%20saber%20sobre%20visitas%20presenciais%20para%20idoso%20em%20Sorocaba." target="_blank" rel="noopener noreferrer">Solicitar Visita Parceira (Sorocaba)</a>
+              <a class="btn-lg btn-outline" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Sou%20profissional%20de%20enfermagem%20com%20COREN-SP%20ativo%20e%20quero%20me%20cadastrar%20na%20rede%20parceira." target="_blank" rel="noopener noreferrer">Sou Enfermeiro(a) COREN-SP — Cadastrar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;font-size:0.8rem;color:var(--muted);">
+        AXIORYN AI LABS · Sorocaba/SP · <a href="../catalogo/" style="color:var(--primary-dark);font-weight:700;">Loja Oficial</a>
       </div>
     </section>
-
-    <!-- 3. ESCUDO ANTI-GOLPE -->
-    <section id="sec-golpe" class="panel">
-      <h2 style="color:var(--danger);">Escudo Anti-Golpe (WhatsApp / PIX / SMS)</h2>
-      <p class="panel-sub">Recebeu mensagem pedindo dinheiro, PIX, senha ou link do INSS/banco? Cole ou dite aqui antes de clicar:</p>
-      <textarea id="scamInput" class="field-lg" placeholder="Exemplo: Oi mãe, troquei de número, preciso que faça um PIX urgente..."></textarea>
-      <button type="button" class="btn-lg btn-danger" onclick="checkScamMessage()">Verificar se é Golpe Agora</button>
-      <div id="scamResult" class="reply-box" role="status" aria-live="polite"></div>
-    </section>
-
-    <!-- 4. FAMÍLIA & EMERGÊNCIA -->
-    <section id="sec-familia" class="panel">
-      <h2 style="color:var(--warn);">Família &amp; Emergência em 1 Toque</h2>
-      <p class="panel-sub">Salve o WhatsApp de um filho(a) ou cuidador de confiança:</p>
-      <input id="famNameInput" class="field-lg" type="text" placeholder="Nome (ex.: Filho João)" />
-      <input id="famPhoneInput" class="field-lg" type="tel" placeholder="DDD + Número (ex.: 15 99999-9999)" />
-      <button type="button" class="btn-lg btn-outline" onclick="saveFamilyContact()" style="margin-bottom:12px;">Salvar Contato da Família</button>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <a id="famWaBtn" class="btn-lg btn-ok" href="#" target="_blank" rel="noopener noreferrer">Chamar Família no WhatsApp</a>
-        <a id="famCallBtn" class="btn-lg btn-blue" href="tel:192">Ligar para Emergência (SAMU 192)</a>
-      </div>
-    </section>
-
-    <!-- 5. ASSINATURA TRANSPARENTE R$ 19,90/MÊS (PARA A FAMÍLIA) -->
-    <section id="sec-assinar" class="plan-card">
-      <span class="plan-badge">7 DIAS GRÁTIS PARA TESTAR · SEM FIDELIDADE</span>
-      <h2>Plano Mensal AXIORYN Sênior</h2>
-      <p style="margin:0;color:#cbd5e1;font-size:0.9rem;">Feito para dar tranquilidade para a família e autonomia segura para pais e avós no celular.</p>
-      <div class="plan-price">R$ 19,90 <small>/ mês · cancele quando quiser</small></div>
-      <ul class="plan-list">
-        <li>Instalação assistida no celular do idoso (ícone na tela inicial igual aplicativo)</li>
-        <li>Configuração inicial dos remédios e contatos de confiança feita pela equipe AXIORYN</li>
-        <li>Escudo Anti-Golpe (WhatsApp, PIX, bancos e INSS) com leitura em voz alta</li>
-        <li>Suporte humano direto pelo WhatsApp para a família sempre que precisar</li>
-      </ul>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button type="button" class="btn-lg btn-ok" onclick="openSubPixModal()">Assinar Agora — PIX R$ 19,90/mês</button>
-        <a class="btn-lg btn-blue" href="https://wa.me/5515991419420?text=Ol%C3%A1%2C%20equipe%20AXIORYN%20AI%20LABS.%20Quero%20testar%20e%20assinar%20o%20AXIORYN%20S%C3%AAnior%20(R%24%2019%2C90%2Fm%C3%AAs)%20para%20um%20familiar." target="_blank" rel="noopener noreferrer">Falar com Atendimento no WhatsApp</a>
-      </div>
-    </section>
-
-    <footer>
-      AXIORYN AI LABS · Sorocaba/SP · <a href="../catalogo/">Voltar para a Loja Oficial</a>
-    </footer>
   </main>
 
   <!-- ALARME TELA CHEIA PARA REMÉDIO -->
   <div id="alarmBanner" class="alarm-banner">
     <h2>Hora do seu Remédio</h2>
     <p id="alarmText">Está na hora do seu medicamento.</p>
-    <button type="button" class="speak-big-btn" style="max-width:340px;" onclick="confirmAlarmTaken()">JÁ TOMEI O REMÉDIO</button>
-    <button type="button" class="a11y-btn" onclick="dismissAlarm()">Lembrar depois</button>
+    <button type="button" class="orient-listen" style="max-width:340px;" onclick="confirmAlarmTaken()">JÁ TOMEI O REMÉDIO</button>
+    <button type="button" class="voice-chip off" onclick="dismissAlarm()">Lembrar em 10 minutos</button>
   </div>
 
-  <!-- MODAL PIX ASSINATURA R$ 19,90 -->
+  <!-- MODAL PIX -->
   <div id="subModal" class="modal-bg" onclick="if(event.target===this) closeSubModal()">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong style="font-size:1.05rem;color:#0f766e;">Assinatura AXIORYN Sênior</strong>
+        <strong id="subModalTitle" style="font-size:1.02rem;color:#0f766e;">Ativar AXIORYN Sênior</strong>
         <button type="button" onclick="closeSubModal()" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;font-weight:800;cursor:pointer;">✕</button>
       </div>
-      <div style="font-size:1.55rem;font-weight:900;color:#15803d;">R$ 19,90 <span style="font-size:0.8rem;color:#64748b;font-weight:500;">/ mês</span></div>
+      <div id="subModalPrice" style="font-size:1.5rem;font-weight:900;color:#15803d;">R$ 29,90</div>
       <div class="qr-wrap"><div id="subQrBox"></div></div>
       <div id="subBenef" style="font-size:0.78rem;color:#475569;margin-bottom:8px;"></div>
       <input id="subPixCode" class="field-lg" style="font-size:0.74rem;min-height:42px;" type="text" readonly />
@@ -362,28 +407,33 @@
   </div>
 
   <script>
-    const SENIOR_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "priceNum": 19.9, "priceBrl": "R$ 19,90"};
-    const STORAGE_MEDS = 'axioryn_senior_meds_v1';
-    const STORAGE_FAM = 'axioryn_senior_fam_v1';
+    const SENIOR_CFG = {"pixKey": "+5515991419420", "merchant": "Jhonatan Guilherme Antunes", "city": "Sorocaba", "ownerWa": "5515991419420", "onceNum": 29.9, "onceBrl": "R$ 29,90", "monthlyNum": 9.9, "monthlyBrl": "R$ 9,90"};
+    const STORAGE_MEDS = 'axioryn_senior_meds_v2';
+    const STORAGE_PROFILE = 'axioryn_senior_profile_v2';
     const STORAGE_FONT = 'axioryn_senior_font_v1';
     const STORAGE_VOICE_GENDER = 'axioryn_senior_voice_gender_v1';
     const STORAGE_VOICE_RATE = 'axioryn_senior_voice_rate_v1';
+
     let voiceEnabled = true;
     let voiceGender = 'female';
-    let voiceRate = 0.88;
+    let voiceRate = 0.86;
     let availableVoices = [];
-    let lastSpokenText = '';
-    let baseFont = 19;
+    let baseFont = 20;
     let meds = [];
+    let profile = { seniorName: '', address: '', healthNote: '', famName: '', famPhone: '' };
     let activeAlarmMedId = null;
     let lastAlarmMinute = '';
     let subPixStr = '';
 
+    function openView(viewId, spoken) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === viewId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (spoken) speakText(spoken);
+    }
+
     function refreshVoices() {
       if (!('speechSynthesis' in window)) return;
-      try {
-        availableVoices = window.speechSynthesis.getVoices() || [];
-      } catch { availableVoices = []; }
+      try { availableVoices = window.speechSynthesis.getVoices() || []; } catch { availableVoices = []; }
     }
     if ('speechSynthesis' in window) {
       refreshVoices();
@@ -395,212 +445,273 @@
       const ptVoices = availableVoices.filter((v) => /pt[-_]?br/i.test(v.lang || ''))
         .concat(availableVoices.filter((v) => /^pt/i.test(v.lang || '') && !/pt[-_]?br/i.test(v.lang || '')));
       if (!ptVoices.length) return null;
-
       const femaleHints = ['francisca', 'maria', 'luciana', 'thalita', 'vitoria', 'vitória', 'camila', 'raquel', 'fernanda', 'google português', 'female', 'feminina'];
-      const maleHints = ['antonio', 'antônio', 'daniel', 'felipe', 'ricardo', 'tiago', 'humberto', 'fabio', 'fábio', 'nicolau', 'male', 'masculina'];
+      const maleHints = ['antonio', 'antônio', 'daniel', 'felipe', 'ricardo', 'tiago', 'humberto', 'fabio', 'fábio', 'male', 'masculina'];
       const preferred = gender === 'male' ? maleHints : femaleHints;
-
-      const scored = ptVoices.map((v) => {
+      return ptVoices.map((v) => {
         const name = (v.name || '').toLowerCase();
         let score = 0;
         if (/pt[-_]?br/i.test(v.lang || '')) score += 20;
         if (name.includes('natural') || name.includes('online') || name.includes('google') || name.includes('neural')) score += 15;
         if (preferred.some((h) => name.includes(h))) score += 30;
         return { v, score };
-      }).sort((a, b) => b.score - a.score);
-      return scored[0]?.v || ptVoices[0];
+      }).sort((a, b) => b.score - a.score)[0]?.v || ptVoices[0];
     }
 
     function prepareSpeechText(raw) {
       if (!raw) return '';
       let txt = String(raw);
-      // Remove URLs para a voz não soletrar https://...
       txt = txt.replace(/https?:\/\/\S+/gi, 'no link exibido na tela');
-      // Converte preços R$ 19,90 -> "19 reais e 90 centavos"
       txt = txt.replace(/R\$\s*(\d+),(\d{2})/gi, (_, reais, cents) => {
         const c = parseInt(cents, 10);
         return c > 0 ? (reais + ' reais e ' + c + ' centavos') : (reais + ' reais');
       });
-      txt = txt.replace(/R\$\s*(\d+)/gi, '$1 reais');
-      // Converte horários 08:00 -> "8 horas" e 08:30 -> "8 horas e 30 minutos"
       txt = txt.replace(/(\d{1,2}):(\d{2})/g, (_, hh, mm) => {
-        const h = parseInt(hh, 10);
-        const m = parseInt(mm, 10);
+        const h = parseInt(hh, 10), m = parseInt(mm, 10);
         if (m === 0) return h + (h === 1 ? ' hora' : ' horas');
         return h + (h === 1 ? ' hora e ' : ' horas e ') + m + ' minutos';
       });
-      // Ajustes fonéticos de siglas, marcas e unidades em português
-      txt = txt
+      return txt
         .replace(/AXIORYN/gi, 'Acsiórin')
         .replace(/WhatsApp/gi, 'Uatzáp')
         .replace(/PIX/gi, 'Pícs')
         .replace(/INSS/gi, 'I N S S')
         .replace(/SMS/gi, 'S M S')
         .replace(/SAMU/gi, 'Samú')
-        .replace(/QR\s*Code/gi, 'código QR')
         .replace(/(\d+)\s*mg/gi, '$1 miligramas')
         .replace(/(\d+)\s*ml/gi, '$1 mililitros')
         .replace(/senhor\(a\)/gi, 'senhor ou senhora')
         .replace(/filho\(a\)/gi, 'filho ou filha')
         .replace(/tranquilo\(a\)/gi, 'tranquilo')
         .replace(/[·•✓✕—–_#*]/g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      return txt;
+        .replace(/\s+/g, ' ').trim();
     }
 
     function speakText(text) {
-      if (!text) return;
-      lastSpokenText = text;
-      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      if (!voiceEnabled || !('speechSynthesis' in window) || !text) return;
       try {
         window.speechSynthesis.cancel();
-        const clean = prepareSpeechText(text);
-        const u = new SpeechSynthesisUtterance(clean);
+        const u = new SpeechSynthesisUtterance(prepareSpeechText(text));
         u.lang = 'pt-BR';
         const chosen = pickBestPtBrVoice(voiceGender);
         if (chosen) u.voice = chosen;
         u.rate = voiceRate;
-        // Se o aparelho só tiver 1 voz padrão, ajusta levemente o timbre para diferenciar feminina/masculina
-        const chosenName = (chosen?.name || '').toLowerCase();
-        const isClearlyMale = ['antonio', 'antônio', 'daniel', 'felipe', 'ricardo'].some((h) => chosenName.includes(h));
-        const isClearlyFemale = ['francisca', 'maria', 'luciana', 'thalita', 'camila', 'raquel'].some((h) => chosenName.includes(h));
-        if (voiceGender === 'female') {
-          u.pitch = isClearlyFemale ? 1.02 : 1.14;
-        } else {
-          u.pitch = isClearlyMale ? 0.96 : 0.84;
-        }
+        const nm = (chosen?.name || '').toLowerCase();
+        const isMale = ['antonio', 'antônio', 'daniel', 'felipe', 'ricardo'].some((h) => nm.includes(h));
+        const isFemale = ['francisca', 'maria', 'luciana', 'thalita', 'camila', 'raquel'].some((h) => nm.includes(h));
+        u.pitch = voiceGender === 'female' ? (isFemale ? 1.02 : 1.14) : (isMale ? 0.96 : 0.84);
         window.speechSynthesis.speak(u);
       } catch {}
+    }
+
+    function assistantName() {
+      return voiceGender === 'male' ? 'Carlos' : 'Clara';
+    }
+
+    function updateVoiceLabels() {
+      const who = assistantName();
+      const art = voiceGender === 'male' ? 'o ' : 'a ';
+      document.getElementById('tileTalkLabel').textContent = 'Falar com ' + art + who;
+      document.getElementById('talkHeading').textContent = 'Falar com ' + art + who;
+      document.getElementById('voiceFemBtn')?.classList.toggle('active', voiceGender === 'female');
+      document.getElementById('voiceMaleBtn')?.classList.toggle('active', voiceGender === 'male');
+      const spBtn = document.getElementById('voiceSpeedBtn');
+      if (spBtn) spBtn.textContent = voiceRate < 0.92 ? 'Ritmo: Calmo' : 'Ritmo: Normal';
     }
 
     function setVoiceGender(gender) {
       voiceGender = gender === 'male' ? 'male' : 'female';
       try { localStorage.setItem(STORAGE_VOICE_GENDER, voiceGender); } catch {}
-      document.getElementById('voiceFemBtn')?.classList.toggle('active', voiceGender === 'female');
-      document.getElementById('voiceMaleBtn')?.classList.toggle('active', voiceGender === 'male');
-      const intro = voiceGender === 'female'
-        ? 'Olá! Agora eu sou a Clara, sua assistente da AXIORYN Sênior. Pode contar comigo.'
-        : 'Olá! Agora eu sou o Carlos, seu assistente da AXIORYN Sênior. Pode contar comigo.';
-      speakText(intro);
+      updateVoiceLabels();
+      speakText('Olá! Agora eu sou ' + (voiceGender === 'male' ? 'o Carlos' : 'a Clara') + ', da AXIORYN Sênior.');
     }
 
     function toggleVoiceSpeed() {
       voiceRate = voiceRate < 0.92 ? 0.98 : 0.86;
       try { localStorage.setItem(STORAGE_VOICE_RATE, String(voiceRate)); } catch {}
-      const btn = document.getElementById('voiceSpeedBtn');
-      if (btn) btn.textContent = voiceRate < 0.92 ? 'Ritmo: Calmo' : 'Ritmo: Normal';
-      speakText(voiceRate < 0.92 ? 'Ritmo calmo ativado, falando bem devagar.' : 'Ritmo normal ativado.');
+      updateVoiceLabels();
+      speakText(voiceRate < 0.92 ? 'Ritmo calmo ativado, falando devagar.' : 'Ritmo normal ativado.');
     }
 
     function testSelectedVoice() {
-      const who = voiceGender === 'female' ? 'Clara' : 'Carlos';
-      speakText('Olá! Eu sou ' + who + ', da AXIORYN Sênior. Hoje vou ajudar com seus remédios, proteger contra golpes no WhatsApp e no PIX, sempre falando com calma.');
+      speakText('Olá! Eu sou ' + assistantName() + ', da AXIORYN Sênior. Vou ajudar com seus remédios e proteger contra golpes no WhatsApp e no PIX.');
     }
 
     function toggleVoice() {
       voiceEnabled = !voiceEnabled;
       const btn = document.getElementById('voiceToggleBtn');
       btn.textContent = voiceEnabled ? 'Voz: ON' : 'Voz: OFF';
-      btn.classList.toggle('voice-on', voiceEnabled);
+      btn.classList.toggle('off', !voiceEnabled);
       if (voiceEnabled) speakText('Voz ativada.');
       else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
     function changeFont(delta) {
-      baseFont = Math.max(16, Math.min(27, baseFont + delta));
+      baseFont = Math.max(17, Math.min(28, baseFont + delta));
       document.documentElement.style.setProperty('--base-font', baseFont + 'px');
       try { localStorage.setItem(STORAGE_FONT, String(baseFont)); } catch {}
     }
 
-    function jumpTo(id, spoken) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (spoken) speakText(spoken);
-    }
+    function todayKey() { return new Date().toISOString().slice(0, 10); }
+    function nowHHMM() { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
 
+    // ---------------- ORIENTAÇÃO DO DIA ----------------
     function updateClock() {
       const now = new Date();
       const h = now.getHours();
-      const greet = h < 12 ? 'Bom dia! Como posso ajudar?' : (h < 18 ? 'Boa tarde! Como posso ajudar?' : 'Boa noite! Como posso ajudar?');
-      document.getElementById('greetingTitle').textContent = greet;
+      const period = h < 12 ? 'Manhã' : (h < 18 ? 'Tarde' : 'Noite');
+      const greet = h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
+      const who = profile.seniorName ? (', ' + profile.seniorName + '!') : '!';
+      document.getElementById('greetingTitle').textContent = greet + who;
       const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('greetingDate').textContent = 'Hoje é ' + dateStr + ' · ' + timeStr;
+      const timeStr = nowHHMM();
+      document.getElementById('greetingDate').textContent = dateStr + ' · ' + timeStr + ' (' + period + ')';
+      updateNextMedBanner();
       checkMedAlarms(timeStr);
     }
 
-    // ---------------- REMÉDIOS ----------------
-    function todayKey() {
-      return new Date().toISOString().slice(0, 10);
+    function updateNextMedBanner() {
+      const el = document.getElementById('nextMedBanner');
+      if (!el) return;
+      const today = todayKey();
+      const sorted = [...meds].sort((a, b) => a.time.localeCompare(b.time));
+      const pending = sorted.filter((m) => m.takenDate !== today);
+      if (!sorted.length) {
+        el.textContent = 'Nenhum remédio cadastrado ainda (configure na Área da Família).';
+      } else if (!pending.length) {
+        el.textContent = '✓ Parabéns! Todos os remédios de hoje já foram tomados.';
+      } else {
+        el.textContent = 'Próximo remédio: ' + pending[0].name + ' às ' + pending[0].time;
+      }
     }
+
+    function speakDayOrientation() {
+      const g = document.getElementById('greetingTitle').textContent;
+      const d = document.getElementById('greetingDate').textContent;
+      const n = document.getElementById('nextMedBanner').textContent;
+      speakText(g + ' Hoje é ' + d + '. ' + n);
+    }
+
+    // ---------------- REMÉDIOS + PROTEÇÃO DOSE DUPLA ----------------
     function loadMeds() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_MEDS) || 'null');
         if (Array.isArray(raw) && raw.length) { meds = raw; return; }
       } catch {}
       meds = [
-        { id: 1, name: 'Exemplo: Remédio da Pressão', time: '08:00', takenDate: '' },
-        { id: 2, name: 'Exemplo: Beber 1 copo de água', time: '14:00', takenDate: '' }
+        { id: 1, name: 'Exemplo: Remédio da Pressão', time: '08:00', takenDate: '', takenAt: '' },
+        { id: 2, name: 'Exemplo: Beber 1 copo de água', time: '14:00', takenDate: '', takenAt: '' }
       ];
     }
     function saveMeds() {
       try { localStorage.setItem(STORAGE_MEDS, JSON.stringify(meds)); } catch {}
     }
+    function familyWaNumber() {
+      const d = (profile.famPhone || '').replace(/\D/g, '');
+      return d.length >= 10 ? (d.startsWith('55') ? d : '55' + d) : SENIOR_CFG.ownerWa;
+    }
     function renderMeds() {
-      const box = document.getElementById('medsList');
-      box.innerHTML = '';
+      const seniorBox = document.getElementById('medsListSenior');
+      const adminBox = document.getElementById('medsListAdmin');
       const today = todayKey();
       const sorted = [...meds].sort((a, b) => a.time.localeCompare(b.time));
+      seniorBox.innerHTML = '';
+      adminBox.innerHTML = '';
+
       if (!sorted.length) {
-        box.innerHTML = '<p class="panel-sub">Nenhum remédio cadastrado ainda.</p>';
+        seniorBox.innerHTML = '<p class="panel-sub">Nenhum remédio cadastrado. Peça para um familiar cadastrar na Área da Família.</p>';
+        adminBox.innerHTML = '<p class="panel-sub">Nenhum remédio cadastrado ainda.</p>';
+        updateNextMedBanner();
         return;
       }
+
       for (const m of sorted) {
         const isTaken = m.takenDate === today;
-        const div = document.createElement('div');
-        div.className = 'med-item' + (isTaken ? ' taken' : '');
-        div.innerHTML = `
+        const takenTime = m.takenAt || m.time;
+        const waConfirmMsg = 'Oi! Só avisando pelo AXIORYN Sênior que já tomei: ' + m.name + ' hoje às ' + takenTime + '.';
+        const waHref = 'https://wa.me/' + familyWaNumber() + '?text=' + encodeURIComponent(waConfirmMsg);
+
+        // Cartão da TELA DO IDOSO (travado contra dose dupla!)
+        const sc = document.createElement('div');
+        sc.className = 'med-card' + (isTaken ? ' taken' : '');
+        sc.innerHTML = `
           <div class="med-top">
             <strong>${m.name}</strong>
             <span class="med-time">${m.time}</span>
           </div>
-          <div class="med-actions">
-            <button type="button" class="btn-lg ${isTaken ? 'btn-ok' : 'btn-primary'}" onclick="toggleMedTaken(${m.id})">
-              ${isTaken ? '✓ JÁ TOMEI HOJE' : 'MARCAR COMO TOMADO'}
-            </button>
-            <button type="button" class="btn-lg btn-outline" style="width:auto;padding:0 16px;" onclick="removeMed(${m.id})" aria-label="Remover">✕</button>
+          ${isTaken
+            ? `<div class="med-lock-note">✓ JÁ TOMADO HOJE ÀS ${takenTime} (protegido contra dose dupla)</div>
+               <button type="button" class="btn-lg btn-ok" onclick="remindAlreadyTaken(${m.id})">✓ JÁ TOMEI HOJE (${takenTime})</button>
+               <a class="btn-lg btn-outline" href="${waHref}" target="_blank" rel="noopener noreferrer">Avisar Família que Já Tomei</a>`
+            : `<button type="button" class="btn-lg btn-primary" onclick="markMedTakenSafe(${m.id})">JÁ TOMEI ESTE REMÉDIO</button>`
+          }
+        `;
+        seniorBox.appendChild(sc);
+
+        // Cartão da ÁREA DA FAMÍLIA (pode corrigir/desmarcar/apagar)
+        const ac = document.createElement('div');
+        ac.className = 'med-card' + (isTaken ? ' taken' : '');
+        ac.innerHTML = `
+          <div class="med-top">
+            <strong>${m.name}</strong>
+            <span class="med-time">${m.time}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${isTaken ? `<button type="button" class="voice-pill" onclick="adminResetMed(${m.id})">Desmarcar (Corrigir)</button>` : ''}
+            <button type="button" class="voice-pill" style="border-color:#dc2626;color:#b91c1c;" onclick="removeMed(${m.id})">Remover</button>
           </div>
         `;
-        box.appendChild(div);
+        adminBox.appendChild(ac);
       }
+      updateNextMedBanner();
     }
+
+    function markMedTakenSafe(id) {
+      const m = meds.find((x) => x.id === id);
+      if (!m) return;
+      m.takenDate = todayKey();
+      m.takenAt = nowHHMM();
+      saveMeds();
+      renderMeds();
+      const who = profile.seniorName ? (', ' + profile.seniorName) : '';
+      speakText('Muito bem' + who + '! Remédio ' + m.name + ' marcado como tomado às ' + m.takenAt + '.');
+    }
+
+    function remindAlreadyTaken(id) {
+      const m = meds.find((x) => x.id === id);
+      if (!m) return;
+      const who = profile.seniorName ? (', ' + profile.seniorName) : '';
+      speakText('Fique tranquilo' + who + '. Você já tomou ' + m.name + ' hoje às ' + (m.takenAt || m.time) + '. Não precisa tomar de novo.');
+    }
+
+    function adminResetMed(id) {
+      const m = meds.find((x) => x.id === id);
+      if (!m) return;
+      m.takenDate = '';
+      m.takenAt = '';
+      saveMeds();
+      renderMeds();
+    }
+
     function addMedication() {
       const nameEl = document.getElementById('medNameInput');
       const timeEl = document.getElementById('medTimeInput');
       const name = (nameEl.value || '').trim();
       const time = (timeEl.value || '08:00').trim();
-      if (!name) { speakText('Por favor, digite o nome do remédio.'); nameEl.focus(); return; }
-      meds.push({ id: Date.now(), name, time, takenDate: '' });
+      if (!name) { nameEl.focus(); return; }
+      meds.push({ id: Date.now(), name, time, takenDate: '', takenAt: '' });
       nameEl.value = '';
       saveMeds();
       renderMeds();
-      speakText('Remédio ' + name + ' salvo para às ' + time + '.');
+      speakText('Horário ' + name + ' salvo para às ' + time + '.');
     }
-    function toggleMedTaken(id) {
-      const m = meds.find((x) => x.id === id);
-      if (!m) return;
-      const today = todayKey();
-      m.takenDate = (m.takenDate === today) ? '' : today;
-      saveMeds();
-      renderMeds();
-      if (m.takenDate === today) speakText('Muito bem! Remédio ' + m.name + ' marcado como tomado.');
-    }
+
     function removeMed(id) {
       meds = meds.filter((x) => x.id !== id);
       saveMeds();
       renderMeds();
     }
+
     function checkMedAlarms(hhmm) {
       if (hhmm === lastAlarmMinute) return;
       const today = todayKey();
@@ -614,11 +725,62 @@
       }
     }
     function confirmAlarmTaken() {
-      if (activeAlarmMedId) toggleMedTaken(activeAlarmMedId);
+      if (activeAlarmMedId) markMedTakenSafe(activeAlarmMedId);
       document.getElementById('alarmBanner').classList.remove('open');
     }
     function dismissAlarm() {
       document.getElementById('alarmBanner').classList.remove('open');
+    }
+
+    // ---------------- FICHA DE MEMÓRIA & FAMÍLIA ----------------
+    function loadProfile() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || 'null');
+        if (p) profile = { ...profile, ...p };
+      } catch {}
+      document.getElementById('cfgSeniorName').value = profile.seniorName || '';
+      document.getElementById('cfgSeniorAddress').value = profile.address || '';
+      document.getElementById('cfgSeniorHealth').value = profile.healthNote || '';
+      document.getElementById('cfgFamName').value = profile.famName || '';
+      document.getElementById('cfgFamPhone').value = profile.famPhone || '';
+      renderProfileViews();
+    }
+
+    function saveProfileConfig() {
+      profile = {
+        seniorName: (document.getElementById('cfgSeniorName').value || '').trim(),
+        address: (document.getElementById('cfgSeniorAddress').value || '').trim(),
+        healthNote: (document.getElementById('cfgSeniorHealth').value || '').trim(),
+        famName: (document.getElementById('cfgFamName').value || '').trim(),
+        famPhone: (document.getElementById('cfgFamPhone').value || '').trim(),
+      };
+      try { localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile)); } catch {}
+      renderProfileViews();
+      updateClock();
+      speakText('Dados da família salvos com sucesso.');
+    }
+
+    function renderProfileViews() {
+      const card = document.getElementById('seniorIdCard');
+      card.innerHTML =
+        '<div><strong>Nome:</strong> ' + (profile.seniorName || 'Não cadastrado (configure na Área da Família)') + '</div>'
+        + '<div><strong>Endereço de casa:</strong> ' + (profile.address || 'Sorocaba / SP') + '</div>'
+        + (profile.healthNote ? ('<div><strong>Saúde / Alergias:</strong> ' + profile.healthNote + '</div>') : '')
+        + '<div><strong>Contato de confiança:</strong> ' + (profile.famName || 'Família') + (profile.famPhone ? (' (' + profile.famPhone + ')') : '') + '</div>';
+
+      const digits = (profile.famPhone || '').replace(/\D/g, '');
+      const waBtn = document.getElementById('famWaBtn');
+      waBtn.textContent = profile.famName ? ('Chamar ' + profile.famName + ' no WhatsApp') : 'Chamar Família no WhatsApp';
+      waBtn.href = 'https://wa.me/' + familyWaNumber() + '?text=' + encodeURIComponent('Olá! Estou no AXIORYN Sênior e gostaria de falar com você.');
+
+      const callBtn = document.getElementById('famCallBtn');
+      if (digits.length >= 10) {
+        callBtn.textContent = 'Ligar para ' + (profile.famName || 'Família') + ' (' + profile.famPhone + ')';
+        callBtn.href = 'tel:' + digits;
+      } else {
+        callBtn.textContent = 'Ligar para Emergência (SAMU 192)';
+        callBtn.href = 'tel:192';
+      }
     }
 
     // ---------------- ESCUDO ANTI-GOLPE ----------------
@@ -627,12 +789,12 @@
       const box = document.getElementById('scamResult');
       if (!raw) {
         box.className = 'reply-box warn show';
-        box.textContent = 'Cole ou digite a mensagem suspeita acima para eu verificar para você.';
+        box.textContent = 'Cole ou digite a mensagem suspeita acima para verificar.';
         speakText('Cole ou digite a mensagem suspeita para eu verificar.');
         return;
       }
       const low = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const highRiskPatterns = [
+      const highRisk = [
         'troquei de numero', 'mudei de numero', 'numero novo', 'faz um pix', 'fazer um pix',
         'pix urgente', 'codigo de verificacao', 'codigo do whatsapp', 'codigo sms',
         'prova de vida', 'inss bloqueado', 'beneficio bloqueado', 'conta bloqueada',
@@ -640,26 +802,23 @@
         'ganhou um premio', 'sorteio', 'clique no link', 'atualize sua senha', 'emprestimo aprovado'
       ];
       const hasUrl = /(https?:\/\/|bit\.ly|tinyurl|\.xyz|\.top|wa\.me)/i.test(low);
-      const hits = highRiskPatterns.filter((p) => low.includes(p));
+      const hits = highRisk.filter((p) => low.includes(p));
+      let msg = '';
       if (hits.length >= 1 || (hasUrl && (low.includes('pix') || low.includes('banco') || low.includes('inss') || low.includes('cartao')))) {
-        const msg = 'ATENÇÃO — FORTE SINAL DE GOLPE! Não clique em nenhum link, não informe códigos e NÃO faça nenhum PIX. Ligue para o número antigo do seu familiar ou fale com a família antes de fazer qualquer coisa.';
+        msg = 'ATENÇÃO — FORTE SINAL DE GOLPE! Não clique em nenhum link, não passe códigos e NÃO faça nenhum PIX. Ligue para a sua família antes de fazer qualquer coisa.';
         box.className = 'reply-box danger show';
-        box.innerHTML = '<strong>' + msg + '</strong>';
-        speakText(msg);
       } else if (hasUrl || low.includes('pix') || low.includes('senha') || low.includes('boleto') || low.includes('urgente')) {
-        const msg = 'CUIDADO: Esta mensagem pede ação financeira ou contém link. Na dúvida, não clique e confirme antes por ligação de voz com um familiar.';
+        msg = 'CUIDADO: Esta mensagem pede ação financeira ou tem link. Na dúvida, não clique e confirme por ligação de voz com um familiar.';
         box.className = 'reply-box warn show';
-        box.innerHTML = '<strong>' + msg + '</strong>';
-        speakText(msg);
       } else {
-        const msg = 'Não encontrei sinais clássicos de golpe nesse texto, mas mantenha sempre a regra de ouro: nunca envie dinheiro ou senhas sem ouvir a voz do seu familiar.';
+        msg = 'Não encontrei sinais clássicos de golpe neste texto. Mesmo assim, nunca envie PIX ou senhas sem ouvir a voz do seu familiar.';
         box.className = 'reply-box safe show';
-        box.textContent = msg;
-        speakText(msg);
       }
+      box.innerHTML = '<strong>' + msg + '</strong><br/><button type="button" class="listen-again-btn" onclick="speakText(this.dataset.t)" data-t="' + msg.replace(/"/g, '&quot;') + '">Ouvir Novamente</button>';
+      speakText(msg);
     }
 
-    // ---------------- ASSISTENTE DE VOZ & PERGUNTAS ----------------
+    // ---------------- ASSISTENTE DE VOZ ----------------
     function showAssistantReply(text, extraWaText = '') {
       const box = document.getElementById('assistantReply');
       box.className = 'reply-box show';
@@ -689,8 +848,7 @@
       speakText(text);
     }
     function askFromInput() {
-      const inp = document.getElementById('askInput');
-      const q = (inp.value || '').trim();
+      const q = (document.getElementById('askInput').value || '').trim();
       if (!q) { speakText('Digite ou fale sua pergunta.'); return; }
       askAssistant(q);
     }
@@ -706,29 +864,22 @@
       else if (op === '*' || op === 'x') res = a * b;
       else if (op === '/' && b !== 0) res = a / b;
       else return null;
-      const fmt = Number.isInteger(res) ? String(res) : res.toFixed(2).replace('.', ',');
-      return 'O resultado da conta é ' + fmt + '.';
+      return 'O resultado da conta é ' + (Number.isInteger(res) ? String(res) : res.toFixed(2).replace('.', ',')) + '.';
     }
     function askAssistant(question) {
       const q = (question || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const now = new Date();
       const mathAns = trySimpleMath(q);
       if (mathAns) { showAssistantReply(mathAns); return; }
-
       if (q.includes('hora') || q.includes('dia') || q.includes('data')) {
-        const d = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        const t = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        showAssistantReply('Agora são ' + t + '. Hoje é ' + d + '.');
+        const now = new Date();
+        showAssistantReply('Agora são ' + nowHHMM() + '. Hoje é ' + now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.');
         return;
       }
       if (q.includes('remedio') || q.includes('medicamento')) {
         const today = todayKey();
         const pending = meds.filter((m) => m.takenDate !== today).sort((a, b) => a.time.localeCompare(b.time));
-        if (!pending.length) {
-          showAssistantReply('Parabéns! Todos os remédios cadastrados para hoje já foram marcados como tomados.');
-        } else {
-          showAssistantReply('Seu próximo remédio pendente é ' + pending[0].name + ', marcado para às ' + pending[0].time + '.');
-        }
+        if (!pending.length) showAssistantReply('Parabéns! Todos os remédios cadastrados para hoje já foram tomados.');
+        else showAssistantReply('Seu próximo remédio pendente é ' + pending[0].name + ', marcado para às ' + pending[0].time + '.');
         return;
       }
       if (q.includes('bom dia') || q.includes('mensagem bonita')) {
@@ -737,35 +888,21 @@
         return;
       }
       if (q.includes('som') || q.includes('volume') || q.includes('brilho') || q.includes('celular')) {
-        showAssistantReply('Para aumentar o som, aperte o botão na lateral direita do celular para cima. Para melhorar o brilho da tela, arraste o dedo de cima para baixo no topo da tela e deslize a barra do solzinho para a direita.');
+        showAssistantReply('Para aumentar o som, aperte o botão na lateral direita do celular para cima. Para melhorar o brilho, arraste o dedo de cima para baixo na tela.');
         return;
       }
-      if (q.includes('tontura') || q.includes('pressao') || q.includes('dor no peito') || q.includes('passando mal')) {
-        jumpTo('sec-familia', '');
-        showAssistantReply('Atenção: sente-se agora em um lugar seguro, respire devagar e avise sua família pelo botão verde logo abaixo. Se a dor ou falta de ar continuar, ligue para o SAMU 192 imediatamente.');
-        return;
-      }
-      if (q.includes('golpe') || q.includes('pix') || q.includes('banco') || q.includes('inss') || q.includes('troquei de numero')) {
+      if (q.includes('golpe') || q.includes('pix') || q.includes('banco') || q.includes('inss')) {
         showAssistantReply('Regra de segurança: nenhum banco ou INSS pede senha, código de SMS ou envio de cartão por motoboy. Se alguém pedir PIX dizendo que trocou de número, ligue antes para confirmar.');
         return;
       }
-      if (q.includes('saude') || q.includes('agua') || q.includes('bem-estar') || q.includes('dica')) {
-        showAssistantReply('Dica de hoje: beba um copo de água agora, alongue os ombros devagar por um minuto e confira seus horários de remédios. Pequenos cuidados diários fazem toda diferença.');
-        return;
-      }
-      if (q.includes('familia') || q.includes('ajuda') || q.includes('filho') || q.includes('filha') || q.includes('emergencia')) {
-        jumpTo('sec-familia', 'Abrindo os botões da sua família e emergência.');
-        showAssistantReply('Você pode chamar seu contato de confiança no botão verde Família e Ajuda logo abaixo.');
-        return;
-      }
-      showAssistantReply('Entendi o que você disse: ' + question + '. Posso ajudar com horários de remédios, contas simples, dicas do celular, proteção contra golpes no WhatsApp ou chamar sua família em um toque.');
+      showAssistantReply('Entendi: ' + question + '. Posso ajudar com horários de remédios, contas simples, dicas do celular, proteção contra golpes ou chamar sua família.');
     }
 
     function startVoiceAssistant() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const micBtn = document.getElementById('mainMicBtn');
       if (!SR) {
-        showAssistantReply('Neste navegador o microfone não está disponível. Você pode tocar nos botões grandes ou digitar sua pergunta.');
+        showAssistantReply('Neste navegador o microfone não está disponível. Toque nos botões grandes ou escreva sua pergunta.');
         return;
       }
       try {
@@ -776,67 +913,25 @@
         rec.maxAlternatives = 1;
         if (micBtn) micBtn.textContent = 'Estou ouvindo... fale devagar';
         rec.onresult = (ev) => {
-          if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
+          if (micBtn) micBtn.textContent = 'Falar no Microfone Agora';
           const spoken = ev.results?.[0]?.[0]?.transcript || '';
           document.getElementById('askInput').value = spoken;
           if (spoken) askAssistant(spoken);
         };
         rec.onerror = () => {
-          if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
+          if (micBtn) micBtn.textContent = 'Falar no Microfone Agora';
           showAssistantReply('Não consegui ouvir agora. Tente falar mais perto do microfone ou toque em um botão pronto.');
         };
-        rec.onend = () => {
-          if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
-        };
+        rec.onend = () => { if (micBtn) micBtn.textContent = 'Falar no Microfone Agora'; };
         rec.start();
       } catch {
-        if (micBtn) micBtn.textContent = 'Falar com o Assistente (Microfone)';
-        showAssistantReply('Não foi possível abrir o microfone neste aparelho. Use os botões grandes abaixo.');
+        if (micBtn) micBtn.textContent = 'Falar no Microfone Agora';
+        showAssistantReply('Não foi possível abrir o microfone neste aparelho.');
       }
     }
 
-    // ---------------- CONTATO DA FAMÍLIA ----------------
-    function loadFamily() {
-      try {
-        const f = JSON.parse(localStorage.getItem(STORAGE_FAM) || 'null');
-        if (f) {
-          document.getElementById('famNameInput').value = f.name || '';
-          document.getElementById('famPhoneInput').value = f.phone || '';
-          refreshFamilyLinks(f.name, f.phone);
-          return;
-        }
-      } catch {}
-      refreshFamilyLinks('', '');
-    }
-    function saveFamilyContact() {
-      const name = (document.getElementById('famNameInput').value || 'Família').trim();
-      const phone = (document.getElementById('famPhoneInput').value || '').trim();
-      try { localStorage.setItem(STORAGE_FAM, JSON.stringify({ name, phone })); } catch {}
-      refreshFamilyLinks(name, phone);
-      speakText('Contato de ' + name + ' salvo com sucesso.');
-    }
-    function refreshFamilyLinks(name, phone) {
-      const digits = (phone || '').replace(/\D/g, '');
-      const full = digits.length >= 10 ? (digits.startsWith('55') ? digits : '55' + digits) : SENIOR_CFG.ownerWa;
-      const waBtn = document.getElementById('famWaBtn');
-      const label = name ? ('Chamar ' + name + ' no WhatsApp') : 'Chamar Família / Suporte no WhatsApp';
-      waBtn.textContent = label;
-      waBtn.href = 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá! Estou usando o AXIORYN Sênior e gostaria de falar com você.');
-      const callBtn = document.getElementById('famCallBtn');
-      if (digits.length >= 10) {
-        callBtn.textContent = 'Ligar para ' + (name || 'Família') + ' (' + phone + ')';
-        callBtn.href = 'tel:' + digits;
-      } else {
-        callBtn.textContent = 'Ligar para Emergência (SAMU 192)';
-        callBtn.href = 'tel:192';
-      }
-    }
-
-    // ---------------- PIX ASSINATURA R$ 19,90/MÊS ----------------
-    function emvField(id, val) {
-      const s = String(val);
-      return id + String(s.length).padStart(2, '0') + s;
-    }
+    // ---------------- PIX (R$ 29,90 ÚNICO OU R$ 9,90/MÊS) ----------------
+    function emvField(id, val) { const s = String(val); return id + String(s.length).padStart(2, '0') + s; }
     function cleanAscii(str, maxLen) {
       return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^A-Za-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, maxLen);
@@ -845,77 +940,62 @@
       let crc = 0xFFFF;
       for (let i = 0; i < payload.length; i++) {
         crc ^= (payload.charCodeAt(i) << 8);
-        for (let b = 0; b < 8; b++) {
-          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
-        }
+        for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
       }
       return crc.toString(16).toUpperCase().padStart(4, '0');
     }
     function buildPixBrCode(amount, txid) {
       const m26 = emvField('00', 'br.gov.bcb.pix') + emvField('01', SENIOR_CFG.pixKey);
       const a62 = emvField('05', txid);
-      const base = emvField('00', '01')
-        + emvField('26', m26)
-        + emvField('52', '0000')
-        + emvField('53', '986')
-        + emvField('54', Number(amount).toFixed(2))
-        + emvField('58', 'BR')
+      const base = emvField('00', '01') + emvField('26', m26) + emvField('52', '0000') + emvField('53', '986')
+        + emvField('54', Number(amount).toFixed(2)) + emvField('58', 'BR')
         + emvField('59', cleanAscii(SENIOR_CFG.merchant, 25) || 'AXIORYN AI LABS')
         + emvField('60', cleanAscii(SENIOR_CFG.city, 15) || 'SOROCABA')
-        + emvField('62', a62)
-        + '6304';
+        + emvField('62', a62) + '6304';
       return base + crc16Ccitt(base);
     }
-    function openSubPixModal() {
-      subPixStr = buildPixBrCode(SENIOR_CFG.priceNum, 'AXSENIOR1990');
+    function openSubPixModal(kind) {
+      const isOnce = kind !== 'monthly';
+      const amt = isOnce ? SENIOR_CFG.onceNum : SENIOR_CFG.monthlyNum;
+      const label = isOnce ? (SENIOR_CFG.onceBrl + ' (pagamento único)') : (SENIOR_CFG.monthlyBrl + ' / mês');
+      const txid = isOnce ? 'AXSENIOR2990' : 'AXSENIOR0990';
+      subPixStr = buildPixBrCode(amt, txid);
+      document.getElementById('subModalTitle').textContent = isOnce ? 'Instalação AXIORYN Sênior' : 'Suporte Mensal Família';
+      document.getElementById('subModalPrice').textContent = label;
       document.getElementById('subPixCode').value = subPixStr;
-      document.getElementById('subBenef').textContent = 'Favorecido PIX: ' + SENIOR_CFG.merchant + ' · ' + SENIOR_CFG.city + ' (Ref. AXSENIOR1990)';
+      document.getElementById('subBenef').textContent = 'Favorecido PIX: ' + SENIOR_CFG.merchant + ' · ' + SENIOR_CFG.city + ' (Ref. ' + txid + ')';
       const box = document.getElementById('subQrBox');
       box.innerHTML = '';
       if (window.QRCode) new window.QRCode(box, { text: subPixStr, width: 176, height: 176 });
-      const waMsg = 'Olá, equipe AXIORYN AI LABS. Realizei o PIX da assinatura mensal AXIORYN Sênior (R$ 19,90/mês · Ref. AXSENIOR1990). Segue o comprovante para ativação assistida:';
+      const waMsg = 'Olá, equipe AXIORYN AI LABS. Realizei o PIX do AXIORYN Sênior (' + label + ' · Ref. ' + txid + '). Segue o comprovante para ativação:';
       document.getElementById('subWaPaidBtn').href = 'https://wa.me/' + SENIOR_CFG.ownerWa + '?text=' + encodeURIComponent(waMsg);
       document.getElementById('subModal').classList.add('open');
     }
-    function closeSubModal() {
-      document.getElementById('subModal').classList.remove('open');
-    }
+    function closeSubModal() { document.getElementById('subModal').classList.remove('open'); }
     async function copySubPix() {
       const btn = document.getElementById('subCopyBtn');
       try {
         await navigator.clipboard.writeText(subPixStr);
         btn.textContent = '✓ PIX Copia e Cola Copiado';
         setTimeout(() => { btn.textContent = 'Copiar PIX Copia e Cola'; }, 2500);
-      } catch {
-        document.getElementById('subPixCode').select();
-      }
+      } catch { document.getElementById('subPixCode').select(); }
     }
 
     // ---------------- INIT ----------------
     (function init() {
       try {
-        const savedFont = Number(localStorage.getItem(STORAGE_FONT) || 19);
-        if (savedFont >= 16 && savedFont <= 27) {
-          baseFont = savedFont;
-          document.documentElement.style.setProperty('--base-font', baseFont + 'px');
-        }
-        const savedGender = localStorage.getItem(STORAGE_VOICE_GENDER);
-        if (savedGender === 'male' || savedGender === 'female') {
-          voiceGender = savedGender;
-          document.getElementById('voiceFemBtn')?.classList.toggle('active', voiceGender === 'female');
-          document.getElementById('voiceMaleBtn')?.classList.toggle('active', voiceGender === 'male');
-        }
-        const savedRate = Number(localStorage.getItem(STORAGE_VOICE_RATE) || 0.88);
-        if (savedRate >= 0.7 && savedRate <= 1.2) {
-          voiceRate = savedRate;
-          const spBtn = document.getElementById('voiceSpeedBtn');
-          if (spBtn) spBtn.textContent = voiceRate < 0.92 ? 'Ritmo: Calmo' : 'Ritmo: Normal';
-        }
+        const sf = Number(localStorage.getItem(STORAGE_FONT) || 20);
+        if (sf >= 17 && sf <= 28) { baseFont = sf; document.documentElement.style.setProperty('--base-font', baseFont + 'px'); }
+        const sg = localStorage.getItem(STORAGE_VOICE_GENDER);
+        if (sg === 'male' || sg === 'female') voiceGender = sg;
+        const sr = Number(localStorage.getItem(STORAGE_VOICE_RATE) || 0.86);
+        if (sr >= 0.7 && sr <= 1.2) voiceRate = sr;
       } catch {}
       refreshVoices();
+      updateVoiceLabels();
+      loadProfile();
       loadMeds();
       renderMeds();
-      loadFamily();
       updateClock();
       setInterval(updateClock, 20000);
     })();
